@@ -32,9 +32,9 @@ var S=null, CL={}, PL={}, KEY='kampioenen_v2', START_ERA='live';
 var ERAS=[{id:'1976', n:'1976/77', year:1976, db:DB76, pw:2, money:0.012, eco:0.06, d:'Cruijff, Beckenbauer en Keegan. Twee punten voor een overwinning.'},
  {id:'1990', n:'1990/91', year:1990, db:DB90, pw:{d:2, ENG:3}, money:0.08, eco:0.25, d:'Van Basten, Maradona en Matth\u00e4us. In Engeland drie punten per zege, elders nog twee.'},
  {id:'1997', n:'1997/98', year:1997, db:DB97, pw:3, money:0.2, eco:0.4, d:'Ronaldo, Zidane en Bergkamp. Overal drie punten per zege.'},
- {id:'2005', n:'2005/06', year:2005, db:DB05, pw:3, money:0.45, eco:0.6, d:'Ronaldinho, Henry en een jonge Messi.'},
- {id:'2014', n:'2014/15', year:2014, db:DB14, pw:3, money:0.7, eco:0.8, d:'Messi tegen Ronaldo, De Bruyne bij Wolfsburg en Mertens bij Napoli.'},
- {id:'2020', n:'2020/21', year:2020, db:DB20, pw:3, money:0.95, eco:0.95, d:'Lewandowski, Haaland en Mbapp\u00e9.'},
+ {id:'2005', n:'2005/06', year:2005, db:DB05.concat(typeof DBW05!=='undefined'?DBW05:[]), pw:3, money:0.45, eco:0.6, d:'Ronaldinho, Henry en een jonge Messi.'},
+ {id:'2014', n:'2014/15', year:2014, db:DB14.concat(typeof DBW14!=='undefined'?DBW14:[]), pw:3, money:0.7, eco:0.8, d:'Messi tegen Ronaldo, De Bruyne bij Wolfsburg en Mertens bij Napoli.'},
+ {id:'2020', n:'2020/21', year:2020, db:DB20.concat(typeof DBW20!=='undefined'?DBW20:[]), pw:3, money:0.95, eco:0.95, d:'Lewandowski, Haaland en Mbapp\u00e9.'},
  {id:'live', n:'2025/26', year:2025, db:DB.concat(DBW), pw:3, money:1, eco:1, d:'Het meest recente seizoen, met de transfers van de zomer van 2025.'}];
 function ptsWin(lg){ var pw=S&&S.pw; if(pw && typeof pw==='object') return pw[lg]||pw.d||3; return pw||3; }
 function ERA_(){ var id=(S&&S.era)||START_ERA; return ERAS.filter(function(e){ return e.id===id; })[0]||ERAS[ERAS.length-1]; }
