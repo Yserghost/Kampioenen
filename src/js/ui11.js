@@ -1,11 +1,11 @@
 /* ================= transfermarkt: zoeken op leeftijd, score, prijs, competitie ================= */
-var BF={q:'', age:0, rat:0, price:1, lg:'', sort:0, n:30};
+var BF={q:'', age:0, rat:0, price:1, lg:'', nat:'', sort:0, n:30};
 var BF_AGE=[['Alle leeftijden',0,99],['t/m 19',0,19],['t/m 21',0,21],['22 - 25',22,25],['26 - 29',26,29],['30+',30,99]];
 var BF_RAT=[['Elke score',0],['60+',60],['65+',65],['70+',70],['75+',75],['80+',80],['85+',85]];
 var BF_PRICE=[['Elke prijs',0],['Binnen budget',1],['Max. halve budget',0.5],['Max. kwart budget',0.25],['Gratis',-1]];
 var BF_SORT=['Beste score','Hoogste potentieel','Goedkoopst','Jongst'];
 buyList=function(){ var open=trOpen(), money=S.money, ts=teamStr(S.club), A=BF_AGE[BF.age], q=BF.q.trim().toLowerCase();
-  var out=Object.keys(PL).map(function(k){ return PL[k]; }).filter(function(p){ if(p.club===S.club || p.loanFrom) return false; if(p.club && !open) return false; if(BUYP!=='ALL' && p.pos!==BUYP) return false; if(p.age<A[1] || p.age>A[2]) return false; if(p.ovr<BF_RAT[BF.rat][1]) return false; if(BF.lg && (!p.club || CL[p.club].lg!==BF.lg)) return false; if(q && p.n.toLowerCase().indexOf(q)<0 && !(p.club && CL[p.club].n.toLowerCase().indexOf(q)>=0)) return false;
+  var out=Object.keys(PL).map(function(k){ return PL[k]; }).filter(function(p){ if(p.club===S.club || p.loanFrom || p.nto) return false; if(BF.nat && p.nat!==BF.nat) return false; if(p.club && !open) return false; if(BUYP!=='ALL' && p.pos!==BUYP) return false; if(p.age<A[1] || p.age>A[2]) return false; if(p.ovr<BF_RAT[BF.rat][1]) return false; if(BF.lg && (!p.club || CL[p.club].lg!==BF.lg)) return false; if(q && p.n.toLowerCase().indexOf(q)<0 && !(p.club && CL[p.club].n.toLowerCase().indexOf(q)>=0)) return false;
     var pr=p.club?dealPrice(p):0, lim=BF_PRICE[BF.price][1]; if(lim===-1 && pr>0) return false; if(lim>0 && pr>money*lim) return false; p._pr=pr; p._ok=willJoin(p); return true; });
   if(BUYF==='need') out=out.filter(function(p){ return p._ok && p.ovr>myWeakest(p.pos); });
   else if(BUYF==='young') out=out.filter(function(p){ return p._ok && p.age<=21 && p.pot>=ts+2; });
@@ -22,9 +22,10 @@ trBuy=function(v){ var ch=el('div','ttabs'); ch.style.cssText='flex-wrap:wrap;ju
   f.appendChild(bfSel('Score', BF_RAT.map(function(a,i){ return [a[0],i]; }), BF.rat, function(x){ BF.rat=+x; }));
   f.appendChild(bfSel('Prijs', BF_PRICE.map(function(a,i){ return [a[0],i]; }), BF.price, function(x){ BF.price=+x; }));
   f.appendChild(bfSel('Competitie', [['Alle competities','']].concat(CURDB().filter(function(L){ return S.lg[L.id]; }).map(function(L){ return [lgName(L.id), L.id]; })), BF.lg, function(x){ BF.lg=x; }));
+  f.appendChild(bfSel('Nationaliteit', [['Alle landen','']].concat(natList().map(function(c){ return [natName(c)+' ('+c+')', c]; })), BF.nat, function(x){ BF.nat=x; }));
   f.appendChild(bfSel('Sorteren', BF_SORT.map(function(s,i){ return [s,i]; }), BF.sort, function(x){ BF.sort=+x; }));
   v.appendChild(f);
-  var rb=el('button','btnb sm grey','Filters wissen'); rb.type='button'; rb.style.cssText='display:flex;margin:0 auto 8px'; rb.addEventListener('click', function(){ BF={q:'', age:0, rat:0, price:1, lg:'', sort:0, n:30}; BUYP='ALL'; render(); }); v.appendChild(rb);
+  var rb=el('button','btnb sm grey','Filters wissen'); rb.type='button'; rb.style.cssText='display:flex;margin:0 auto 8px'; rb.addEventListener('click', function(){ BF={q:'', age:0, rat:0, price:1, lg:'', nat:'', sort:0, n:30}; BUYP='ALL'; render(); }); v.appendChild(rb);
   if(!trOpen()) v.appendChild(el('p','','De transferperiode is gesloten: je ziet alleen vrije spelers.')).style.textAlign='center';
   var list=buyList(), t=el('div','tbl'), tm='54px 34px minmax(0,1fr) minmax(0,1fr) 46px 46px 110px';
   var cnt=el('p','muted', buyList._total+' speler'+(buyList._total===1?'':'s')+' gevonden'+(BUYF==='need'?' die beter zijn dan je zwakste basisspeler':(BUYF==='young'?' met groot potentieel':(BUYF==='cheap'?' tegen een koopje':'')))+'.'); cnt.style.textAlign='center'; v.appendChild(cnt);

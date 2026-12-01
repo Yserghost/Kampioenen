@@ -5,7 +5,7 @@ Gebruik: python tests/smoke_test.py"""
 import asyncio, os, json
 from playwright.async_api import async_playwright
 URL = 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'index.html'))
-SCREENS = ['dash','team','roles','train','youth','search','results','trf','sched','table','stats','world','coef','scouts','club','trophy','inbox','editor']
+SCREENS = ['dash','team','roles','train','youth','search','results','trf','sched','table','stats','world','coef','scouts','club','trophy','inbox','editor','intl','rank','profile']
 async def run(w, h):
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': w, 'height': h})
@@ -17,12 +17,15 @@ async def run(w, h):
             return {matches:n, season:K.S.season}; }""")
         for v in SCREENS:
             await pg.evaluate(f"window.__K.go('{v}')")
+        r['nt'] = await pg.evaluate("""()=>{ const K=window.__K; K._dbg.nosave(true); K.takeNT('BEL'); let n=0, intl=0; while(n<40){ const f=K.myFixture(); if(!f) break; if(f.intl) intl++; K.simOne(); n++; } K._dbg.nosave(false); return {weeks:n, intl:intl, job:K.S.job}; }""")
+        for v in ['dash','squad','team','intl','rank','profile','inbox']:
+            await pg.evaluate(f"window.__K.go('{v}')")
         await b.close()
         return r, errs
 async def main():
     ok = True
     for (w, h) in [(412, 915), (915, 412)]:
         r, errs = await run(w, h)
-        print(f'{w}x{h}:', json.dumps(r), 'fouten:', errs[:3]); ok = ok and not errs and r['matches'] > 30
+        print(f'{w}x{h}:', json.dumps(r), 'fouten:', errs[:3]); ok = ok and not errs and r['matches'] > 30 and r['nt']['intl'] > 0
     print('GESLAAGD' if ok else 'MISLUKT'); raise SystemExit(0 if ok else 1)
 asyncio.run(main())

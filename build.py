@@ -4,7 +4,7 @@ import os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = ['db.js', 'dbw.js', 'db76.js', 'db90.js', 'db97.js', 'db05.js', 'db14.js', 'db20.js']
 JS = ['mgmt.js', 'store.js', 'names2.js', 'comps2.js', 'scouts.js', 'ui3.js', 'ui4.js', 'ui5.js',
-      'ui6.js', 'ui7.js', 'ui8.js', 'ui9.js', 'ui10.js', 'ui11.js', 'tail3.js']
+      'ui6.js', 'ui7.js', 'ui8.js', 'ui9.js', 'ui10.js', 'ui11.js', 'intl.js', 'ui12.js', 'tail3.js']
 def rd(*p):
     with open(os.path.join(ROOT, *p), encoding='utf-8') as f:
         return f.read()
