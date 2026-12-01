@@ -31,6 +31,9 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
 3. `src/js/`: de spellogica en schermen, allemaal in één gedeelde globale scope.
    - `mgmt.js`: kern: seizoenen (`ERAS`), nieuwe carrière, wedstrijdsimulatie, speelronde, weekverwerking, transferperiodes (`winInfo`), einde seizoen, opslaan.
    - `store.js`: compact opslaan (LZW-compressie, sleutel `kampioenen_<slot>`), uitgesteld opslaan (`saveSoon`/`saveNow`), `NOSAVE`-vlag bij snel doorspelen.
+   - `kv.js`: opslag van carrières en profiel in IndexedDB (`KV.get/set/del`, geheugenbuffer zodat laden synchroon blijft; oude localStorage-carrières worden bij de start overgezet). Kleine instellingen blijven in localStorage.
+   - `seed.js`: verzonnen spelers krijgen een vaste seed per club en seizoen (`p.gs`, `genFill`); bij opslaan wordt alleen het verschil met de basis bewaard (`packPL`/`unpackPL`, record `['G', gs, verschil]`).
+   - `light.js`: lichte simulatie voor competities zonder jouw club en zonder clubs in een Europese of continentale beker: uitslagen op basis van ploegsterkte (maandelijks bijgewerkt), wedstrijden en goals van spelers één keer per maand (`S.lac`, `flushLight`).
    - `names2.js`: naamlijsten voor de extra landen.
    - `comps2.js`: nationale bekers, Europese bekers met ligafase (Kampioenenbeker, Europabeker, Conferentiebeker), continentale bekers, Wereldbeker voor clubs, supercups, coëfficiënten, promotie en degradatie.
    - `scouts.js`: scouts met opdrachten.
@@ -52,7 +55,7 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
 ## Belangrijk
 - Breek nooit bestaande opgeslagen carrières. Nieuwe velden krijgen een standaardwaarde in `migrate()`.
 - `NARROW()` bepaalt de telefoonweergave. De Claude-app gaf rechtop een breedte van ongeveer 800 px door, daarom telt elk rechtop scherm tot 1100 px als telefoon.
-- Snelheid: een speelweek simuleert 54 tot 59 competities en ongeveer 1.000 clubs (35 tot 50 ms op een pc). Een opgeslagen carrière is ongeveer 520.000 tekens. Opslaan duurt ongeveer 180 ms en gebeurt daarom uitgesteld.
+- Snelheid: een speelweek simuleert 54 tot 59 competities en ongeveer 1.000 clubs (ongeveer 28 ms op een pc dankzij de lichte simulatie). Een opgeslagen carrière is ongeveer 350.000 tekens. Opslaan duurt ongeveer 180 ms en gebeurt daarom uitgesteld.
 
 ## Nog te doen (Jordy's plan)
 - **Fase 3, carrière:** trainersprofiel, trainerspunten (ook promoties), sterrenniveaus en clubs vrijspelen zijn klaar. Nog te doen: drie startmanieren (kleine club naar keuze, werkloos met aanbiedingen, een al vrijgespeelde club), jobaanbiedingen, ontslag volgens de strengheid per carrière (ontspannen, normaal, realistisch), bondscoach als aparte job, trainer en speler van het jaar.
@@ -62,6 +65,6 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
 
 ## Stand van de lopende opdracht (deel 0, A, B, C)
 - Deel 0 (profiel, wisselbank, terug-gebaar, kaartjes): klaar.
-- Deel A (IndexedDB, seed-spelers, lichte simulatie): nog te doen.
+- Deel A (IndexedDB, seed-spelers, lichte simulatie): klaar. Meting voor/na (2025/26 en 1997/98): speelweek 47 → 27-29 ms, volledig seizoen 2,2 → 1,6 s, opslag 505-527K → 347-353K tekens, nieuwe carrière 88-112 → 80-115 ms, laden 71-88 → 70-105 ms, opstart 531 → 392 ms.
 - Deel B (rest van Europa): nog te doen.
 - Deel C (mobiele look, DESIGN.md): nog te doen.
