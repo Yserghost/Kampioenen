@@ -22,9 +22,11 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
 `build.py` plakt alles aan elkaar tot één HTML-bestand, in deze volgorde:
 1. `src/head.html`: HTML, CSS (ook de telefoonweergave in de media query `(max-width:640px), (orientation:portrait) and (max-width:1100px)`) en de opening van de script-tag.
 2. `src/data/`: spelersdatabases per seizoen.
-   - `db.js` (DB) en `dbw.js` (DBW) vormen samen 2025/26: 7 hoofdcompetities plus 29 extra competities (tweede klassen, 14 extra Europese landen, Brazilië, Argentinië, MLS, Mexico, Egypte, Marokko, Zuid-Afrika).
-   - `db05.js` + `dbw05.js` (2005/06), `db14.js` + `dbw14.js` (2014/15), `db20.js` + `dbw20.js` (2020/21): dezelfde wereld als 2025/26 (36 competities, 28 landen), met de clubs van toen.
-   - `db76.js`, `db90.js`, `db97.js`: oudere seizoenen met 7 competities.
+   - Vier tijdperken (`ERAS`): 1997/98, 2005/06, 2014/15 en 2025/26. Elk met 37 landen: Engeland 4 divisies, België, Duitsland, Spanje, Italië en Frankrijk 3, Nederland 2, de andere landen 1.
+   - 2025/26: `db.js` (DB) + `dbw.js` (DBW) + `dbx.js` (DBX: League Two, derde klassen en 9 nieuwe landen).
+   - 2014/15: `db14.js` + `dbw14.js` + `dbx14.js`. 2005/06: `db05.js` + `dbw05.js` + `dbx05.js`. 1997/98: `db97.js` (7 hoofdcompetities) + `dbw97.js` (al de rest).
+   - Een niveau met regionale groepen (bv. Segunda B, Serie C, Regionalliga, Derde klasse A/B) bestaat uit aparte competities met dezelfde `tier`, een id met een letter (`ESP3A`) en `grp`.
+   - 1976/77, 1990/91 en 2020/21 zijn verwijderd; een opgeslagen carrière daarin toont een melding (`GONE_ERAS`).
    - Formaat van een competitie: `{id, cty, tier, cont, n, land, c:[clubs]}`. Een club: `[naam, afkorting, kleur1, kleur2, sterkte, budget in miljoen, 'Naam/Positie/Leeftijd/Score/NAT,...']`, met positie G, D, M of F en NAT een landcode van 3 letters (FIFA-code; het vijfde veld mag ontbreken, dan geldt het land van de competitie). Ontbrekende spelers worden bij de start aangevuld met verzonnen namen (`NAMES` per land); verzonnen spelers krijgen in 90% het land van hun club, in 10% een ander land uit hetzelfde werelddeel.
 3. `src/js/`: de spellogica en schermen, allemaal in één gedeelde globale scope.
    - `mgmt.js`: kern: seizoenen (`ERAS`), nieuwe carrière, wedstrijdsimulatie, speelronde, weekverwerking, transferperiodes (`winInfo`), einde seizoen, opslaan.
@@ -38,20 +40,21 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
    - `ui9.js`: nachtmodus (maanknop, 40% en 60%), twee kolommen rechtop.
    - `ui10.js`: 15 formaties, formatiekeuze, overzichtelijk startscherm rechtop.
    - `ui11.js`: zoekfilters in het tabblad KOPEN (ook nationaliteit).
-   - `intl.js`: 28 landenploegen (`NTS`, als clubs `NT_XXX` in `CL` met `nt`), wereldranglijst (Elo, startwaarden per seizoen in `NTR`), interlandperiodes (`winRounds`, rond speelronde 6, 11, 16 en 28), kwalificatie, WK/EK/Copa América/Afrika Cup in de zomer, bondscoachjob (`S.job` = club, nt of free; `S.ntc`), trainerspunten en strengheid (`S.coach`), jobaanbiedingen (`S.jobs`). Gebruik `clubIds()` in plaats van `Object.keys(CL)` als je alleen echte clubs wilt. Landen zonder genoeg echte spelers (oude seizoenen) krijgen virtuele internationals (`p.nto`), die nooit bij een club spelen.
+   - `intl.js`: 37 landenploegen (`NTS`, als clubs `NT_XXX` in `CL` met `nt`), wereldranglijst (Elo, startwaarden per seizoen in `NTR`), interlandperiodes (`winRounds`, rond speelronde 6, 11, 16 en 28), kwalificatie, WK/EK/Copa América/Afrika Cup in de zomer, bondscoachjob (`S.job` = club, nt of free; `S.ntc`), trainerspunten en strengheid (`S.coach`), jobaanbiedingen (`S.jobs`). Gebruik `clubIds()` in plaats van `Object.keys(CL)` als je alleen echte clubs wilt. Landen zonder genoeg echte spelers (oude seizoenen) krijgen virtuele internationals (`p.nto`), die nooit bij een club spelen.
    - `comps3.js`: Europese bekers in het formaat van 2005/06, 2014/15 en 2020/21 (Kampioenenbeker met 8 groepen van 4, Europabeker met 8 groepen van 5 of 12 groepen van 4, geen Conferentiebeker), coëfficiënten en plaatsen per seizoen.
    - `match2.js`: wedstrijdstatistieken (balbezit, schoten, op doel, grote kansen), assists, ratings per speler (`p.rs`/`p.rn` = som×10 en aantal, per seizoen), man van de match, uitslagscherm, live verslag bij toppers, derby's (`DERBIES`) en finales, waarschuwing bij geblesseerde of vermoeide spelers.
    - `club2.js`: contracten (automatisch verlengen, scherm Contracten, `S.renew`), clubhistoriek (`S.chist` per club: records, legendes, transferrecords), bouwprojecten met bouwtijd (`S.builds`: stadion, trainings- en jeugdcomplex).
+   - `world5.js`: verwijderde seizoenen, namen/bekers/coëfficiënten voor de 9 nieuwe landen, promotie en degradatie over alle niveaus met groepen (`PROMO`, `nMove`, B-ploegen promoveren niet), bekers van 1997/98 (Kampioenenbeker met 6 groepen, Beker der Bekerwinnaars, UEFA-beker, Intercontinentale beker), snelheid (opstellingen en teamsterkte van computerclubs per week in een buffer, geen ratings voor wedstrijden in lagere divisies buiten je eigen competitie) en opslag in blokken (formaat `\u0001Y`, doelpuntenlijsten alleen voor je eigen wedstrijden).
    - `ui12.js`: schermen Interlands, Wereldranglijst, Selectie, Profiel en het dashboard als bondscoach.
    - `tail3.js`: opstart, menu's, instellingen en `window.__K` (testhaken).
 
 ## Belangrijk
 - Breek nooit bestaande opgeslagen carrières. Nieuwe velden krijgen een standaardwaarde in `migrate()`.
 - `NARROW()` bepaalt de telefoonweergave. De Claude-app gaf rechtop een breedte van ongeveer 800 px door, daarom telt elk rechtop scherm tot 1100 px als telefoon.
-- Snelheid: een speelweek simuleert ongeveer 36 competities (ongeveer 75 ms op een pc). Opslaan duurt ongeveer 160 ms en gebeurt daarom uitgesteld.
+- Snelheid: een speelweek simuleert 54 tot 59 competities en ongeveer 1.000 clubs (35 tot 50 ms op een pc). Een opgeslagen carrière is ongeveer 520.000 tekens. Opslaan duurt ongeveer 180 ms en gebeurt daarom uitgesteld.
 
 ## Nog te doen (Jordy's plan)
 - **Fase 3, carrière:** trainerspunten bestaan al in een voorlopige vorm (titels, bekers, Europese prijzen en toernooien als bondscoach), nog niet voor promoties; clubs vrijspelen per sterrenniveau (5 niveaus, de eerste carrière start in de laagste divisies), drie startmanieren (kleine club naar keuze, werkloos met aanbiedingen, een al vrijgespeelde club), jobaanbiedingen, ontslag volgens de strengheid per carrière (ontspannen, normaal, realistisch), bondscoach als aparte job, trainer en speler van het jaar.
 - **Landenploegen:** klaar (28 landen, EK, WK, Copa América, Afrika Cup en bondscoach). Een Gold Cup zit er nog niet in.
-- **Fase 4:** 2020/21, 2014/15 en 2005/06 zijn klaar. Nog te doen: de oudere seizoenen, en een live seizoen 2026/27 met de transfers van die zomer.
+- **Fase 4:** de vier tijdperken (1997/98, 2005/06, 2014/15, 2025/26) hebben de volledige wereld. Nog te doen: een live seizoen 2026/27 met de transfers van die zomer.
 - **Wensen:** carrière exporteren en importeren met een code, en een offline app-versie (manifest en service worker) met eigen icoon.
