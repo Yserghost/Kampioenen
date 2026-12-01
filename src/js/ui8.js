@@ -1,7 +1,7 @@
 /* ================= rechtop compacter + slepen om te wisselen ================= */
 rTeam=(function(old){ return function(v){ old(v); var me=CL[S.club], lu=lineupOf(S.club), F=FORM[me.form||'4-4-2'];
   var pt=v.querySelectorAll('.pitch .tok'); Array.prototype.forEach.call(pt, function(b,i){ if(lu[i]){ b.dataset.k='p'; b.dataset.i=i; b.dataset.pid=lu[i]; } });
-  var rest=me.pl.filter(function(pid){ return lu.indexOf(pid)<0; }).sort(function(a,b){ return PL[b].ovr-PL[a].ovr; }), bt=v.querySelectorAll('.bench .tok'); Array.prototype.forEach.call(bt, function(b,i){ if(rest[i]){ b.dataset.k='b'; b.dataset.pid=rest[i]; } });
+  var rest=benchOrder(me, lu), bt=v.querySelectorAll('.bench .tok'); Array.prototype.forEach.call(bt, function(b,i){ if(rest[i]){ b.dataset.k='b'; b.dataset.pid=rest[i]; } });
   Array.prototype.forEach.call(v.querySelectorAll('.tok[data-pid]'), dragify);
   var help=v.querySelector('.teamw p.muted'); if(help) help.textContent= SEL ? 'Tik nu op een tweede speler om te wisselen.' : 'Sleep een speler naar een andere om ze te wisselen, of tik op twee spelers na elkaar. Rode rand: speelt niet op zijn positie.'; }; })(rTeam);
 var DRAG=null, NOCLICK=0;

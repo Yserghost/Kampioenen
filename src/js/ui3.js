@@ -68,7 +68,7 @@ function rTeam(v){ var me=CL[S.club], F=FORM[me.form||'4-4-2'], lu=lineupOf(S.cl
   ctl.appendChild(mt); ctl.appendChild(fs); ctl.appendChild(pr); left.appendChild(ctl);
   left.appendChild(el('p','muted', SEL ? 'Tik nu op een tweede speler om te wisselen.' : 'Tik op een speler en daarna op een andere om ze te wisselen. Een rode rand: speelt niet op zijn positie. Het balkje is de energie.'));
   w.appendChild(left);
-  var rest=me.pl.filter(function(pid){ return lu.indexOf(pid)<0; }).sort(function(a,b){ return PL[b].ovr-PL[a].ovr; }), bench=el('div','bench');
+  var rest=benchOrder(me, lu), bench=el('div','bench');
   [['Wissels',rest.slice(0,9)],['Reserves',rest.slice(9)]].forEach(function(grp,gi){ if(!grp[1].length) return; var bx=el('div','bx'); bx.appendChild(el('h4','',grp[0])); var g=el('div','grid'); grp[1].forEach(function(pid){ var p=PL[pid], b=el('button','tok'+(SEL&&SEL.pid===pid?' sel':'')+(p.inj?' inj':'')); b.type='button'; b.style.setProperty('--tc',tc); b.style.setProperty('--tc2',tc); b.style.setProperty('--tt',tt); b.innerHTML=tokHTML(p,null); b.setAttribute('aria-label',p.n+(p.inj?', geblesseerd':'')); b.addEventListener('click', function(){ pickTok({k:'b',pid:pid}); }); g.appendChild(b); }); bx.appendChild(g); bench.appendChild(bx); });
   w.appendChild(bench); v.appendChild(w); }
 function pickTok(t){ var me=CL[S.club], lu=lineupOf(S.club).slice(); if(!SEL){ SEL=t; render(); return; } if(SEL.pid===t.pid){ var pid=t.pid; SEL=null; openPlayer(pid); return; }

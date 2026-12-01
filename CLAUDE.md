@@ -45,6 +45,7 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
    - `match2.js`: wedstrijdstatistieken (balbezit, schoten, op doel, grote kansen), assists, ratings per speler (`p.rs`/`p.rn` = som×10 en aantal, per seizoen), man van de match, uitslagscherm, live verslag bij toppers, derby's (`DERBIES`) en finales, waarschuwing bij geblesseerde of vermoeide spelers.
    - `club2.js`: contracten (automatisch verlengen, scherm Contracten, `S.renew`), clubhistoriek (`S.chist` per club: records, legendes, transferrecords), bouwprojecten met bouwtijd (`S.builds`: stadion, trainings- en jeugdcomplex).
    - `world5.js`: verwijderde seizoenen, namen/bekers/coëfficiënten voor de 9 nieuwe landen, promotie en degradatie over alle niveaus met groepen (`PROMO`, `nMove`, B-ploegen promoveren niet), bekers van 1997/98 (Kampioenenbeker met 6 groepen, Beker der Bekerwinnaars, UEFA-beker, Intercontinentale beker), snelheid (opstellingen en teamsterkte van computerclubs per week in een buffer, geen ratings voor wedstrijden in lagere divisies buiten je eigen competitie) en opslag in blokken (formaat `\u0001Y`, doelpuntenlijsten alleen voor je eigen wedstrijden).
+   - `prof.js`: trainersprofiel los van de carrières (`PROF`, eigen opslagsleutel `kampioenen_profile`), trainerspunten per prijs (`prizeTP`, `addTP`), sterrenniveaus (`LV_TP`, `LV_CAP`, `profLevel`), clubs vrijspelen bij een nieuwe carrière (`rowLock`, `clubUnlocked`), scherm Trainersprofiel met export/import-code (`KP1.`), wisselbank met vaste volgorde (`me.bo`, `benchOrder`), terug-gebaar met de History API (`handleBack`).
    - `ui12.js`: schermen Interlands, Wereldranglijst, Selectie, Profiel en het dashboard als bondscoach.
    - `tail3.js`: opstart, menu's, instellingen en `window.__K` (testhaken).
 
@@ -54,7 +55,13 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
 - Snelheid: een speelweek simuleert 54 tot 59 competities en ongeveer 1.000 clubs (35 tot 50 ms op een pc). Een opgeslagen carrière is ongeveer 520.000 tekens. Opslaan duurt ongeveer 180 ms en gebeurt daarom uitgesteld.
 
 ## Nog te doen (Jordy's plan)
-- **Fase 3, carrière:** trainerspunten bestaan al in een voorlopige vorm (titels, bekers, Europese prijzen en toernooien als bondscoach), nog niet voor promoties; clubs vrijspelen per sterrenniveau (5 niveaus, de eerste carrière start in de laagste divisies), drie startmanieren (kleine club naar keuze, werkloos met aanbiedingen, een al vrijgespeelde club), jobaanbiedingen, ontslag volgens de strengheid per carrière (ontspannen, normaal, realistisch), bondscoach als aparte job, trainer en speler van het jaar.
+- **Fase 3, carrière:** trainersprofiel, trainerspunten (ook promoties), sterrenniveaus en clubs vrijspelen zijn klaar. Nog te doen: drie startmanieren (kleine club naar keuze, werkloos met aanbiedingen, een al vrijgespeelde club), jobaanbiedingen, ontslag volgens de strengheid per carrière (ontspannen, normaal, realistisch), bondscoach als aparte job, trainer en speler van het jaar.
 - **Landenploegen:** klaar (28 landen, EK, WK, Copa América, Afrika Cup en bondscoach). Een Gold Cup zit er nog niet in.
 - **Fase 4:** de vier tijdperken (1997/98, 2005/06, 2014/15, 2025/26) hebben de volledige wereld. Nog te doen: een live seizoen 2026/27 met de transfers van die zomer.
 - **Wensen:** carrière exporteren en importeren met een code, en een offline app-versie (manifest en service worker) met eigen icoon.
+
+## Stand van de lopende opdracht (deel 0, A, B, C)
+- Deel 0 (profiel, wisselbank, terug-gebaar, kaartjes): klaar.
+- Deel A (IndexedDB, seed-spelers, lichte simulatie): nog te doen.
+- Deel B (rest van Europa): nog te doen.
+- Deel C (mobiele look, DESIGN.md): nog te doen.
