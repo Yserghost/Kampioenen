@@ -23,7 +23,8 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
 1. `src/head.html`: HTML, CSS (ook de telefoonweergave in de media query `(max-width:640px), (orientation:portrait) and (max-width:1100px)`) en de opening van de script-tag.
 2. `src/data/`: spelersdatabases per seizoen.
    - `db.js` (DB) en `dbw.js` (DBW) vormen samen 2025/26: 7 hoofdcompetities plus 29 extra competities (tweede klassen, 14 extra Europese landen, Brazilië, Argentinië, MLS, Mexico, Egypte, Marokko, Zuid-Afrika).
-   - `db76.js`, `db90.js`, `db97.js`, `db05.js`, `db14.js`, `db20.js`: oudere seizoenen met 7 competities.
+   - `db05.js` + `dbw05.js` (2005/06), `db14.js` + `dbw14.js` (2014/15), `db20.js` + `dbw20.js` (2020/21): dezelfde wereld als 2025/26 (36 competities, 28 landen), met de clubs van toen.
+   - `db76.js`, `db90.js`, `db97.js`: oudere seizoenen met 7 competities.
    - Formaat van een competitie: `{id, cty, tier, cont, n, land, c:[clubs]}`. Een club: `[naam, afkorting, kleur1, kleur2, sterkte, budget in miljoen, 'Naam/Positie/Leeftijd/Score/NAT,...']`, met positie G, D, M of F en NAT een landcode van 3 letters (FIFA-code; het vijfde veld mag ontbreken, dan geldt het land van de competitie). Ontbrekende spelers worden bij de start aangevuld met verzonnen namen (`NAMES` per land); verzonnen spelers krijgen in 90% het land van hun club, in 10% een ander land uit hetzelfde werelddeel.
 3. `src/js/`: de spellogica en schermen, allemaal in één gedeelde globale scope.
    - `mgmt.js`: kern: seizoenen (`ERAS`), nieuwe carrière, wedstrijdsimulatie, speelronde, weekverwerking, transferperiodes (`winInfo`), einde seizoen, opslaan.
@@ -38,6 +39,7 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
    - `ui10.js`: 15 formaties, formatiekeuze, overzichtelijk startscherm rechtop.
    - `ui11.js`: zoekfilters in het tabblad KOPEN (ook nationaliteit).
    - `intl.js`: 28 landenploegen (`NTS`, als clubs `NT_XXX` in `CL` met `nt`), wereldranglijst (Elo, startwaarden per seizoen in `NTR`), interlandperiodes (`winRounds`, rond speelronde 6, 11, 16 en 28), kwalificatie, WK/EK/Copa América/Afrika Cup in de zomer, bondscoachjob (`S.job` = club, nt of free; `S.ntc`), trainerspunten en strengheid (`S.coach`), jobaanbiedingen (`S.jobs`). Gebruik `clubIds()` in plaats van `Object.keys(CL)` als je alleen echte clubs wilt. Landen zonder genoeg echte spelers (oude seizoenen) krijgen virtuele internationals (`p.nto`), die nooit bij een club spelen.
+   - `comps3.js`: Europese bekers in het formaat van 2005/06, 2014/15 en 2020/21 (Kampioenenbeker met 8 groepen van 4, Europabeker met 8 groepen van 5 of 12 groepen van 4, geen Conferentiebeker), coëfficiënten en plaatsen per seizoen.
    - `ui12.js`: schermen Interlands, Wereldranglijst, Selectie, Profiel en het dashboard als bondscoach.
    - `tail3.js`: opstart, menu's, instellingen en `window.__K` (testhaken).
 
@@ -49,5 +51,5 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
 ## Nog te doen (Jordy's plan)
 - **Fase 3, carrière:** trainerspunten bestaan al in een voorlopige vorm (titels, bekers, Europese prijzen en toernooien als bondscoach), nog niet voor promoties; clubs vrijspelen per sterrenniveau (5 niveaus, de eerste carrière start in de laagste divisies), drie startmanieren (kleine club naar keuze, werkloos met aanbiedingen, een al vrijgespeelde club), jobaanbiedingen, ontslag volgens de strengheid per carrière (ontspannen, normaal, realistisch), bondscoach als aparte job, trainer en speler van het jaar.
 - **Landenploegen:** klaar (28 landen, EK, WK, Copa América, Afrika Cup en bondscoach). Een Gold Cup zit er nog niet in.
-- **Fase 4:** de volledige wereld ook voor 2020/21, 2014/15 en 2005/06 (Europese bekers toen met groepen en knock-out), daarna de oudere seizoenen, en een live seizoen 2026/27 met de transfers van die zomer.
+- **Fase 4:** 2020/21, 2014/15 en 2005/06 zijn klaar. Nog te doen: de oudere seizoenen, en een live seizoen 2026/27 met de transfers van die zomer.
 - **Wensen:** carrière exporteren en importeren met een code, en een offline app-versie (manifest en service worker) met eigen icoon.
