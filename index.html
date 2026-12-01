@@ -413,6 +413,18 @@ body:not(.hasnav) .toast{ bottom:24px !important; }
 /* zonder DOORGAAN-knop minder ruimte onderaan */
 body.hasnav.nofab #gView{ padding-bottom:calc(96px + env(safe-area-inset-bottom)) !important; }
 body.nofab .toast{ bottom:calc(90px + env(safe-area-inset-bottom)) !important; }
+/* doorlichting rechtop: lijsten in één kolom op telefoons */
+@media (max-width:480px){ .tbl:has(.tr.card:not(.rank)){ grid-template-columns:1fr !important; } }
+/* donkere kopbalken en kaartjes op de start- en keuzeschermen */
+.mtop{ background:linear-gradient(180deg,#1A2266,#111850) !important; color:#fff !important; box-shadow:0 4px 14px rgba(0,0,0,.35); } .mtop .logo{ color:#fff !important; }
+.pick button{ background:linear-gradient(180deg,#273078,#1D245E) !important; color:#fff !important; border:1px solid var(--d-line) !important; } .pick button small{ color:var(--d-ink2) !important; }
+.pick button.locked{ opacity:.55; }
+.slot{ background:linear-gradient(180deg,#273078,#1D245E) !important; color:#fff !important; border:1px solid var(--d-line); border-radius:16px !important; }
+.slot .info{ background:transparent !important; color:#fff !important; } .slot .info small{ color:var(--d-ink2) !important; }
+.slot button{ background:rgba(255,255,255,.06) !important; color:var(--gold) !important; } .slot .del{ background:rgba(255,90,78,.15) !important; color:#FF8A7A !important; }
+.slot.new{ background:linear-gradient(90deg,#FFE08A,#FFC93C) !important; } .slot.new .info, .slot.new .info small{ color:#2A1E00 !important; } .slot.new button{ color:#2A1E00 !important; background:rgba(0,0,0,.08) !important; }
+#infoBody{ color:#fff; }
+.tr.card:not(.rank) .cr{ max-width:none !important; overflow:visible !important; white-space:nowrap; } .tr.card .cm{ min-width:0; overflow:hidden; } .tr.card .cs{ overflow-wrap:anywhere; }
 </style>
 </head>
 <body>
@@ -7308,7 +7320,7 @@ function buildNav(){ var g=$('sGame'); var nav=$('bnav'), fab=$('fab'); if(!nav)
   var narrow=NARROW(); document.body.classList.toggle('hasnav', narrow); nav.classList.toggle('hidden', !narrow); var showFab=narrow && SCR==='dash'; fab.classList.toggle('hidden', !showFab); document.body.classList.toggle('nofab', !showFab);
   if(!narrow) return; fab.innerHTML=ico('play',22)+'<span>DOORGAAN</span>'; nav.innerHTML=''; var cur=NAVGRP[SCR]||SCR;
   navTabs().forEach(function(t){ var b=el('button', cur===t[0]?'on':''); b.type='button'; b.innerHTML=ico(t[1],26)+'<span>'+t[2]+'</span>'; b.addEventListener('click', function(){ buzz(8); if(t[0]==='_more'){ openDrawer(); return; } if(t[0]==='trf') TRTAB='buy'; HIST=[]; SCR=t[0]; render(); }); nav.appendChild(b); });
-  if(narrow && SCR!=='search' && SCR!=='results') $('gGo').classList.add('hidden'); }
+  if(narrow && SCR!=='search' && SCR!=='results') $('gGo').classList.add('hidden'); $('gGo').innerHTML=SCR==='search'?'ZOEKEN &#9654;':'DOORGAAN &#9654;'; }
 render=(function(old){ return function(){ old(); if(!S) return; var me=CL[S.club]; if(me) $('sGame').style.setProperty('--acc', me.c1); countMoney(S.money); buildNav(); var v=$('gView'); if(LAST_SCR!==SCR){ LAST_SCR=SCR; v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter'); } iconizeAlerts(v); emptyStates(v); }; })(render);
 /* ---- lege lijsten ---- */
 var EMPTY=[[/^Geen berichten/,'news','Nog geen nieuws','Hier verschijnen berichten over je club, transfers en wedstrijden.'],[/geen aanbiedingen|Geen biedingen op dit moment|Buiten een transferperiode komen er geen biedingen/,'mail','Geen biedingen','Zet spelers op de transferlijst om interesse te wekken.'],[/Geen spelers met een aflopend contract/,'contract','Geen aflopende contracten','Al je spelers hebben nog een lopend contract.'],[/Je eerste seizoen is nog bezig/,'medal','Nog geen erelijst','Na je eerste seizoen zie je hier je eindrangschikkingen.'],[/^0 spelers gevonden/,'search','Geen spelers gevonden','Pas de filters aan of kijk in een andere competitie.'],[/Er wordt niets gebouwd/,'club','Geen bouwprojecten','Start een project hieronder.']];

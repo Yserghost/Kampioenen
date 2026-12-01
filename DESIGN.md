@@ -52,7 +52,7 @@ Screenshots van elk scherm rechtop (390x844 en 412x915) en liggend (915x412). Pe
 ## 3. Navigatie rechtop
 
 - **Vaste onderbalk** met vijf plekken: Home, Team, Transfers, Competitie en Meer. Meer opent de zijlade. Als bondscoach worden dat Home, Selectie, Team, Interlands en Meer.
-- **Grote groene DOORGAAN-knop** onderaan, altijd binnen bereik van de duim. Alleen in het zoekscherm staat die knop niet, omdat de knop bovenaan daar "zoeken" betekent.
+- **Grote groene DOORGAAN-knop** onderaan op Home, binnen bereik van de duim. Op de andere schermen staat alleen de onderbalk. In het zoekscherm heet de knop bovenaan ZOEKEN.
 - **Liggend:** de oude kopbalk met DOORGAAN blijft.
 
 ## 4. Schermen
@@ -63,7 +63,9 @@ Screenshots van elk scherm rechtop (390x844 en 412x915) en liggend (915x412). Pe
   - Goud vanaf 80, zilver vanaf 70, anders brons.
   - Grote score en positie, landcode en clublogo links, groot gezicht.
   - Naam in een band, zes statistieken in twee rijen.
-- **Vensters:** schuiven rechtop als een blad van onderen in beeld, met afgeronde hoeken bovenaan.
+- **Vensters:** donker, zoals de rest van het spel, en ze schuiven rechtop als een blad van onderen in beeld.
+- **Lijsten op telefoons:** in één kolom, zodat namen en waarden niet worden afgekapt.
+- **Start- en keuzeschermen:** donkere balken en kaartjes, met een gouden knop voor een nieuwe carrière.
 - **Team management:** minder drukte op het veld (het energiepercentage staat alleen nog op de bank en de spelerskaart), duidelijke icoontjes voor blessures en vermoeidheid.
 - **Club en Scouts:** op smalle telefoons in één kolom.
 
@@ -98,4 +100,3 @@ Screenshots van elk scherm rechtop (390x844 en 412x915) en liggend (915x412). Pe
 
 - Het live verslag kan nog een eigen veldje met de positie van de bal krijgen.
 - De lijsten met keuzelijsten bij KOPEN kunnen in een uitklapbaar filterblad.
-- De oude lichte vakjes in sommige vensters (meldingen, statistieken) kunnen nog donker worden.
