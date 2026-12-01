@@ -76,7 +76,7 @@ var DB97=[{id:'ENG', n:'Premier League', land:'Engeland', c:[
 ['Vicenza','VIC','#E30613','#FFFFFF',74,10,'Brivio/G/28/75/ITA,Méndez/M/23/78/URU,Ambrosetti/M/24/76/ITA,Luiso/F/28/78/ITA,Zauli/M/26/76/ITA'],
 ['Lecce','LEC','#FFED00','#C8102E',70,5,'Lorieri/G/36/72/ITA,Lucarelli/F/25/74/ITA,Casale/D/27/71/ITA,Annoni/M/26/71/ITA'],
 ['Atalanta','ATA','#1E71B8','#000000',74,12,'Pinato/G/27/74/ITA,Sottil/D/25/74/ITA,Morfeo/M/21/78/ITA,Caccia/F/24/75/ITA,Lentini/M/28/77/ITA,Inzaghi/F/22/72/ITA'],
-['Brescia','BRE','#003DA5','#FFFFFF',72,8,'Cervone/G/34/74/ITA,Bonometti/D/27/72/ITA,Hübner/F/30/77/ITA,Neri/M/27/73/ITA,Hagi/M/32/80/ROU'],
+['Brescia','BRE','#003DA5','#FFFFFF',72,8,'Cervone/G/34/74/ITA,Bonometti/D/27/72/ITA,Hübner/F/30/77/ITA,Neri/M/27/73/ITA'],
 ['Napoli','NAP','#12A0D7','#FFFFFF',72,15,'Taglialatela/G/28/76/ITA,Ayala/D/24/78/ARG,Turrini/D/24/72/ITA,Bellucci/F/25/74/ITA,Protti/F/30/75/ITA,Allegri/M/30/73/ITA']]},
 {id:'FRA', n:'Division 1', land:'Frankrijk', c:[
 ['RC Lens','RCL','#FFE600','#E30613',82,15,'Warmuz/G/27/81/FRA,Magnier/D/29/77/FRA,Lachor/D/27/76/FRA,Déhu/D/25/78/FRA,Ziani/M/26/78/FRA,Šmicer/M/24/82/CZE,Dacourt/M/23/80/FRA,Drobnjak/F/29/80/MNE,Vairelles/F/24/78/FRA,Foé/M/22/78/CMR,Debève/F/27/75/FRA'],
@@ -101,7 +101,7 @@ var DB97=[{id:'ENG', n:'Premier League', land:'Engeland', c:[
 ['Ajax','AJA','#D2122E','#FFFFFF',87,30,'Van der Sar/G/27/86/NED,Melchiot/D/21/78/NED,F. de Boer/D/27/85/NED,Blind/D/36/78/NED,Bogarde/D/27/80/NED,Witschge/M/28/79/NED,R. de Boer/M/27/84/NED,Litmanen/M/26/88/FIN,Laudrup/F/32/83/DEN,Arveladze/F/24/81/GEO,Babangida/F/21/79/NGA,Oliseh/M/23/81/NGA,Musampa/M/20/76/NED'],
 ['PSV','PSV','#ED1C24','#FFFFFF',86,30,'Waterreus/G/27/80/NED,Stam/D/25/86/NED,Faber/D/24/76/NED,Ooijer/D/23/79/NED,Numan/D/27/81/NED,Cocu/M/26/84/NED,Jonk/M/28/81/NED,Zenden/M/21/80/NED,Nilis/F/30/84/BEL,Vampeta/M/23/79/BRA'],
 ['Vitesse','VIT','#FFD200','#000000',80,15,'Van der Gouw/G/34/77/NED,Reuser/M/22/79/NED,Van den Brom/M/31/77/NED,Helder/F/26/76/NED,Machlas/F/24/82/GRE,Laros/F/24/76/NED,Cziommer/M/22/76/NED,Hofstede/D/27/75/NED'],
-['Feyenoord','FEY','#E30613','#FFFFFF',82,20,'Dekker/G/25/77/NED,Van Gastel/M/25/78/NED,Van Gobbel/D/26/78/NED,Konterman/D/26/77/NED,Bosvelt/M/27/79/NED,Cruz/F/24/80/ARG,Van Hooijdonk/F/27/82/NED,Somalia/F/26/76/NED,Van Wonderen/D/28/77/NED'],
+['Feyenoord','FEY','#E30613','#FFFFFF',82,20,'Dekker/G/25/77/NED,Van Gastel/M/25/78/NED,Van Gobbel/D/26/78/NED,Konterman/D/26/77/NED,Bosvelt/M/27/79/NED,Cruz/F/24/80/ARG,Van Somalia/F/26/76/NED,Van Wonderen/D/28/77/NED'],
 ['Willem II','WII','#E30613','#003A70',76,8,'Kakhaberidze/G/26/74/NED,Van Hoeven/D/27/74/NED,Konings/M/26/75/NED,Sanou/F/23/76/NED,Van Steen/M/25/74/NED'],
 ['sc Heerenveen','HEE','#0061AF','#FFFFFF',78,10,'De Wolf/G/26/76/NED,Hansma/D/27/75/NED,Tammer/D/25/75/NED,Korneev/M/31/76/RUS,Talan/F/21/77/NED,Hallaij/M/24/74/NED,Van der Weerden/M/27/75/NED'],
 ['FC Twente','TWE','#E10B17','#FFFFFF',76,8,'Hoogendorp/G/33/75/NED,Booy/D/31/75/NED,Wielaert/D/25/75/NED,Mulder/M/29/76/NED,Hoogma/D/28/75/NED,Vurens/M/22/75/NED,Gonsalves/F/22/75/NED'],

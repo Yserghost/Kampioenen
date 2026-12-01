@@ -355,7 +355,7 @@ var DBW05=[
 ['NK Pula','PUL','#FFDD00','#00843D',65,2,''],
 ['NK Međimurje','MED','#E30613','#000000',65,2,''],
 ['HNK Cibalia','CIB','#0055A4','#FFFFFF',66,2,'']]},
-{id:'SRB', n:'Prva liga SCG', land:'Servië', c:[
+{id:'SRB', n:'Prva liga SCG', land:'Servi\u00eb en Montenegro', c:[
 ['Crvena zvezda','CZV','#E30613','#FFFFFF',74,8,'Bašta/M/20/70/SRB,Milovanović/D/21/70/SRB'],
 ['Partizan','PAR','#000000','#FFFFFF',74,8,''],
 ['FK Vojvodina','VOJ','#E30613','#FFFFFF',68,2,''],
