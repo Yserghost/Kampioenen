@@ -1,0 +1,23 @@
+(function(){ var X={
+POR:[['João','Tiago','Rui','Diogo','Pedro','André','Gonçalo','Rafael','Bruno','Nuno'],['Silva','Santos','Ferreira','Pereira','Costa','Oliveira','Rodrigues','Martins','Sousa','Fernandes']],
+SCO:[['Callum','Lewis','Ryan','Scott','Kieran','Jamie','Ross','Craig','Liam','Euan'],['MacDonald','Campbell','Stewart','Robertson','Murray','Reid','Fraser','Ross','Henderson','Paterson']],
+TUR:[['Emre','Burak','Mert','Kerem','Arda','Yusuf','Oğuz','Cenk','Ozan','Berkay'],['Yılmaz','Kaya','Demir','Şahin','Çelik','Aydın','Öztürk','Arslan','Doğan','Koç']],
+GRE:[['Giorgos','Nikos','Kostas','Dimitris','Giannis','Christos','Panagiotis','Vasilis','Alexandros','Thanasis'],['Papadopoulos','Georgiou','Nikolaou','Ioannou','Pappas','Karagiannis','Vlachos','Antoniou','Makris','Dimitriou']],
+AUT:[['Lukas','Florian','David','Stefan','Matthias','Philipp','Michael','Julian','Fabian','Simon'],['Gruber','Huber','Bauer','Wagner','Pichler','Steiner','Moser','Mayer','Hofer','Leitner']],
+SUI:[['Luca','Noah','Fabian','Silvan','Nico','Jan','Remo','Dario','Cédric','Kevin'],['Müller','Meier','Schmid','Keller','Weber','Huber','Brunner','Frei','Baumann','Gerber']],
+DEN:[['Mads','Mikkel','Rasmus','Frederik','Jonas','Oliver','Magnus','Emil','Lucas','Kasper'],['Jensen','Nielsen','Hansen','Pedersen','Andersen','Christensen','Larsen','Sørensen','Rasmussen','Kristensen']],
+SWE:[['Erik','Oscar','Viktor','Gustav','Elias','Hugo','Albin','Isak','Filip','Linus'],['Andersson','Johansson','Karlsson','Nilsson','Eriksson','Larsson','Olsson','Persson','Svensson','Gustafsson']],
+NOR:[['Ola','Jonas','Sander','Henrik','Magnus','Martin','Kristian','Eirik','Sindre','Tobias'],['Hansen','Johansen','Olsen','Larsen','Andersen','Pedersen','Nilsen','Berg','Haugen','Hagen']],
+POL:[['Jakub','Kacper','Mateusz','Bartosz','Michał','Kamil','Piotr','Szymon','Patryk','Filip'],['Nowak','Kowalski','Wiśniewski','Wójcik','Kamiński','Lewandowski','Zieliński','Szymański','Woźniak','Kozłowski']],
+CZE:[['Jakub','Tomáš','Lukáš','Ondřej','Martin','Jan','David','Petr','Adam','Filip'],['Novák','Svoboda','Novotný','Dvořák','Černý','Procházka','Kučera','Veselý','Horák','Němec']],
+CRO:[['Luka','Ivan','Marko','Josip','Mario','Ante','Petar','Matej','Filip','Domagoj'],['Horvat','Kovačević','Babić','Marić','Jurić','Novak','Knežević','Vuković','Marković','Petrović']],
+SRB:[['Nikola','Stefan','Marko','Lazar','Aleksandar','Miloš','Luka','Uroš','Nemanja','Filip'],['Jovanović','Petrović','Nikolić','Marković','Đorđević','Stojanović','Ilić','Stanković','Pavlović','Milošević']],
+UKR:[['Oleksandr','Andriy','Dmytro','Maksym','Vladyslav','Artem','Mykola','Serhiy','Bohdan','Yehor'],['Kovalenko','Bondarenko','Tkachenko','Shevchenko','Melnyk','Kravchenko','Boyko','Savchenko','Rudenko','Lysenko']],
+BRA:[['Gabriel','Lucas','Matheus','Pedro','Rafael','Guilherme','Vinícius','Thiago','Igor','Caio'],['Silva','Santos','Souza','Oliveira','Lima','Pereira','Costa','Ribeiro','Almeida','Carvalho']],
+ARG:[['Santiago','Matías','Nicolás','Facundo','Tomás','Agustín','Franco','Lautaro','Ezequiel','Gonzalo'],['González','Rodríguez','Fernández','López','Martínez','Gómez','Díaz','Pérez','Romero','Sosa']],
+USA:[['Tyler','Brandon','Jordan','Cole','Austin','Chris','Kyle','Drew','Logan','Jack'],['Smith','Johnson','Williams','Brown','Miller','Davis','Wilson','Moore','Taylor','Anderson']],
+MEX:[['Luis','José','Carlos','Jesús','Diego','Érick','Alexis','Ángel','Uriel','Raúl'],['Hernández','García','Martínez','López','González','Pérez','Sánchez','Ramírez','Torres','Flores']],
+EGY:[['Mohamed','Ahmed','Mahmoud','Omar','Mostafa','Karim','Hossam','Amr','Youssef','Tarek'],['Hassan','Ali','Ibrahim','Mahmoud','Abdelrahman','Salah','Fathy','Gaber','Hamdy','Saad']],
+MAR:[['Youssef','Hamza','Anas','Ayoub','Mehdi','Soufiane','Reda','Ilias','Achraf','Zakaria'],['El Idrissi','Benali','Alaoui','Bennani','Tazi','El Amrani','Ziani','Haddad','Chraibi','Berrada']],
+RSA:[['Thabo','Sipho','Themba','Lebo','Kagiso','Bongani','Siyabonga','Teboho','Lucky','Mandla'],['Nkosi','Dlamini','Mokoena','Khumalo','Mthembu','Ndlovu','Zulu','Mahlangu','Sithole','Molefe']]};
+ Object.keys(X).forEach(function(k){ NAMES[k]=X[k]; }); })();

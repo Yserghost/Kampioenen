@@ -1,0 +1,17 @@
+/* ---- compact en gecomprimeerd opslaan ---- */
+var PK=['id','n','pos','det','age','ovr','pot','club','nr','fit','form','mor','ct','goals','apps','inj','val','wage','ovrS','upW','loanFrom','optPrice','pre','preWage'];
+function packPL(P){ var out=[]; Object.keys(P).forEach(function(k){ var p=P[k], a=PK.map(function(f){ var v=p[f]; if(v===undefined) return null; if(typeof v==='number' && (f==='val'||f==='wage'||f==='preWage'||f==='optPrice')) return Math.round(v); return v; }), ex=null; Object.keys(p).forEach(function(f){ if(PK.indexOf(f)<0){ ex=ex||{}; ex[f]=p[f]; } }); if(ex) a.push(ex); out.push(a); }); return out; }
+function unpackPL(A){ var P={}; A.forEach(function(a){ var p={}; PK.forEach(function(f,i){ if(a[i]!==null && a[i]!==undefined) p[f]=a[i]; }); if(a.length>PK.length && a[PK.length]){ var ex=a[PK.length]; Object.keys(ex).forEach(function(f){ p[f]=ex[f]; }); } P[p.id]=p; }); return P; }
+function asciiJSON(o){ return JSON.stringify(o).replace(/[\u007f-\uffff]/g, function(c){ return '\\u'+('0000'+c.charCodeAt(0).toString(16)).slice(-4); }); }
+var LZMAX=63000;
+function c2ch(k){ return String.fromCharCode(k>=0xD800?k+0x800:k); }
+function ch2c(ch){ var k=ch.charCodeAt(0); return k>=0xE000?k-0x800:k; }
+function lzwC(s){ if(!s) return ''; var dict=new Map(), next=256, out=[], w=s.charCodeAt(0); for(var i=1;i<s.length;i++){ var c=s.charCodeAt(i), key=w*256+c, v=dict.get(key); if(v!==undefined){ w=v; } else { out.push(c2ch(w)); if(next<LZMAX) dict.set(key,next++); w=c; } } out.push(c2ch(w)); var res=''; for(var j=0;j<out.length;j+=8192) res+=out.slice(j,j+8192).join(''); return res; }
+function lzwD(z){ if(!z) return ''; var dict=[], next=256, k=ch2c(z[0]), prev=String.fromCharCode(k), out=[prev]; for(var i=1;i<z.length;i++){ k=ch2c(z[i]); var e; if(k<256) e=String.fromCharCode(k); else if(dict[k]!==undefined) e=dict[k]; else if(k===next) e=prev+prev[0]; else throw new Error('lzw'); out.push(e); if(next<LZMAX){ dict[next++]=prev+e[0]; } prev=e; } return out.join(''); }
+var NOSAVE=false, _saveT=null;
+function saveSoon(){ clearTimeout(_saveT); _saveT=setTimeout(function(){ _saveT=null; saveNow(); }, 600); }
+save=function(){ if(!S || NOSAVE) return; saveSoon(); };
+function saveNow(){ if(!S) return; try{ if(!S.slot){ S.slot='s'+Date.now().toString(36); } SLOT=S.slot; var data='\u0001Z'+lzwC(asciiJSON({S:S, CL:CL, P:packPL(PL)})); localStorage.setItem('kampioenen_'+S.slot, data); var L=slotList().filter(function(x){ return x.id!==S.slot; }), me=CL[S.club]; L.unshift({id:S.slot, club:me.n, s:me.s, c1:me.c1, c2:me.c2, era:ERA_().n, season:seasonLbl(), week:S.week}); localStorage.setItem('kampioenen_slots', JSON.stringify(L)); }catch(e){ try{ if(!save._warned){ save._warned=1; toast('Opslaan mislukt: de opslag is vol. Verwijder een oude carri\u00e8re.'); } }catch(x){} } }
+window.addEventListener('pagehide', function(){ if(_saveT){ clearTimeout(_saveT); _saveT=null; saveNow(); } });
+document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='hidden' && _saveT){ clearTimeout(_saveT); _saveT=null; saveNow(); } });
+load=function(id){ try{ var s=localStorage.getItem('kampioenen_'+id); if(s){ var o; if(s.charCodeAt(0)===1 && s[1]==='Z'){ o=JSON.parse(lzwD(s.slice(2))); o.PL=unpackPL(o.P); } else o=JSON.parse(s); S=o.S; CL=o.CL; PL=o.PL; SLOT=id; START_ERA=S.era; migrate(); return true; } }catch(e){ try{ console.error(e); }catch(x){} } return false; };

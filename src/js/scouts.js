@@ -1,0 +1,8 @@
+/* scouts */
+var SCN=['Rhodri Graham','Rafael \u00c1ngel','Piet Verhoeven','Marc Dewitte','Klaus Brenner','Luca Moretti','Jean Lemaire','Tom Hartley','Dirk Janssens','Pablo Ruiz'];
+function newScout(){ return {id:'sc'+Date.now().toString(36)+rnd(0,99), n:pick(SCN), pot:rnd(2,4), yth:rnd(2,4), exp:rnd(2,4), task:null, rep:'Nog geen rapport.'}; }
+function scoutsInit(){ if(!S.scouts) S.scouts=[newScout(), newScout()]; }
+function scoutWeek(){ scoutsInit(); S.scouts.forEach(function(sc){ var t=sc.task; if(!t) return; if(t.type==='opp') return; t.left--; if(t.left>0) return;
+  if(t.type==='lg'){ var list=Object.keys(PL).map(function(k){ return PL[k]; }).filter(function(p){ return p.club && CL[p.club] && CL[p.club].lg===t.lg && p.club!==S.club; }), n=0; list.forEach(function(p){ if(Math.random()<0.45+sc.pot*0.12){ S.scouted[p.id]=1; n++; } }); var best=list.filter(function(p){ return S.scouted[p.id] && p.age<=23; }).sort(function(a,b){ return b.pot-a.pot; }).slice(0,3); sc.rep=n+' spelers gescout in de '+lgName(t.lg)+'. Grootste talenten: '+best.map(function(p){ return p.n+' ('+CL[p.club].s+', '+p.age+' jaar, potentieel '+p.pot+')'; }).join(', ')+'.'; }
+  if(t.type==='yth'){ var g=pick(['DF','MF','FW','MF']), y=genPlayer(CL[S.club].lg,g,clamp(50+S.youthLvl+sc.yth*2+rnd(-3,4),45,80),rnd(16,18)); y.id='p'+(S.nextId++); y.club=null; y.det=detPos(g); y.fit=100; y.pot=clamp(y.ovr+rnd(10,18)+sc.yth*2,60,95); y.form=0; y.mor=80; y.ct=3; y.goals=0; y.apps=0; y.inj=0; y.val=valueOf(y); y.wage=wageOf(y); S.youthPool.push(y); sc.rep='Talent gevonden: '+y.n+' ('+y.age+' jaar, potentieel '+(y.pot-4)+' tot '+(y.pot+4)+'). Hij staat in je jeugdacademie.'; }
+  S.inbox.unshift({t:'Scoutingrapport van '+sc.n, d:sc.rep, w:S.week}); sc.task=null; }); }
