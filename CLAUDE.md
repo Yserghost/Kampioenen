@@ -60,8 +60,8 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
 - Snelheid: een speelweek simuleert 78 tot 80 competities en ongeveer 1.300 clubs (ongeveer 30 ms op een pc dankzij de lichte simulatie). Een opgeslagen carrière is ongeveer 460.000 tekens. Opslaan duurt ongeveer 180 ms en gebeurt daarom uitgesteld.
 
 ## Nog te doen (Jordy's plan)
-- **Fase 3, carrière:** trainersprofiel, trainerspunten (ook promoties), sterrenniveaus en clubs vrijspelen zijn klaar. Nog te doen: drie startmanieren (kleine club naar keuze, werkloos met aanbiedingen, een al vrijgespeelde club), jobaanbiedingen, ontslag volgens de strengheid per carrière (ontspannen, normaal, realistisch), bondscoach als aparte job, trainer en speler van het jaar.
-- **Landenploegen:** klaar (28 landen, EK, WK, Copa América, Afrika Cup en bondscoach). Een Gold Cup zit er nog niet in.
+- **Fase 3, carrière:** trainersprofiel, trainerspunten (ook promoties), sterrenniveaus en clubs vrijspelen zijn klaar. Jobaanbiedingen, ontslag volgens de strengheid en bondscoach bestaan ook. Nog te doen: drie startmanieren (kleine club naar keuze, werkloos met aanbiedingen, een al vrijgespeelde club) en trainer en speler van het jaar.
+- **Landenploegen:** klaar (tot 60 landen, EK, WK, Copa América, Afrika Cup en bondscoach). Een Gold Cup zit er nog niet in.
 - **Fase 4:** de vier tijdperken (1997/98, 2005/06, 2014/15, 2025/26) hebben de volledige wereld. Nog te doen: een live seizoen 2026/27 met de transfers van die zomer.
 - **Wensen:** carrière exporteren en importeren met een code, en een offline app-versie (manifest en service worker) met eigen icoon.
 
