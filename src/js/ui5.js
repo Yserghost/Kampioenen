@@ -1,7 +1,8 @@
 /* ================= FASE 1: simuleren, transfermarkt, groei, editor ================= */
 TITLES.trf='Transfers'; TITLES.editor='Editor';
 var TRTAB='offers', EDLG=null, EDCL=null;
-function winTxt(){ var W=winInfo(); return W.open ? 'Transferperiode ('+W.name+') open tot speelronde '+W.end+(W.deadline?': DEADLINEDAG!':'') : 'Transferperiode gesloten'+(W.next?', opent bij speelronde '+W.next:', opent na het seizoen'); }
+function nextWinTxt(){ var W=winInfo(); return W.next?'speelronde '+(W.next+1):'speelronde 1 (volgend seizoen)'; }
+function winTxt(){ var W=winInfo(); return W.open ? 'Transferperiode ('+W.name+') open tot speelronde '+W.end+(W.deadline?': DEADLINEDAG!':'') : 'Transfermarkt gesloten, volgende periode: '+nextWinTxt(); }
 function upMark(p){ return (p.upW!==undefined && S.week-p.upW<=1) ? ' <span style="color:#1E9A47">\u25B2</span>' : ''; }
 /* ---- dashboard zonder tenue/rugnummers, met transferstatus ---- */
 var _rDash0=rDash;
@@ -42,6 +43,7 @@ function rTrf(v){ var tabs=el('div','ttabs'); tabs.style.margin='0'; [['offers',
   var st=el('div','panel'); st.innerHTML='<h3 style="color:'+(trOpen()?'#5BE07A':'#FF9A8A')+'">'+winTxt()+'</h3><p class="muted">Spelers zoeken bij andere clubs doe je via Spelers zoeken. Vrije spelers kun je altijd aantrekken, ook buiten een transferperiode.</p>'; var sb=el('button','btnb sm','Spelers zoeken \u25B6'); sb.type='button'; sb.addEventListener('click', function(){ go('search'); }); st.appendChild(sb); v.appendChild(st);
   ({offers:trOffers, bargain:trBargain, loans:trLoans, sell:trSell})[TRTAB](v); }
 function trOffers(v){ var pn=el('div','panel'); pn.appendChild(el('h3','','Biedingen op je spelers')); if(!S.offers.length) pn.appendChild(el('p','',trOpen()?'Geen biedingen op dit moment. Zet spelers op de transferlijst om interesse te wekken.':'Buiten een transferperiode komen er geen biedingen.'));
+  if(!trOpen()){ pn.appendChild(el('p','','Transfermarkt gesloten, volgende periode: '+nextWinTxt()+'. Clubs die je spelers volgen, bieden bij de opening.')); (S.interest||[]).forEach(function(x){ var p=PL[x.pid], C=CL[x.club]; if(!p||!C) return; var r=el('div','',C.n+' volgt '+p.n+' ('+p.ovr+')'); r.style.cssText='padding:8px 0;border-top:1px solid #444a8a;font-weight:700'; pn.appendChild(r); }); }
   S.offers.forEach(function(o){ var p=PL[o.pid], r=el('div',''); r.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #444a8a'; r.appendChild(el('b','',(o.last?'Last minute: ':'')+CL[o.club].n+' biedt '+eur(o.amt)+' voor '+p.n+' ('+p.ovr+', waarde '+eur(p.val)+')'));
     var a=el('button','btnb sm green','Aanvaarden'); a.type='button'; a.addEventListener('click', function(){ sellPlayer(o.pid,o.club,o.amt); render(); });
     var c=el('button','btnb sm','Meer vragen (+25%)'); c.type='button'; c.addEventListener('click', function(){ if(Math.random()<0.45){ o.amt=Math.round(o.amt*1.25/1000)*1000; toast(CL[o.club].n+' verhoogt naar '+eur(o.amt)); } else { S.offers=S.offers.filter(function(x){ return x!==o; }); toast(CL[o.club].n+' haakt af'); } save(); render(); });
