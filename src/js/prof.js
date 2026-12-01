@@ -2,11 +2,12 @@
 var PROF=null, PKEY='kampioenen_profile', LV_TP=[0,40,120,250,450], LV_CAP=[0,66,71,77,83,999];
 function profNew(){ return {v:1, name:'Trainer', tp:0, prizes:[], goals:[], careers:[], created:Date.now()}; }
 function profLoad(){ try{ PROF=JSON.parse(localStorage.getItem(PKEY)||'null'); }catch(e){ PROF=null; } if(!PROF || typeof PROF!=='object') PROF=profNew(); ['prizes','goals','careers'].forEach(function(k){ if(!Array.isArray(PROF[k])) PROF[k]=[]; }); if(typeof PROF.tp!=='number') PROF.tp=0; return PROF; }
-function profSave(){ try{ localStorage.setItem(PKEY, JSON.stringify(PROF)); }catch(e){} if(typeof profSaveIDB==='function') profSaveIDB(); }
+function profSave(){ var j=JSON.stringify(PROF); try{ localStorage.setItem(PKEY, j); }catch(e){} try{ KV.set(PKEY, j); }catch(e){} }
 function profLevel(tp){ tp=tp===undefined?PROF.tp:tp; var l=1; LV_TP.forEach(function(x,i){ if(tp>=x) l=i+1; }); return l; }
 function profRep(){ return Math.min(100, Math.round(PROF.tp/6)); }
 function repLabel(r){ return r>=80?'Wereldtop':(r>=55?'Internationaal gerespecteerd':(r>=30?'Nationaal bekend':(r>=10?'Regionaal bekend':'Onbekend'))); }
 profLoad();
+KV.onReady(function(){ try{ var o=JSON.parse(KV.get(PKEY)||'null'); if(o && typeof o.tp==='number' && o.tp>PROF.tp){ PROF=o; ['prizes','goals','careers'].forEach(function(k){ if(!Array.isArray(PROF[k])) PROF[k]=[]; }); try{ localStorage.setItem(PKEY, JSON.stringify(PROF)); }catch(e){} } else profSave(); }catch(e){} });
 /* ---- punten ---- */
 addTP=function(n, why, prize){ if(!n) return; var lv0=profLevel(); PROF.tp+=n; if(S && S.coach) S.coach.tp=(S.coach.tp||0)+n; if(prize) PROF.prizes.push({n:prize, tp:n, season:S?seasonLbl():'', era:S?ERA_().n:'', club:S&&CL[S.club]?CL[S.club].n:''}); profSave();
   if(S && (!S.intl || !S.intl.quiet)){ S.inbox.unshift({t:'+'+n+' trainerspunten', d:why+'. Je hebt nu '+PROF.tp+' trainerspunten.', w:S.week}); alert_('+'+n+' trainerspunten', why+'.', 'profile'); try{ toast('+'+n+' trainerspunten'); }catch(e){} }
