@@ -29,13 +29,10 @@ function attrsOf(p){ var h=hashS(p.id+p.n), r=function(k){ return ((h>>(k*3))&15
   return ['spd','pas','sch','tkl','sta'].map(function(k,i){ return clamp(Math.round(base[i]+(o-75)*0.9+r(i)),20,99); }); }
 var PMAP={G:'GK',D:'DF',M:'MF',F:'FW'};
 var S=null, CL={}, PL={}, KEY='kampioenen_v2', START_ERA='live';
-var ERAS=[{id:'1976', n:'1976/77', year:1976, db:DB76, pw:2, money:0.012, eco:0.06, d:'Cruijff, Beckenbauer en Keegan. Twee punten voor een overwinning.'},
- {id:'1990', n:'1990/91', year:1990, db:DB90, pw:{d:2, ENG:3}, money:0.08, eco:0.25, d:'Van Basten, Maradona en Matth\u00e4us. In Engeland drie punten per zege, elders nog twee.'},
- {id:'1997', n:'1997/98', year:1997, db:DB97, pw:3, money:0.2, eco:0.4, d:'Ronaldo, Zidane en Bergkamp. Overal drie punten per zege.'},
- {id:'2005', n:'2005/06', year:2005, db:DB05.concat(typeof DBW05!=='undefined'?DBW05:[]), pw:3, money:0.45, eco:0.6, d:'Ronaldinho, Henry en een jonge Messi.'},
- {id:'2014', n:'2014/15', year:2014, db:DB14.concat(typeof DBW14!=='undefined'?DBW14:[]), pw:3, money:0.7, eco:0.8, d:'Messi tegen Ronaldo, De Bruyne bij Wolfsburg en Mertens bij Napoli.'},
- {id:'2020', n:'2020/21', year:2020, db:DB20.concat(typeof DBW20!=='undefined'?DBW20:[]), pw:3, money:0.95, eco:0.95, d:'Lewandowski, Haaland en Mbapp\u00e9.'},
- {id:'live', n:'2025/26', year:2025, db:DB.concat(DBW), pw:3, money:1, eco:1, d:'Het meest recente seizoen, met de transfers van de zomer van 2025.'}];
+var ERAS=[{id:'1997', n:'1997/98', year:1997, db:DB97.concat(typeof DBW97!=='undefined'?DBW97:[]), pw:3, money:0.2, eco:0.4, d:'Ronaldo, Zidane en Bergkamp. Overal drie punten per zege.'},
+ {id:'2005', n:'2005/06', year:2005, db:DB05.concat(typeof DBW05!=='undefined'?DBW05:[], typeof DBX05!=='undefined'?DBX05:[]), pw:3, money:0.45, eco:0.6, d:'Ronaldinho, Henry en een jonge Messi.'},
+ {id:'2014', n:'2014/15', year:2014, db:DB14.concat(typeof DBW14!=='undefined'?DBW14:[], typeof DBX14!=='undefined'?DBX14:[]), pw:3, money:0.7, eco:0.8, d:'Messi tegen Ronaldo, De Bruyne bij Wolfsburg en Mertens bij Napoli.'},
+ {id:'live', n:'2025/26', year:2025, db:DB.concat(DBW, typeof DBX!=='undefined'?DBX:[]), pw:3, money:1, eco:1, d:'Het meest recente seizoen, met de transfers van de zomer van 2025.'}];
 function ptsWin(lg){ var pw=S&&S.pw; if(pw && typeof pw==='object') return pw[lg]||pw.d||3; return pw||3; }
 function ERA_(){ var id=(S&&S.era)||START_ERA; return ERAS.filter(function(e){ return e.id===id; })[0]||ERAS[ERAS.length-1]; }
 function CURDB(){ return ERA_().db; }
@@ -49,10 +46,10 @@ function newGame(clubId, eraId){ START_ERA=eraId||START_ERA; S=null; S={v:3, slo
   CL={}; PL={};
   CURDB().forEach(function(L){ var ids=[], cc=L.cty||L.id; L.c.forEach(function(c,i){ var id=L.id+i; ids.push(id); var C={id:id, lg:L.id, n:c[0], s:c[1], c1:c[2], c2:c[3], rep:c[4], budget:c[5]*1e6, form:'4-4-2', pl:[], cap:Math.round((5000+Math.pow(Math.max(0,c[4]-60),2)*85)/500)*500, money:c[5]*1e6*0.35}; CL[id]=C;
     var list=c[6].split(',').filter(function(x){ var k=x?x.split('/').length:0; return k===4||k===5; }).map(function(s){ var f=s.split('/'); return {n:f[0], pos:PMAP[f[1]], age:+f[2], ovr:+f[3], nat:f[4]||cc}; });
-    var need={GK:3,DF:8,MF:8,FW:5}, have={GK:0,DF:0,MF:0,FW:0}; list.forEach(function(p){ have[p.pos]++; });
+    var need=(L.tier||1)>=3?{GK:2,DF:6,MF:6,FW:4}:{GK:3,DF:8,MF:8,FW:5}, have={GK:0,DF:0,MF:0,FW:0}; list.forEach(function(p){ have[p.pos]++; });
     var realN=list.length; Object.keys(need).forEach(function(k){ while(have[k]<need[k]){ var avg=c[4]-(realN>=10?rnd(8,14):(realN>=5?rnd(4,9):rnd(1,6))); list.push(genPlayer(cc,k,clamp(avg,40,80),rnd(19,31))); have[k]++; } });
     list.forEach(function(p,j){ var pid='p'+(S.nextId++); p.id=pid; p.club=id; p.nr=j+1; p.det=detPos(p.pos); p.fit=100; p.pot=clamp(p.ovr+(p.age<=20?rnd(5,14):(p.age<=23?rnd(2,8):(p.age<=26?rnd(0,3):0))),p.ovr,95); p.form=0; p.mor=70; p.ct=rnd(1,5); p.goals=0; p.apps=0; p.inj=0; p.val=valueOf(p); p.wage=wageOf(p); PL[pid]=p; C.pl.push(pid); }); });
-    S.lg[L.id]={id:L.id, cty:cc, tier:L.tier||1, cont:L.cont||'EU', clubs:ids, fx:fixtures(ids), round:0, table:{}}; ids.forEach(function(id){ S.lg[L.id].table[id]={p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}; }); });
+    S.lg[L.id]={id:L.id, cty:cc, tier:L.tier||1, cont:L.cont||'EU', grp:L.grp||null, clubs:ids, fx:fixtures(ids), round:0, table:{}}; ids.forEach(function(id){ S.lg[L.id].table[id]={p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}; }); });
   var me=CL[clubId]; S.money=Math.round(me.budget*0.45); me.lineup=null; genYouth(); initComps(); scoutsInit(); S.alerts=[]; Object.keys(PL).forEach(function(k){ PL[k].ovrS=PL[k].ovr; }); try{ var hm=+localStorage.getItem('kampioenen_half'); if(hm) S.set.halfMin=hm; }catch(e){} S.inbox.unshift({t:'Welkom bij '+me.n, d:'Het bestuur verwacht dat je '+boardGoal()+'. Je transferbudget is '+eur(S.money)+'.', w:0}); save(); }
 function genYouth(){ var me=CL[S.club]; S.youthPool=[]; var n=5+Math.floor(S.youthLvl/5); for(var i=0;i<n;i++){ var g=pick(['GK','DF','DF','MF','MF','FW','FW']), y=genPlayer(me.lg,g,clamp(46+Math.round(S.youthLvl*0.9)+rnd(-4,6),40,80),rnd(16,19)); y.id='p'+(S.nextId++); y.club=null; y.det=detPos(g); y.fit=100; y.pot=clamp(y.ovr+rnd(6,16)+Math.round(S.youthLvl/3),55,95); y.form=0; y.mor=80; y.ct=3; y.goals=0; y.apps=0; y.inj=0; y.val=valueOf(y); y.wage=wageOf(y); S.youthPool.push(y); } }
 function promoteYouth(i){ var y=S.youthPool[i], me=CL[S.club]; if(!y || S.promos<=0) return false; S.youthPool.splice(i,1); y.club=S.club; y.nr=nextNr(); PL[y.id]=y; me.pl.push(y.id); S.promos--; save(); return true; }

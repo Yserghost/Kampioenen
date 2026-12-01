@@ -2,10 +2,9 @@
 /* coëfficiënten per seizoen (eigen inschatting van de UEFA-ranglijst van toen, voor de 21 landen in het spel) */
 COEF0['2005']={ESP:95,ITA:90,ENG:88,GER:70,FRA:68,POR:56,NED:55,BEL:40,TUR:36,GRE:35,SCO:33,CZE:32,UKR:30,SUI:28,SRB:26,AUT:25,DEN:23,NOR:22,SWE:21,CRO:20,POL:18};
 COEF0['2014']={ESP:100,ENG:90,GER:85,ITA:70,POR:62,FRA:60,NED:50,UKR:46,BEL:45,TUR:40,GRE:39,SUI:37,CZE:30,AUT:28,CRO:26,DEN:25,SCO:24,POL:22,SWE:21,NOR:20,SRB:18};
-COEF0['2020']={ESP:100,ENG:98,GER:85,ITA:80,FRA:65,POR:56,NED:55,BEL:45,UKR:42,TUR:36,AUT:35,DEN:31,SCO:30,SUI:30,CZE:29,GRE:28,CRO:27,SRB:25,NOR:22,SWE:20,POL:19};
 var GS_SLOTS={cl:[4,4,4,3,3,2,2,2,1,1,1,1,1,1,1,1,0,0,0,0,0], el40:[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1], el48:[3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]};
-var CONTC_N={'2005':{na:'CONCACAF Champions Cup'}, '2014':{na:'CONCACAF Champions League'}, '2020':{na:'CONCACAF Champions League'}};
-function gsFormat(){ return !!S && ['2005','2014','2020'].indexOf(S.era)>=0 && allCty('EU').length>=14; }
+var CONTC_N={'2005':{na:'CONCACAF Champions Cup'}, '2014':{na:'CONCACAF Champions League'}};
+function gsFormat(){ return !!S && ['2005','2014'].indexOf(S.era)>=0 && allCty('EU').length>=14; }
 function gsSlots(){ return {cl:GS_SLOTS.cl, el:S.era==='2005'?GS_SLOTS.el40:GS_SLOTS.el48}; }
 function gsSorted(c, ids){ var T=c.table; return ids.slice().sort(function(a,b){ var A=T[a], B=T[b]; return B.pts-A.pts || (B.gf-B.ga)-(A.gf-A.ga) || B.gf-A.gf || CL[b].rep-CL[a].rep; }); }
 function gsGroupOf(c, id){ for(var i=0;i<c.groups.length;i++) if(c.groups[i].indexOf(id)>=0) return i; return -1; }
