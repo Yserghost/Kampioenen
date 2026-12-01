@@ -393,6 +393,26 @@ body:not(.hasnav) .toast{ bottom:24px !important; }
 .slot{ border-radius:14px; overflow:hidden; box-shadow:var(--sh1); }
 .pick button{ border-radius:14px !important; box-shadow:0 3px 0 rgba(0,0,0,.3); transition:transform .08s; } .pick button:active{ transform:translateY(2px); }
 .tr.card .m1, .tr.card .m3{ white-space:normal; overflow-wrap:anywhere; min-width:0; } .tr.card .m1 *, .tr.card .m3 *{ min-width:0; max-width:100%; overflow-wrap:anywhere; white-space:normal; }
+/* donkere vensters */
+.mcard{ background:linear-gradient(180deg,#242C70,#171E55) !important; color:#fff !important; border:1px solid rgba(255,255,255,.12); }
+.mcard h2{ color:#fff !important; } .mcard p, .mcard .rcomp{ color:#E3E6FB; } .mcard .muted{ color:var(--d-ink2) !important; }
+.mcard .vs .x{ color:var(--gold); } .mcard .res{ color:#fff !important; }
+.mcard .ibox{ background:rgba(255,255,255,.08) !important; color:#fff !important; border:1px solid rgba(255,255,255,.08); } .mcard .ibox .muted{ color:var(--d-ink2) !important; }
+.mcard .motm{ background:rgba(255,201,60,.16) !important; color:#fff !important; border:1px solid rgba(255,201,60,.35); }
+.mcard .glist small, .mcard .sb .sl{ color:var(--d-ink2) !important; } .mcard .sb .bar{ background:rgba(255,255,255,.12) !important; }
+#mBody .ilist .ires{ border-top-color:rgba(255,255,255,.12) !important; } #mBody .ires .won{ color:var(--gold) !important; }
+#mBody div[style*="#E3F6E8"], #mBody div[style*="227, 246, 232"]{ background:rgba(43,212,107,.16) !important; color:#fff !important; border:1px solid rgba(43,212,107,.35); }
+#mBody button[style*="#FFF3D6"], #mBody button[style*="255, 243, 214"]{ background:rgba(255,201,60,.16) !important; color:#fff !important; border:1px solid rgba(255,201,60,.35) !important; }
+#mBody .emptyst{ color:var(--d-ink2) !important; } #mBody .emptyst b{ color:#fff !important; }
+.mcard .codebox, .mcard input, .mcard select, .mcard textarea{ background:#fff; color:#1B1E44; }
+.mcard .pcard:not(.fut){ color:#1B1E44; }
+/* rustiger veld: rating en vermoeidheid kleiner en tegen het rondje */
+.pitch .tok .trt{ top:-2px; right:-8px; font-size:14px; line-height:15px; padding:0 2px; opacity:.95; }
+.pitch .tok .ico.tir{ display:none; } .pitch .tok .ico.inj{ top:22px; right:-8px; }
+.pitch .tok .en{ width:34px; }
+/* zonder DOORGAAN-knop minder ruimte onderaan */
+body.hasnav.nofab #gView{ padding-bottom:calc(96px + env(safe-area-inset-bottom)) !important; }
+body.nofab .toast{ bottom:calc(90px + env(safe-area-inset-bottom)) !important; }
 </style>
 </head>
 <body>
