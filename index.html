@@ -4389,8 +4389,8 @@ function newGame(clubId, eraId){ START_ERA=eraId||START_ERA; S=null; S={v:3, slo
   CURDB().forEach(function(L){ var ids=[], cc=L.cty||L.id; L.c.forEach(function(c,i){ var id=L.id+i; ids.push(id); var C={id:id, lg:L.id, n:c[0], s:c[1], c1:c[2], c2:c[3], rep:c[4], budget:c[5]*1e6, form:'4-4-2', pl:[], cap:Math.round((5000+Math.pow(Math.max(0,c[4]-60),2)*85)/500)*500, money:c[5]*1e6*0.35}; CL[id]=C;
     var list=c[6].split(',').filter(function(x){ var k=x?x.split('/').length:0; return k===4||k===5; }).map(function(s){ var f=s.split('/'); return {n:f[0], pos:PMAP[f[1]], age:+f[2], ovr:+f[3], nat:f[4]||cc}; });
     var need=(L.tier||1)>=3?{GK:2,DF:6,MF:6,FW:4}:{GK:3,DF:8,MF:8,FW:5}, have={GK:0,DF:0,MF:0,FW:0}; list.forEach(function(p){ have[p.pos]++; });
-    var realN=list.length; Object.keys(need).forEach(function(k){ while(have[k]<need[k]){ var avg=c[4]-(realN>=10?rnd(8,14):(realN>=5?rnd(4,9):rnd(1,6))); list.push(genPlayer(cc,k,clamp(avg,40,80),rnd(19,31))); have[k]++; } });
-    list.forEach(function(p,j){ var pid='p'+(S.nextId++); p.id=pid; p.club=id; p.nr=j+1; p.det=detPos(p.pos); p.fit=100; p.pot=clamp(p.ovr+(p.age<=20?rnd(5,14):(p.age<=23?rnd(2,8):(p.age<=26?rnd(0,3):0))),p.ovr,95); p.form=0; p.mor=70; p.ct=rnd(1,5); p.goals=0; p.apps=0; p.inj=0; p.val=valueOf(p); p.wage=wageOf(p); PL[pid]=p; C.pl.push(pid); }); });
+    list=list.concat(genFill(L, i, c, cc, list));
+    list.forEach(function(p,j){ var pid='p'+(S.nextId++); p.id=pid; p.club=id; p.nr=j+1; if(!p.gs){ p.det=detPos(p.pos); p.pot=clamp(p.ovr+(p.age<=20?rnd(5,14):(p.age<=23?rnd(2,8):(p.age<=26?rnd(0,3):0))),p.ovr,95); p.ct=rnd(1,5); } p.fit=100; p.form=0; p.mor=70; p.goals=0; p.apps=0; p.inj=0; p.val=valueOf(p); p.wage=wageOf(p); PL[pid]=p; C.pl.push(pid); }); });
     S.lg[L.id]={id:L.id, cty:cc, tier:L.tier||1, cont:L.cont||'EU', grp:L.grp||null, clubs:ids, fx:fixtures(ids), round:0, table:{}}; ids.forEach(function(id){ S.lg[L.id].table[id]={p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}; }); });
   var me=CL[clubId]; S.money=Math.round(me.budget*0.45); me.lineup=null; genYouth(); initComps(); scoutsInit(); S.alerts=[]; Object.keys(PL).forEach(function(k){ PL[k].ovrS=PL[k].ovr; }); try{ var hm=+localStorage.getItem('kampioenen_half'); if(hm) S.set.halfMin=hm; }catch(e){} S.inbox.unshift({t:'Welkom bij '+me.n, d:'Het bestuur verwacht dat je '+boardGoal()+'. Je transferbudget is '+eur(S.money)+'.', w:0}); save(); }
 function genYouth(){ var me=CL[S.club]; S.youthPool=[]; var n=5+Math.floor(S.youthLvl/5); for(var i=0;i<n;i++){ var g=pick(['GK','DF','DF','MF','MF','FW','FW']), y=genPlayer(me.lg,g,clamp(46+Math.round(S.youthLvl*0.9)+rnd(-4,6),40,80),rnd(16,19)); y.id='p'+(S.nextId++); y.club=null; y.det=detPos(g); y.fit=100; y.pot=clamp(y.ovr+rnd(6,16)+Math.round(S.youthLvl/3),55,95); y.form=0; y.mor=80; y.ct=3; y.goals=0; y.apps=0; y.inj=0; y.val=valueOf(y); y.wage=wageOf(y); S.youthPool.push(y); } }
@@ -4520,6 +4520,26 @@ var KV=(function(){ var cache={}, db=null, ready=false, waits=[], DBN='kampioene
       r.onsuccess=function(){ db=r.result; try{ var tx=db.transaction(ST,'readonly'), req=tx.objectStore(ST).openCursor(); req.onsuccess=function(){ var c=req.result; if(c){ if(!(c.key in cache)) cache[c.key]=c.value; c.continue(); } else { migrate(); finish(); } }; req.onerror=function(){ finish(); }; }catch(e){ finish(); } }; }catch(e){ finish(); } }
   return { get:function(k){ return (k in cache) ? cache[k] : lsGet(k); }, set:function(k,v){ if(big(k)){ cache[k]=v; put(k,v); } else lsSet(k,v); }, del:function(k){ delete cache[k]; if(db){ try{ var tx=db.transaction(ST,'readwrite'); tx.objectStore(ST).delete(k); }catch(e){} } lsDel(k); }, init:init, isReady:function(){ return ready; }, onReady:function(f){ if(ready) f(); else waits.push(f); }, usesIDB:function(){ return !!db; } };
 })();
+
+/* ---- verzonnen spelers met een vaste seed per club en seizoen: opslaan als verschil met de basis ---- */
+function seedRng(str){ var h=1779033703^str.length; for(var i=0;i<str.length;i++){ h=Math.imul(h^str.charCodeAt(i),3432918353); h=h<<13|h>>>19; } var a=h>>>0; return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function genFill(L, ci, c, cc, list){ var R=seedRng((S&&S.era||START_ERA)+'|'+L.id+'|'+ci), ri=function(a,b){ return a+Math.floor(R()*(b-a+1)); }, rp=function(a){ return a[Math.floor(R()*a.length)]; };
+  var need=(L.tier||1)>=3?{GK:2,DF:6,MF:6,FW:4}:{GK:3,DF:8,MF:8,FW:5}, have={GK:0,DF:0,MF:0,FW:0}; list.forEach(function(p){ have[p.pos]++; }); var realN=list.length, out=[];
+  Object.keys(need).forEach(function(k){ while(have[k]<need[k]){ var avg=c[4]-(realN>=10?ri(8,14):(realN>=5?ri(4,9):ri(1,6))), ovr=clamp(avg,40,80), age=ri(19,31), nat=cc;
+    if(R()<0.1 && typeof NTS!=='undefined'){ var ct=natCont(cc), oth=Object.keys(NTS).filter(function(x){ return x!==cc && NTS[x][4]===ct; }); if(oth.length) nat=rp(oth); }
+    var N=NAMES[nat]||NAMES[cc]||NAMES.BEL, p={n:rp(N[0])+' '+rp(N[1]), pos:k, age:age, ovr:ovr, nat:nat};
+    p.det=k==='GK'?'DM':rp(k==='DF'?['LA','CV','CV','RA']:(k==='MF'?['VM','AM','AM','VM']:['LV','RV','CA','CA'])); p.pot=clamp(ovr+(age<=20?ri(5,14):(age<=23?ri(2,8):(age<=26?ri(0,3):0))),ovr,95); p.ct=ri(1,5); p.gs=[L.id, ci, out.length]; out.push(p); have[k]++; } });
+  return out; }
+var BASEC={};
+function baseOf(gs){ var key=(S.era)+'|'+gs[0]+'|'+gs[1], arr=BASEC[key]; if(!arr){ var L=CURDB().filter(function(x){ return x.id===gs[0]; })[0]; if(!L) return null; var c=L.c[gs[1]], cc=L.cty||L.id; if(!c) return null;
+    var list=(c[6]||'').split(',').filter(function(x){ var k=x?x.split('/').length:0; return k===4||k===5; }).map(function(s){ var f=s.split('/'); return {pos:PMAP[f[1]]}; }), realN=list.length;
+    arr=genFill(L, gs[1], c, cc, list).map(function(p,gi){ p.club=L.id+gs[1]; p.nr=realN+gi+1; p.fit=100; p.form=0; p.mor=70; p.goals=0; p.apps=0; p.inj=0; p.val=valueOf(p); p.wage=wageOf(p); p.ovrS=p.ovr; return p; }); BASEC[key]=arr; }
+  return arr[gs[2]]||null; }
+var _packPL0=packPL, _unpackPL0=unpackPL;
+packPL=function(P){ var out=[]; Object.keys(P).forEach(function(k){ var p=P[k]; if(!p.gs){ out.push(_packPL0({x:p})[0]); return; } var b=baseOf(p.gs); if(!b){ out.push(_packPL0({x:p})[0]); return; } var d={id:p.id};
+    Object.keys(p).forEach(function(f){ if(f==='gs'||f==='id') return; var v=p[f]; if(typeof v==='number' && (f==='val'||f==='wage'||f==='preWage'||f==='optPrice')) v=Math.round(v); if(v!==b[f] && JSON.stringify(v)!==JSON.stringify(b[f])) d[f]=v; });
+    var gone=Object.keys(b).filter(function(f){ return f!=='gs' && !(f in p); }); if(gone.length) d.$x=gone; out.push(['G', p.gs, d]); }); return out; };
+unpackPL=function(A){ var P={}, rest=[]; A.forEach(function(a){ if(a && a[0]==='G'){ var b=baseOf(a[1]), p={}; if(b) Object.keys(b).forEach(function(f){ p[f]=b[f]; }); p.gs=a[1]; Object.keys(a[2]).forEach(function(f){ if(f==='$x') return; p[f]=a[2][f]; }); (a[2].$x||[]).forEach(function(f){ delete p[f]; }); P[p.id]=p; } else rest.push(a); }); var Q=_unpackPL0(rest); Object.keys(Q).forEach(function(k){ P[k]=Q[k]; }); return P; };
 
 (function(){ var X={
 POR:[['João','Tiago','Rui','Diogo','Pedro','André','Gonçalo','Rafael','Bruno','Nuno'],['Silva','Santos','Ferreira','Pereira','Costa','Oliveira','Rodrigues','Martins','Sousa','Fernandes']],
