@@ -40,6 +40,8 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
    - `ui11.js`: zoekfilters in het tabblad KOPEN (ook nationaliteit).
    - `intl.js`: 28 landenploegen (`NTS`, als clubs `NT_XXX` in `CL` met `nt`), wereldranglijst (Elo, startwaarden per seizoen in `NTR`), interlandperiodes (`winRounds`, rond speelronde 6, 11, 16 en 28), kwalificatie, WK/EK/Copa América/Afrika Cup in de zomer, bondscoachjob (`S.job` = club, nt of free; `S.ntc`), trainerspunten en strengheid (`S.coach`), jobaanbiedingen (`S.jobs`). Gebruik `clubIds()` in plaats van `Object.keys(CL)` als je alleen echte clubs wilt. Landen zonder genoeg echte spelers (oude seizoenen) krijgen virtuele internationals (`p.nto`), die nooit bij een club spelen.
    - `comps3.js`: Europese bekers in het formaat van 2005/06, 2014/15 en 2020/21 (Kampioenenbeker met 8 groepen van 4, Europabeker met 8 groepen van 5 of 12 groepen van 4, geen Conferentiebeker), coëfficiënten en plaatsen per seizoen.
+   - `match2.js`: wedstrijdstatistieken (balbezit, schoten, op doel, grote kansen), assists, ratings per speler (`p.rs`/`p.rn` = som×10 en aantal, per seizoen), man van de match, uitslagscherm, live verslag bij toppers, derby's (`DERBIES`) en finales, waarschuwing bij geblesseerde of vermoeide spelers.
+   - `club2.js`: contracten (automatisch verlengen, scherm Contracten, `S.renew`), clubhistoriek (`S.chist` per club: records, legendes, transferrecords), bouwprojecten met bouwtijd (`S.builds`: stadion, trainings- en jeugdcomplex).
    - `ui12.js`: schermen Interlands, Wereldranglijst, Selectie, Profiel en het dashboard als bondscoach.
    - `tail3.js`: opstart, menu's, instellingen en `window.__K` (testhaken).
 
