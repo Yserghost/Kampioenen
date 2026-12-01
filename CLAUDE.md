@@ -51,6 +51,7 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
    - `prof.js`: trainersprofiel los van de carrières (`PROF`, eigen opslagsleutel `kampioenen_profile`), trainerspunten per prijs (`prizeTP`, `addTP`), sterrenniveaus (`LV_TP`, `LV_CAP`, `profLevel`), clubs vrijspelen bij een nieuwe carrière (`rowLock`, `clubUnlocked`), scherm Trainersprofiel met export/import-code (`KP1.`), wisselbank met vaste volgorde (`me.bo`, `benchOrder`), terug-gebaar met de History API (`handleBack`).
    - `europe.js`: de 24 extra Europese landen (namen, bekers, coëfficiënten, landenploegen in `NTS_ALL`; `setNTS` kiest per tijdperk welke landenploegen bestaan: Montenegro vanaf 2006, Gibraltar vanaf 2013, Kosovo vanaf 2016; Rusland doet in 2025/26 niet mee in Europese bekers en toernooien).
    - `ui12.js`: schermen Interlands, Wereldranglijst, Selectie, Profiel en het dashboard als bondscoach.
+   - `ui13.js`: mobiele look: eigen SVG-iconen (`ICONS`, `ico()`), onderbalk en DOORGAAN-knop rechtop (`buildNav`), overgangen, optellend geld, feestanimatie (`celebrate`), trillingen (`buzz`, instelling `kampioenen_vib`), lege lijsten (`emptyStates`). Het designsysteem (kleuren, lettertypes, 8-punten-raster) staat in `DESIGN.md` en als CSS-variabelen onderaan `src/head.html`. Tekst is nooit kleiner dan 14 px.
    - `tail3.js`: opstart, menu's, instellingen en `window.__K` (testhaken).
 
 ## Belangrijk
@@ -64,8 +65,3 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
 - **Fase 4:** de vier tijdperken (1997/98, 2005/06, 2014/15, 2025/26) hebben de volledige wereld. Nog te doen: een live seizoen 2026/27 met de transfers van die zomer.
 - **Wensen:** carrière exporteren en importeren met een code, en een offline app-versie (manifest en service worker) met eigen icoon.
 
-## Stand van de lopende opdracht (deel 0, A, B, C)
-- Deel 0 (profiel, wisselbank, terug-gebaar, kaartjes): klaar.
-- Deel A (IndexedDB, seed-spelers, lichte simulatie): klaar. Meting voor/na (2025/26 en 1997/98): speelweek 47 → 27-29 ms, volledig seizoen 2,2 → 1,6 s, opslag 505-527K → 347-353K tekens, nieuwe carrière 88-112 → 80-115 ms, laden 71-88 → 70-105 ms, opstart 531 → 392 ms.
-- Deel B (rest van Europa): klaar.
-- Deel C (mobiele look, DESIGN.md): nog te doen.

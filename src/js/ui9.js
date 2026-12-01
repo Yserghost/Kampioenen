@@ -6,5 +6,5 @@
   var go=$('gGo'); if(go && go.parentNode) go.parentNode.insertBefore(mk(), go);
   var mt=document.querySelector('#sMenu .mtop'); if(mt){ mt.style.display='flex'; mt.style.alignItems='center'; mt.style.justifyContent='space-between'; mt.appendChild(mk()); } })();
 trow=(function(old){ return function(cols, tmpl, cls, on){ var r=old(cols, tmpl, cls, on); if(r.classList && r.classList.contains('card')){ var L=r.querySelector('.cl'); var txt=L?L.textContent.trim():''; if(/^\d{1,3}$/.test(txt) || (cols[0] && /^\s*(#|\d{1,3})\s*$/.test((cols[0][0]||'').replace(/<[^>]+>/g,'')))) r.classList.add('rank'); } return r; }; })(trow);
-function twoCol(v){ if(!NARROW()) return; var ps=Array.prototype.filter.call(v.children, function(c){ return c.classList && c.classList.contains('panel'); }); if(ps.length<2) return; var w=el('div','twocol'); v.insertBefore(w, ps[0]); ps.forEach(function(p){ w.appendChild(p); }); }
+function twoCol(v){ if(!NARROW() || window.innerWidth<560) return; var ps=Array.prototype.filter.call(v.children, function(c){ return c.classList && c.classList.contains('panel'); }); if(ps.length<2) return; var w=el('div','twocol'); v.insertBefore(w, ps[0]); ps.forEach(function(p){ w.appendChild(p); }); }
 ['rClub'].forEach(function(n){ var old=window[n]||eval(n); var f=function(v){ old(v); twoCol(v); }; if(n==='rClub') rClub=f; else rScouts=f; });
