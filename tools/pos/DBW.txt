@@ -1,0 +1,146 @@
+# 2025/26 overige competities (DBW)
+Birmingham City|rc vaa cccc
+Blackburn Rovers|c vaa cc
+Bristol City|ccr vaa c
+Charlton Athletic|rl vv c
+Coventry City|rcc vaaaa ccc
+Derby County|c va cc
+Hull City|c v ccc
+Ipswich Town|lcc vaaaaaa c
+Leicester City|rcc vvaa cc
+Middlesbrough|rc vaaa cc
+Millwall|cc vaa c
+Norwich City|c v cc
+Oxford United|l va c
+Portsmouth|cl vva rc
+Preston North End|c va cc
+Queens Park Rangers|cc vvaa c
+Sheffield United|l aa cc
+Sheffield Wednesday|cr a c
+Southampton|cccl vva rcc
+Stoke City|cc vaaa
+Swansea City|ccl ava cc
+Watford|c va ccc
+West Bromwich Albion|r vvaa c
+Wrexham|ccc vvaa cccrc
+AFC Wimbledon|c
+Barnsley|cva
+Blackpool|cca
+Bolton Wanderers|cvac
+Bradford City|ca
+Burton Albion|a
+Cardiff City|cr a cc
+Doncaster Rovers|ca
+Exeter City|c
+Huddersfield Town|cva
+Leyton Orient|vl
+Lincoln City|vc
+Luton Town|cc ava
+Mansfield Town|vc
+Northampton Town|c
+Peterborough United|va
+Plymouth Argyle|rvc
+Port Vale|c
+Reading|ra
+Rotherham United|cc
+Stevenage|c
+Stockport County|aac
+Wigan Athletic|cc
+Wycombe Wanderers|cc
+UD Almería|aaa
+Deportivo La Coruña|alc
+UD Las Palmas|aa
+Racing Santander|ra
+Sporting Gijón|c
+Real Valladolid|c
+Hertha BSC|aa
+FC Schalke 04|c
+1. FC Kaiserslautern|a
+Holstein Kiel|cc
+VfL Bochum|c
+Monza|c
+Palermo|c
+Sampdoria|c
+Montpellier HSC|a
+AS Saint-Étienne|caa
+Stade de Reims|a
+SL Benfica|cclr vvvaa rcc
+FC Porto|rccl vaaaa rlc
+Sporting CP|cccrl vvaaa rc
+SC Braga|aavvc
+Vitória SC|vc
+Celtic|rccl vvaa lcc
+Rangers|rcr vvaa rccc
+Heart of Midlothian|c
+Aberdeen|vc
+Galatasaray|rccl vvaaaa lcc
+Fenerbahçe|rcl vaa clc
+Beşiktaş|cc vaaa c
+Trabzonspor|ac
+Olympiacos|cl vaaa cc
+PAOK|aavc
+AEK Athene|c ava c
+Panathinaikos|c aaaa
+SK Sturm Graz|var
+FC Red Bull Salzburg|vav
+SK Rapid Wien|a
+FC Basel|a
+BSC Young Boys|ca
+FC København|vaacc
+FC Midtjylland|acc
+Malmö FF|c
+FK Bodø/Glimt|c vaaa c
+Lech Poznań|vc
+Legia Warszawa|cc
+SK Slavia Praha|ccr a c
+AC Sparta Praha|va
+FC Viktoria Plzeň|cc
+GNK Dinamo Zagreb|v
+HNK Hajduk Split|c
+Crvena zvezda|vaac
+Sjachtar Donetsk|cc aa c
+Dynamo Kyiv|vaaa
+Flamengo|rccl vvaaa rlc
+Palmeiras|ccl vaa cc
+Cruzeiro|aacc
+Fluminense|cacc
+Botafogo|cva
+EC Bahia|aac
+São Paulo FC|caac
+Grêmio|acc
+Atlético Mineiro|acr
+Santos FC|l
+Corinthians|avcc
+Vasco da Gama|ac
+Internacional|acc
+River Plate|rccl vvaaa ccc
+Boca Juniors|rcc vvaa cc
+Racing Club|ccc
+Estudiantes LP|vac
+Rosario Central|aacr
+Inter Miami|l vva rcr
+LAFC|acc
+LA Galaxy|aaa
+Seattle Sounders|ac
+Columbus Crew|vc
+FC Cincinnati|ac
+Orlando City|ac
+Philadelphia Union|c
+New York City FC|ac
+Atlanta United|ac
+Chicago Fire|ac
+St. Louis City|c
+Vancouver Whitecaps|vcc
+San Diego FC|aa
+Club América|aaac
+Guadalajara|ac
+UNAM Pumas|a
+CF Monterrey|caac
+Tigres UANL|aacc
+Deportivo Toluca|ac
+CF Pachuca|a
+Al Ahly|cl vaa
+Pyramids FC|aac
+Mamelodi Sundowns|rc va c
+Orlando Pirates|aac
+Kaizer Chiefs|c

@@ -1,0 +1,116 @@
+# 2005/06 hoofdcompetities (DB05)
+Chelsea|cccrl vvvaa lccc a
+Manchester United|rccllc vvava rccc
+Liverpool|rccll vvvaa cccc
+Arsenal|rcclc vvaaa cclc
+Tottenham Hotspur|rccl vvva ccc
+Blackburn Rovers|rcc avva cc
+Newcastle United|rcl vvaa cccc
+Bolton Wanderers|rccl vaa rc v
+West Ham United|lccc vaa ccc
+Wigan Athletic|rcl vvv cc
+Everton|rcc vaaa ccl
+Fulham|rcl v lrcc
+Charlton Athletic|rcl ava cc
+Middlesbrough|ccl vava ccc
+Manchester City|rcc vvaa rc
+Aston Villa|rcc vvva ccc
+Portsmouth|cc avv lc v
+Birmingham City|ccr vva cc v
+West Bromwich Albion|rcl vv ccc
+Sunderland|rc va cc
+FC Barcelona|rcclr vvaav lcrcr
+Real Madrid|rcclr vaaaa lccc
+Valencia CF|rccl vvaaa cc
+CA Osasuna|ccl vvaa ccc
+Sevilla FC|rccl vvaa cccc
+Celta de Vigo|rc va cr v
+Villarreal CF|rccl vv l av ccc
+Deportivo La Coruña|rccl vava ccc
+Getafe CF|lc aa cc
+Atlético Madrid|rcl vvaaa ccr
+Real Zaragoza|rcl vvvaa ccl
+Athletic Bilbao|rcc vav rccc
+RCD Mallorca|ccr a cc a
+Real Betis|rcc vvava ccc
+RCD Espanyol|rcc avaa cc
+Real Sociedad|cc vaa cc
+Racing Santander|rc aa cc
+Deportivo Alavés|c va cc
+Cádiz CF|c a cr
+Málaga CF|rc a c
+FC Bayern München|rccll vvvaaa ccc
+Werder Bremen|rccl vvva ccc
+Hamburger SV|lccc vva ccc
+FC Schalke 04|rccl vvaa ccr
+Bayer Leverkusen|rcc avavv cc a
+Hertha BSC|ccc vvaaa c v
+Borussia Dortmund|ccl vav lc
+1. FC Nürnberg|ccl cc av
+VfB Stuttgart|rccl vav ccc a
+Borussia Mönchengladbach|lc v c v c a
+1. FSV Mainz 05|cc v rcc
+Hannover 96|rc av cc
+Arminia Bielefeld|c vv cc
+Eintracht Frankfurt|cc va c
+VfL Wolfsburg|cc va cl
+1. FC Kaiserslautern|cvcr
+1. FC Köln|cccaa
+Juventus|rccrl vvaa cccc
+AC Milan|rcccl vvaa ccc v
+Inter|rcccc vvaa cclc
+Fiorentina|rccl vaav cc
+AS Roma|rccr vaaav cc
+Lazio|rcc vvv ccl
+Chievo|ccl aav cc
+Palermo|rcl vva ccc
+Livorno|cc vv cc
+Parma|ccl va c
+Empoli|r av cc
+Ascoli|c a cc
+Udinese|rcr vvv ccc
+Sampdoria|cc vva cc
+Reggina|c aa c v
+Cagliari|cl v ccl
+Siena|c v c
+Messina|c cc
+Lecce|a cc
+Treviso|c v c
+Olympique Lyonnais|rccl avvv r a ccc
+Girondins de Bordeaux|rcc va cc
+LOSC Lille|rl vva rc
+RC Lens|cc vv cc a
+Olympique de Marseille|rcc vaa cc v
+AJ Auxerre|rlcaav
+Stade Rennais|ccc a ccr
+OGC Nice|c va cc
+Paris Saint-Germain|rccl vaa cc
+AS Monaco|rc ava ccc
+Le Mans UC|c v r c
+AS Nancy-Lorraine|cr a c
+AS Saint-Étienne|cc va cc
+FC Nantes|avv c
+FC Sochaux|c v rc
+Toulouse FC|lr va c
+ES Troyes AC|v c
+AC Ajaccio|c v
+RC Strasbourg|cac
+FC Metz|c a
+PSV|ccr vav rc a r
+AZ Alkmaar|rcl vva c a c
+Feyenoord|crlva
+Ajax|ccvalacca
+FC Groningen|acc
+FC Utrecht|c a cc
+sc Heerenveen|cc v cc
+Roda JC|c va
+FC Twente|cc v c
+Vitesse|c
+NEC|c
+Heracles Almelo|a c
+RSC Anderlecht|lcr aav ccc c a
+Standard Luik|cc vva cl a
+Club Brugge|cc vvvaa cr a
+SV Zulte Waregem|a
+KAA Gent|a c
+KRC Genk|c aa

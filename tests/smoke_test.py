@@ -52,9 +52,42 @@ async def run_bids(w, h):
             ok = ok and r['venster'] == ['Aanvaarden', 'Meer vragen (+25%)', 'Weigeren'] and r['kaart'] and r['weigeren'] and r['tab'] and r['nieuws'] and r['bolletje']
         await b.close()
         return ok, r, errs
+async def run_kopen(w, h):
+    """KOPEN-zoekscherm: echte detailposities, Wil komen, positiefilter CA, filterblad, compacte rijen, Buitenkansjes."""
+    async with async_playwright() as p:
+        b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': w, 'height': h})
+        errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        await pg.goto(URL); await pg.wait_for_timeout(300)
+        r0 = await pg.evaluate(r"""()=>{ const K=window.__K; localStorage.setItem('kampioenen_wil','1');
+            K.newGame('ENG0','live'); const kane=Object.values(K.PL).find(x=>x.n==='Kane' && x.nat==='ENG');
+            K.newGame('ENG40','2026'); K._dbg.nosave(true); document.getElementById('sMenu').classList.add('hidden'); document.getElementById('sGame').classList.remove('hidden'); K.go('trf'); return kane?kane.det:null; }""")
+        await pg.wait_for_timeout(400)
+        r = await pg.evaluate(r"""()=>{ const rows=[...document.querySelectorAll('.krow')], f=rows[0].getBoundingClientRect(), m=document.querySelector('.kcnt span').textContent.match(/^([\d.]+) spelers? \u00b7 ([\d.]+) wil/);
+            return {first:Math.round(f.top), maxh:Math.max(...rows.map(e=>e.getBoundingClientRect().height)), vis:rows.filter(e=>{ const q=e.getBoundingClientRect(); return q.bottom<=innerHeight-70; }).length,
+              allWill:rows.every(e=>!e.classList.contains('no')), tot:m?+m[1].replace(/\./g,''):0, will:m?+m[2].replace(/\./g,''):0}; }""")
+        r['kane'] = r0
+        await pg.click('.kwill'); await pg.wait_for_timeout(150)
+        r['nietWil'] = await pg.evaluate("()=>document.querySelectorAll('.krow.no').length>0 && localStorage.getItem('kampioenen_wil')==='0'")
+        await pg.click('.kwill'); await pg.wait_for_timeout(150)
+        await pg.click('.kchip.kp.CA'); await pg.wait_for_timeout(150)
+        r['CA'] = await pg.evaluate("()=>{ const b=[...document.querySelectorAll('.krow .pb')].map(e=>e.textContent); return b.length>0 && b.every(x=>x==='CA'); }")
+        await pg.click('.kfil'); await pg.wait_for_timeout(300)
+        await pg.click('.ksheet .kgrp:nth-child(1) .kchip:nth-child(3)'); await pg.wait_for_timeout(100)
+        await pg.click('.kshow'); await pg.wait_for_timeout(350)
+        r['blad'] = await pg.evaluate("()=>{ const a=[...document.querySelectorAll('.krow small')].filter((e,i)=>i%2===0).map(e=>+(e.textContent.match(/(\\d+) j/)||[0,99])[1]); return document.querySelector('.kfil').textContent==='Filters · 1' && document.querySelectorAll('.kact .kchip').length===1 && a.length>0 && a.every(x=>x<=21); }")
+        await pg.click('.kact .kchip'); await pg.wait_for_timeout(150)
+        r['weg'] = await pg.evaluate("()=>document.querySelector('.kfil').textContent==='Filters' && !document.querySelector('.kact')")
+        r['buitenk'] = await pg.evaluate("()=>{ const K=window.__K; [...document.querySelectorAll('.ttabs button')].find(x=>x.textContent==='BUITENKANSJES').click(); const rows=[...document.querySelectorAll('.krow')]; return rows.length>0 && rows.every(e=>e.getBoundingClientRect().height<=60) && !!document.querySelector('.kfil'); }")
+        ok = r['kane'] == 'CA' and r['maxh'] <= 60 and r['allWill'] and 0 < r['will'] < r['tot'] and r['nietWil'] and r['CA'] and r['blad'] and r['weg'] and r['buitenk']
+        if w < 500: ok = ok and r['first'] < 330 and r['vis'] >= 8
+        await b.close()
+        return ok, r, errs
 async def main():
     ok = True
-    for (w, h) in [(412, 915), (915, 412)]:
+    for (w, h) in [(412, 915), (393, 873), (915, 412)]:
+        kok, kr, kerrs = await run_kopen(w, h)
+        print(f'{w}x{h} kopen:', json.dumps(kr, ensure_ascii=False), 'fouten:', kerrs[:3]); ok = ok and kok and not kerrs
+        if (w, h) == (393, 873): continue
         r, errs = await run(w, h)
         print(f'{w}x{h}:', json.dumps(r), 'fouten:', errs[:3]); ok = ok and not errs and r['matches'] > 30 and r['nt']['intl'] > 0 and r['slot'] and r['tactiek']
         bok, br, berrs = await run_bids(w, h)

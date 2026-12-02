@@ -1,0 +1,123 @@
+# 2014/15 hoofdcompetities (DB14)
+Chelsea|rcclcl vvvvaa lccc
+Manchester City|rcccll vvvaaaa ccc
+Arsenal|rrcccll vvvaa lccr a
+Manchester United|rrcccll vvaaaa ccc
+Tottenham Hotspur|rcccl vvvaaaa ccc
+Liverpool|rcccl vvvvvaa rcc a
+Southampton|rccl vvaa lcc
+Swansea City|rccl vvaaa cc
+Stoke City|rccl vvva crlc
+Crystal Palace|rccl vvvaa rcc
+Everton|rcccl vvaaa cc
+West Ham United|rccl vvvaa ccc
+West Bromwich Albion|rcc aavv ccc
+Leicester City|rccl vvvaa cc
+Newcastle United|rccl vvvaa cc
+Sunderland|rccl vaav ccc
+Aston Villa|rccl vvvaa cl
+Hull City|rccl vvaa cc
+Burnley|rccl vvaa cc
+Queens Park Rangers|rccc vvvaa cc
+FC Barcelona|rcccl vvvaa rlcl
+Real Madrid|rcccl vvaav rclc
+Atlético Madrid|rcccl vvava cccc
+Valencia CF|rccl vvvaa ccc
+Sevilla FC|rccc vvaaaa cc
+Villarreal CF|rccl vvaa ccc a
+Athletic Club|rccl vvvaa rc
+Celta de Vigo|rccl vva lcc
+Málaga CF|rcc vvva c aa
+RCD Espanyol|rccl vva lcc
+Rayo Vallecano|rcl vva cc
+Real Sociedad|rccl vvaa rcc
+Elche CF|lcc vva c
+Levante UD|rc avv cc
+Getafe CF|rcc aaaa c
+Deportivo La Coruña|rccl vv lcc
+Granada CF|rcc va cl a
+SD Eibar|rcc vva c a
+UD Almería|lc v l aa
+Córdoba CF|c aa c a
+FC Bayern München|rcccll vvvav rlcc
+VfL Wolfsburg|rccl vvvaaa cl a
+Borussia Mönchengladbach|rrccl vvaaaa cc
+Bayer Leverkusen|rccrl vvaaa cc
+FC Augsburg|rccl vvaa cc
+FC Schalke 04|cccrl vaaaa cc
+Borussia Dortmund|rcccll vvaaaaa cc
+TSG Hoffenheim|rccl vv c a cc
+Eintracht Frankfurt|rccl vvaa cc
+Werder Bremen|rccl vaa cc
+1. FSV Mainz 05|rccl vva c a
+1. FC Köln|rccl vva ccc
+Hannover 96|rccl vaaa cc
+VfB Stuttgart|cccr vvaa rc
+Hamburger SV|rccc vaaa cc
+Hertha BSC|rccl vva lc
+SC Freiburg|rcl vav cc
+SC Paderborn 07|rc vv c a
+Juventus|rcccl vvvva ccc
+AS Roma|rcclr vvvv lcrl
+Lazio|rccl vvaaaa cc
+Fiorentina|rccl vvvaaa rcc
+Napoli|rccl vvva rllcc
+Genoa|rccl vvvaa cc
+Sampdoria|rccl vvav ccc
+Inter|lccr vvaava ccl
+Torino|rccc vavv cc
+AC Milan|rcccl vvva rccr
+Palermo|cccl vva cc
+Sassuolo|rccl vvv rcl
+Hellas Verona|rccl vva lcc
+Chievo|rcc vva cc
+Empoli|rccl vva cc
+Udinese|rccl vvva cc
+Atalanta|rccl vvva cc
+Cagliari|rccl vvva lc a
+Paris Saint-Germain|rcccl vvvava clc
+Olympique Lyonnais|rccl vvvaa c
+AS Monaco|rcccl vvvaa cc a
+Olympique de Marseille|rccl vvva l a cc
+AS Saint-Étienne|rccl vvvaaa c
+Girondins de Bordeaux|rccl vvv c a c
+Montpellier HSC|rcc avav lc
+LOSC Lille|rccl vvva c
+Stade Rennais|rlc vv c a c
+EA Guingamp|lc vv cc
+OGC Nice|rcc vaaaa c
+SC Bastia|rcc cc
+SM Caen|rcl vva c a
+FC Nantes|cc va c a
+Stade de Reims|lcc c a c
+FC Lorient|l aa c
+Toulouse FC|rcc av lc
+Evian TG|vc
+FC Metz|cr aa c
+RC Lens|c
+PSV|rrccl vvaaa lcl
+Ajax|ccll vav l a clr
+AZ Alkmaar|rccl vava cc
+Feyenoord|lccr vvaa l a c
+Vitesse|rcl aa cc
+FC Groningen|cc av l v c
+PEC Zwolle|cc av c a
+FC Twente|cc va c
+sc Heerenveen|c v rc
+FC Utrecht|rc aa c
+ADO Den Haag|c v rc
+Heracles Almelo|l a
+Willem II|c v
+NAC Breda|c
+Go Ahead Eagles|a
+KAA Gent|crcl vaa c v
+Club Brugge|rccl vava lc
+RSC Anderlecht|alcavvaacc
+Standard Luik|acvcvc
+KV Kortrijk|vca
+Sporting Charleroi|cav
+KRC Genk|rc aava cc
+KSC Lokeren|aav
+SV Zulte Waregem|aca
+KV Mechelen|v
+KV Oostende|va
