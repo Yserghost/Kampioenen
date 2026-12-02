@@ -7,7 +7,7 @@ function rBadge(v){ return '<b class="rb '+rCls(v)+'">'+rFmt(v)+'</b>'; }
 function lastName(n){ return String(n).split(' ').slice(-1)[0]; }
 function pickW(ids, wf){ var w=ids.map(wf), t=w.reduce(function(a,b){ return a+b; },0); if(t<=0) return null; var r=Math.random()*t, j=0; while(j<ids.length-1 && r>w[j]){ r-=w[j]; j++; } return ids[j]; }
 function enrichMatch(h,a,r){ var sh=teamStr(h)+2.5, sa=teamStr(a), d=sh-sa, sc=r.sc, ids=[h,a];
-  var ph=clamp(Math.round(50+d*1.5+rnd(-7,7)),28,72), st={pos:[ph,100-ph], sh:[0,0], on:[0,0], big:[0,0], card:[0,0]};
+  var ph=clamp(Math.round(50+d*1.5+tacPosShift(h,a)+rnd(-7,7)),25,75), st={pos:[ph,100-ph], sh:[0,0], on:[0,0], big:[0,0], card:[0,0]};
   [0,1].forEach(function(i){ var g=sc[i], dd=i?-d:d; st.sh[i]=g*2+4+Math.max(0,Math.round(dd*0.35))+rnd(0,6); st.on[i]=Math.min(st.sh[i], g+rnd(1,3)+(dd>3?1:0)); st.big[i]=Math.max(Math.ceil(g*0.6), Math.min(st.on[i], Math.round(g*0.7)+rnd(0,2))); st.card[i]=rnd(0,3); });
   var lu=ids.map(function(id){ return lineupOf(id); }), F=ids.map(function(id){ return FORM[CL[id].form||'4-4-2']; });
   [r.gH, r.gA].forEach(function(gl,i){ (gl||[]).forEach(function(g){ if(Math.random()<0.78){ var c=lu[i].filter(function(k,j){ return k!==g.pid && F[i][j] && F[i][j][0]!=='GK'; }), as=pickW(c, function(k){ var j=lu[i].indexOf(k), ps=F[i][j]?F[i][j][0]:'MF'; return ps==='MF'?3:(ps==='FW'?2:1); }); if(as && PL[as]){ g.as=PL[as].n; g.asid=as; } } }); });

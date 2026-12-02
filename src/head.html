@@ -481,11 +481,23 @@ body.nofab .toast{ bottom:calc(90px + env(safe-area-inset-bottom)) !important; }
 .faccmp{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; width:100%; text-align:left; } .faccmp > div{ background:rgba(255,255,255,.06); border:1px solid var(--d-line); border-radius:12px; padding:10px 12px; } .faccmp .na{ border-color:rgba(43,212,107,.5); }
 .facprice{ font-weight:700; } .yn2{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
 .surpset{ display:flex; flex-direction:column; align-items:center; gap:6px; margin:4px 0 10px; } .surpset > p{ margin:0; color:#fff; font-size:18px; text-align:center; } .surpset .muted{ font-size:15px; color:var(--d-ink2); }
+/* tactiek (tac7.js) */
+.fgh{ margin:6px 0 0; font-size:17px; color:var(--gold); text-align:left; width:100%; } .fgrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:8px; width:100%; } .fgrid .btnb{ justify-content:center; font-size:16px; padding:4px 6px; white-space:normal; line-height:1.15; text-align:center; min-height:50px; }
+.tachd .tacnow{ display:flex; align-items:center; gap:14px; } .tacnow svg{ color:var(--gold); flex:none; } .tacnow small{ display:block; color:var(--d-mute); font-size:14px; } .tacnow b{ display:block; font-size:22px; font-family:var(--f-head); } .tacnow span{ color:var(--d-ink2); font-size:15px; }
+.tacgrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:8px; }
+.tacst{ display:grid; grid-template-columns:32px 1fr; gap:2px 8px; align-items:center; text-align:left; padding:10px; border-radius:14px; border:1px solid var(--d-line) !important; background:linear-gradient(180deg,#232B6C,#1C235C) !important; color:#fff !important; min-height:44px; }
+.tacst svg{ grid-row:span 2; color:var(--gold); } .tacst b{ font-size:17px; } .tacst span{ font-size:14px; color:var(--d-ink2); line-height:1.3; }
+.tacst.on{ border:2px solid var(--gold) !important; background:linear-gradient(180deg,#3A3F86,#2A2F70) !important; }
+.tacadj > b{ font-size:16px; margin-top:4px; } .tpills{ flex-wrap:wrap; justify-content:flex-start; margin:0 !important; }
+.tacfit ul{ margin:4px 0 0; padding-left:20px; font-size:15px; } .tacfit .pos{ color:var(--pos); font-weight:700; } .tacfit .neg{ color:var(--neg); font-weight:700; }
+.tacnext{ display:flex; flex-direction:column; gap:6px; width:100%; } .mytac, .opptac{ display:flex; align-items:center; gap:10px; text-align:left; font-size:15px; background:rgba(255,255,255,.06); border:1px solid var(--d-line); border-radius:12px; padding:8px 10px; } .mytac svg, .opptac svg{ color:var(--gold); flex:none; }
+.tacgo{ border:0 !important; background:none !important; color:var(--gold) !important; text-decoration:underline; font:inherit; padding:0 4px !important; min-height:0 !important; }
+.tacres{ font-size:15px; text-align:left; background:rgba(255,255,255,.06); border:1px solid var(--d-line); border-radius:12px; padding:8px 10px; width:100%; box-sizing:border-box; }
 </style>
 </head>
 <body>
 <div class="scr menu" id="sMenu">
-  <div class="mtop"><span class="logo">KAMPIOENEN</span><span class="ver" style="font-size:20px;font-weight:800">Versie 6</span></div>
+  <div class="mtop"><span class="logo">KAMPIOENEN</span><span class="ver" style="font-size:20px;font-weight:800">Versie 7</span></div>
   <div class="center"><div class="biglogo">KAMPIOENEN<small>VOETBALMANAGER</small></div>
     <button class="mbtn main" type="button" id="mPlay"><span class="ic">&#9917;</span><span class="t">SPEEL</span></button>
     <div class="mgrid"><button class="mbtn" type="button" id="mMuseum"><span class="ic">&#127942;</span><span class="t">MUSEUM</span></button><button class="mbtn" type="button" id="mSet"><span class="ic">&#9881;</span><span class="t">INSTELLINGEN</span></button><button class="mbtn" type="button" id="mAbout"><span class="ic">i</span><span class="t">OVER</span></button></div></div>
