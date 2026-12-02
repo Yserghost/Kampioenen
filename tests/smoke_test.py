@@ -32,7 +32,7 @@ async def run_bids(w, h):
         b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': w, 'height': h})
         errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto(URL); await pg.wait_for_timeout(300)
-        r = await pg.evaluate(r"""()=>{ const K=window.__K; K.newGame('BEL0','live'); K._dbg.nosave(true); let n=0; while(n<40 && !K.S.offers.length){ K.simOne(); n++; } K._dbg.nosave(false);
+        r = await pg.evaluate(r"""()=>{ const K=window.__K; K.newGame('BEL0','2026'); K._dbg.nosave(true); let n=0; while(n<40 && !K.S.offers.length){ K.simOne(); n++; } K._dbg.nosave(false);
             document.getElementById('sMenu').classList.add('hidden'); document.getElementById('sGame').classList.remove('hidden'); K.go('dash');
             const L=K.bidList(), rows=document.querySelectorAll('.bidrow').length, re=/^(Last minute: )?.+ biedt \u20ac[\d,]+( mln|k)? voor .+ \u00b7 [A-Z]{2} \u00b7 \d+ \u00b7 pot\. [\d?-]+ \u00b7 \d+ jaar \u00b7 waarde \u20ac/;
             return {offers:L.length, rows:rows, all:!!document.querySelector('.bidall'), alerts:document.querySelectorAll('#gView .hm-al').length, text:L.length?K.bidText(L[0]):'', fmt:L.every(o=>re.test(K.bidText(o)))}; }""")

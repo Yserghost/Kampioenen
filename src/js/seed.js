@@ -1,7 +1,7 @@
 /* ---- verzonnen spelers met een vaste seed per club en seizoen: opslaan als verschil met de basis ---- */
 function seedRng(str){ var h=1779033703^str.length; for(var i=0;i<str.length;i++){ h=Math.imul(h^str.charCodeAt(i),3432918353); h=h<<13|h>>>19; } var a=h>>>0; return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 function genFill(L, ci, c, cc, list){ var R=seedRng((S&&S.era||START_ERA)+'|'+L.id+'|'+ci), ri=function(a,b){ return a+Math.floor(R()*(b-a+1)); }, rp=function(a){ return a[Math.floor(R()*a.length)]; };
-  var need=(L.tier||1)>=3?{GK:2,DF:6,MF:6,FW:4}:{GK:3,DF:8,MF:8,FW:5}, have={GK:0,DF:0,MF:0,FW:0}; list.forEach(function(p){ have[p.pos]++; }); var realN=list.length, out=[];
+  var need=(L.tier||1)>=3?((S&&S.era||START_ERA)==='2026'?{GK:2,DF:7,MF:8,FW:5}:{GK:2,DF:6,MF:6,FW:4}):{GK:3,DF:8,MF:8,FW:5}, have={GK:0,DF:0,MF:0,FW:0}; list.forEach(function(p){ have[p.pos]++; }); var realN=list.length, out=[];
   Object.keys(need).forEach(function(k){ while(have[k]<need[k]){ var avg=c[4]-(realN>=10?ri(8,14):(realN>=5?ri(4,9):ri(1,6))), ovr=clamp(avg,40,80), age=ri(19,31), nat=cc;
     if(R()<0.1 && typeof NTS!=='undefined'){ var ct=natCont(cc), oth=Object.keys(NTS).filter(function(x){ return x!==cc && NTS[x][4]===ct; }); if(oth.length) nat=rp(oth); }
     var N=NAMES[nat]||NAMES[cc]||NAMES.BEL, p={n:rp(N[0])+' '+rp(N[1]), pos:k, age:age, ovr:ovr, nat:nat};
