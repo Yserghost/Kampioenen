@@ -22,10 +22,38 @@ async def run(w, h):
             await pg.evaluate(f"window.__K.go('{v}')")
         await b.close()
         return r, errs
+async def run_bids(w, h):
+    """Biedingen: info-regel, venster vanaf het startscherm, spelerskaart, tabblad Biedingen en Nieuws."""
+    async with async_playwright() as p:
+        b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': w, 'height': h})
+        errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        await pg.goto(URL); await pg.wait_for_timeout(300)
+        r = await pg.evaluate(r"""()=>{ const K=window.__K; K.newGame('BEL0','live'); K._dbg.nosave(true); let n=0; while(n<40 && !K.S.offers.length){ K.simOne(); n++; } K._dbg.nosave(false);
+            document.getElementById('sMenu').classList.add('hidden'); document.getElementById('sGame').classList.remove('hidden'); K.go('dash');
+            const L=K.bidList(), rows=document.querySelectorAll('.bidrow').length, re=/^(Last minute: )?.+ biedt \u20ac[\d,]+( mln|k)? voor .+ \u00b7 [A-Z]{2} \u00b7 \d+ \u00b7 pot\. [\d?-]+ \u00b7 \d+ jaar \u00b7 waarde \u20ac/;
+            return {offers:L.length, rows:rows, all:!!document.querySelector('.bidall'), alerts:document.querySelectorAll('#gView .hm-al').length, text:L.length?K.bidText(L[0]):'', fmt:L.every(o=>re.test(K.bidText(o)))}; }""")
+        ok = r['offers'] > 0 and r['rows'] == min(3, r['offers']) and r['all'] == (r['offers'] > 3) and r['alerts'] == 0 and r['fmt']
+        if r['offers']:
+            await pg.click('.bidrow'); await pg.wait_for_timeout(150)
+            r['venster'] = await pg.evaluate("()=>Array.from(document.querySelectorAll('#mBody .bidbtns button')).map(b=>b.textContent)")
+            await pg.click('#mBody .bname'); await pg.wait_for_timeout(150)
+            r['kaart'] = await pg.evaluate("()=>!!document.querySelector('#mBody .pcard')")
+            await pg.evaluate("()=>{ document.getElementById('mBox').classList.add('hidden'); const K=window.__K; K.go('dash'); }")
+            await pg.click('.bidrow'); await pg.wait_for_timeout(150); n0 = await pg.evaluate("()=>window.__K.bidList().length")
+            await pg.click('#mBody .bidbtns .red'); await pg.wait_for_timeout(150)
+            r['weigeren'] = await pg.evaluate(f"()=>window.__K.bidList().length==={n0}-1")
+            r['tab'] = await pg.evaluate("()=>{ const K=window.__K; K.go('trf'); document.querySelector('.ttabs button:nth-child(2)').click(); return document.querySelectorAll('.bidtab').length===K.bidList().length; }")
+            r['nieuws'] = await pg.evaluate("()=>{ window.__K.go('inbox'); return document.querySelectorAll('#gView .innews').length>0; }")
+            r['bolletje'] = await pg.evaluate("()=>{ window.__K.go('dash'); return document.querySelectorAll('.hm-dot').length>0; }")
+            ok = ok and r['venster'] == ['Aanvaarden', 'Meer vragen (+25%)', 'Weigeren'] and r['kaart'] and r['weigeren'] and r['tab'] and r['nieuws'] and r['bolletje']
+        await b.close()
+        return ok, r, errs
 async def main():
     ok = True
     for (w, h) in [(412, 915), (915, 412)]:
         r, errs = await run(w, h)
         print(f'{w}x{h}:', json.dumps(r), 'fouten:', errs[:3]); ok = ok and not errs and r['matches'] > 30 and r['nt']['intl'] > 0
+        bok, br, berrs = await run_bids(w, h)
+        print(f'{w}x{h} biedingen:', json.dumps(br, ensure_ascii=False), 'fouten:', berrs[:3]); ok = ok and bok and not berrs
     print('GESLAAGD' if ok else 'MISLUKT'); raise SystemExit(0 if ok else 1)
 asyncio.run(main())

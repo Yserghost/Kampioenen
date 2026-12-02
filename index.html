@@ -425,11 +425,38 @@ body.nofab .toast{ bottom:calc(90px + env(safe-area-inset-bottom)) !important; }
 .slot.new{ background:linear-gradient(90deg,#FFE08A,#FFC93C) !important; } .slot.new .info, .slot.new .info small{ color:#2A1E00 !important; } .slot.new button{ color:#2A1E00 !important; background:rgba(0,0,0,.08) !important; }
 #infoBody{ color:#fff; }
 .tr.card:not(.rank) .cr{ max-width:none !important; overflow:visible !important; white-space:nowrap; } .tr.card .cm{ min-width:0; overflow:hidden; } .tr.card .cs{ overflow-wrap:anywhere; }
+/* biedingen op je spelers (bids.js) */
+.bids{ display:flex; flex-direction:column; gap:8px; width:100%; }
+.bids.land{ width:min(100%,860px); margin:0 auto 10px; gap:6px; }
+.bids.land .bidrow{ padding:7px 12px; } .bids.land .bidln{ flex-direction:row; flex-wrap:wrap; align-items:baseline; column-gap:6px; } .bids.land .bl2::before{ content:'\00B7  '; }
+.bids.res{ margin-top:4px; }
+.bidh{ font-family:var(--f-head); font-size:19px; color:#fff; text-align:left; }
+.bidln{ display:flex; flex-direction:column; gap:2px; text-align:left; line-height:1.3; }
+.bidln .bl1{ font-size:16px; color:#fff; font-weight:500; } .bidln .bl2{ font-size:15px; color:var(--d-ink2); font-weight:600; }
+.bidrow{ width:100%; border:1px solid var(--d-line) !important; border-left:6px solid var(--pos) !important; background:linear-gradient(180deg,#232B6C,#1C235C) !important; color:#fff !important; border-radius:14px; padding:10px 12px; box-shadow:0 2px 0 rgba(0,0,0,.25); min-height:44px; }
+.bidrow.down{ border-left-color:var(--neg) !important; }
+.bidrow:active{ transform:translateY(2px); }
+.bamt.up{ color:var(--pos) !important; } .bamt.down{ color:var(--neg) !important; }
+.bamt.big{ font-size:30px; font-family:var(--f-head); line-height:1.1; }
+.bidall{ align-self:center; }
+.bname{ display:inline !important; border:0 !important; background:none !important; box-shadow:none !important; padding:0 !important; margin:0; min-height:0 !important; width:auto !important; font:inherit; font-weight:800 !important; color:var(--gold) !important; text-decoration:underline; text-underline-offset:3px; }
+.bidtab{ display:flex; flex-direction:column; gap:8px; padding:10px 0; border-top:1px solid rgba(255,255,255,.12); }
+.bidbtns{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+.bidhd{ display:flex; align-items:center; gap:14px; justify-content:center; font-size:18px; text-align:left; color:#fff; }
+.bidpl{ display:flex; align-items:center; gap:12px; background:rgba(255,255,255,.06); border:1px solid var(--d-line); border-radius:14px; padding:10px 12px; width:100%; text-align:left; box-sizing:border-box; }
+.bidpl .bpface{ flex:none; } .bidpl .bptx{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-width:0; }
+.bidpl .bname{ font-size:21px; } .bidpl .bptx > span{ font-size:15px; color:var(--d-ink2); font-weight:600; }
+.bidcmp{ font-weight:700; margin:0; } .bidcmp.up{ color:var(--pos) !important; } .bidcmp.down{ color:var(--neg) !important; }
+.innews{ margin:0 0 10px; }
+.hm-dot{ position:absolute; top:7px; right:9px; width:14px; height:14px; border-radius:50%; background:var(--pos); border:2px solid #1D245E; box-shadow:0 0 0 1px rgba(255,255,255,.3); box-sizing:border-box; }
+.hm-dot.warn{ background:var(--warn); } .hm-dot.acc{ background:#4DA3FF; }
+#bnav button{ position:relative; } .hm-dot.nv{ top:5px; right:auto; left:calc(50% + 7px); width:13px; height:13px; border-color:#090D2C; }
+.tile .th .thl{ display:inline-flex; align-items:center; gap:10px; } .tile .th .hm-dot{ position:static; flex:none; width:16px; height:16px; }
 </style>
 </head>
 <body>
 <div class="scr menu" id="sMenu">
-  <div class="mtop"><span class="logo">KAMPIOENEN</span><span class="ver" style="font-size:20px;font-weight:800">Versie 3</span></div>
+  <div class="mtop"><span class="logo">KAMPIOENEN</span><span class="ver" style="font-size:20px;font-weight:800">Versie 4</span></div>
   <div class="center"><div class="biglogo">KAMPIOENEN<small>VOETBALMANAGER</small></div>
     <button class="mbtn main" type="button" id="mPlay"><span class="ic">&#9917;</span><span class="t">SPEEL</span></button>
     <div class="mgrid"><button class="mbtn" type="button" id="mMuseum"><span class="ic">&#127942;</span><span class="t">MUSEUM</span></button><button class="mbtn" type="button" id="mSet"><span class="ic">&#9881;</span><span class="t">INSTELLINGEN</span></button><button class="mbtn" type="button" id="mAbout"><span class="ic">i</span><span class="t">OVER</span></button></div></div>
@@ -5713,7 +5740,7 @@ function winInfo(){ var L=myLeague(), n=L.fx.length, r=L.round, w=Math.round(n/2
   if(r>=ws && r<we) return {open:true, name:'winter', end:we, deadline:r===we-1, key:'w'+S.season};
   return {open:false, next:r<ws?ws:null}; }
 function trOpen(){ return winInfo().open; }
-function alert_(t,d,go){ S.alerts=S.alerts||[]; S.alerts.push({t:t, d:d||'', go:go||null}); }
+function alert_(t,d,go,k){ S.alerts=S.alerts||[]; var a={t:t, d:d||'', go:go||null}; if(k) a.k=k; S.alerts.push(a); }
 function myLeague(){ return S.lg[CL[S.club].lg]; }
 function myFixture(){ if(S.queue && S.queue.length) return S.queue[0].fx; var L=myLeague(), rd=L.fx[L.round]; if(!rd) return null; return rd.filter(function(m){ return m.h===S.club||m.a===S.club; })[0]||null; }
 function sorted(L){ return L.clubs.slice().sort(function(a,b){ var A=L.table[a], B=L.table[b]; return B.pts-A.pts || (B.gf-B.ga)-(A.gf-A.ga) || B.gf-A.gf; }); }
@@ -5768,8 +5795,8 @@ function incomingOffers(){ var me=CL[S.club], W=winInfo(); if(!S.interest) S.int
   if(!W.open){ var news=0; me.pl.forEach(function(pid){ var p=PL[pid]; if(p.loanFrom || news>=1 || S.interest.length>=8) return; var star=top.indexOf(pid)>=0, cnt=S.interest.filter(function(x){ return x.pid===pid; }).length; if(cnt>=2) return;
       var chance=(S.listed[pid]?0.06:0.003)+(star?0.04:0); if(Math.random()<chance){ var b=pickBidder(p, star, 0); if(!b || S.interest.some(function(x){ return x.pid===pid && x.club===b.id; })) return; S.interest.push({pid:pid, club:b.id, w:S.week}); news++; S.inbox.unshift({t:b.n+' volgt je speler '+p.n, d:'Bij de opening van de volgende transferperiode doen ze wellicht een bod.', w:S.week}); } });
     return; }
-  if(S.intKey!==W.key){ S.intKey=W.key; var n=0; S.interest.forEach(function(x){ var p=PL[x.pid]; if(p.loanFrom) return; var star=top.indexOf(x.pid)>=0, b=CL[x.club], amt=offerAmt(p, star); S.offers.push({pid:x.pid, club:b.id, amt:amt, w:S.week, last:false}); S.inbox.unshift({t:'Bod op '+p.n, d:b.n+' volgde hem al en biedt nu '+eur(amt)+'.', w:S.week}); n++; }); S.interest=[]; if(n) alert_(n+(n>1?' clubs bieden':' club biedt')+' op je spelers', 'Ze volgden je spelers al en bieden bij de opening van de transferperiode.', 'trf'); }
-  me.pl.forEach(function(pid){ var p=PL[pid]; if(p.loanFrom) return; var star=top.indexOf(pid)>=0, chance=(S.listed[pid]?0.4:0.02)+(star?0.18:0)+(W.deadline?0.1:0); if(Math.random()<chance && !S.offers.some(function(o){ return o.pid===pid; })){ var amt=offerAmt(p, star), b=pickBidder(p, star, amt); if(!b) return; S.offers.push({pid:pid, club:b.id, amt:amt, w:S.week, last:!!W.deadline}); S.inbox.unshift({t:(W.deadline?'Last minute: ':'')+'bod op '+p.n, d:b.n+' biedt '+eur(amt)+'.', w:S.week}); if(star||amt>=S.money*0.2) alert_((W.deadline?'Last minute: ':'')+b.n+' wil '+p.n, 'Bod: '+eur(amt)+'.', 'trf'); } }); }
+  if(S.intKey!==W.key){ S.intKey=W.key; var n=0; S.interest.forEach(function(x){ var p=PL[x.pid]; if(p.loanFrom) return; var star=top.indexOf(x.pid)>=0, b=CL[x.club], amt=offerAmt(p, star); var o1={pid:x.pid, club:b.id, amt:amt, w:S.week, last:false, nw:1}; S.offers.push(o1); S.inbox.unshift({t:'Bod op '+p.n, d:b.n+' volgde hem al en biedt nu '+eur(amt)+'.', w:S.week, bid:bidSnap(o1)}); n++; }); S.interest=[]; if(n) alert_(n+(n>1?' clubs bieden':' club biedt')+' op je spelers', 'Ze volgden je spelers al en bieden bij de opening van de transferperiode.', 'trf', 'bid'); }
+  me.pl.forEach(function(pid){ var p=PL[pid]; if(p.loanFrom) return; var star=top.indexOf(pid)>=0, chance=(S.listed[pid]?0.4:0.02)+(star?0.18:0)+(W.deadline?0.1:0); if(Math.random()<chance && !S.offers.some(function(o){ return o.pid===pid; })){ var amt=offerAmt(p, star), b=pickBidder(p, star, amt); if(!b) return; var o2={pid:pid, club:b.id, amt:amt, w:S.week, last:!!W.deadline, nw:1}; S.offers.push(o2); S.inbox.unshift({t:(W.deadline?'Last minute: ':'')+'bod op '+p.n, d:b.n+' biedt '+eur(amt)+'.', w:S.week, bid:bidSnap(o2)}); if(star||amt>=S.money*0.2) alert_((W.deadline?'Last minute: ':'')+b.n+' wil '+p.n, 'Bod: '+eur(amt)+'.', 'trf', 'bid'); } }); }
 function buyPlayer(pid, fee, wage, years){ var p=PL[pid], from=CL[p.club], me=CL[S.club]; S.money-=fee; if(from){ from.pl=from.pl.filter(function(x){ return x!==pid; }); from.money+=fee; from.lineup=null; } p.club=S.club; p.wage=wage; p.ct=years; p.nr=nextNr(); me.pl.push(pid); me.lineup=null; delete S.listed[pid]; S.inbox.unshift({t:p.n+' is binnen!', d:'Hij tekende voor '+years+' jaar aan '+eur(wage)+' per week'+(fee?', voor '+eur(fee):'')+'.', w:S.week}); save(); }
 function nextNr(){ var used={}; CL[S.club].pl.forEach(function(pid){ used[PL[pid].nr]=1; }); for(var i=1;i<99;i++) if(!used[i]) return i; return 99; }
 function sellPlayer(pid, club, amt){ var p=PL[pid], me=CL[S.club], to=CL[club]; me.pl=me.pl.filter(function(x){ return x!==pid; }); to.pl.push(pid); p.club=club; S.money+=amt; to.money-=amt; delete S.listed[pid]; me.lineup=null; to.lineup=null; S.offers=S.offers.filter(function(o){ return o.pid!==pid; }); S.inbox.unshift({t:p.n+' verkocht', d:'Hij vertrekt naar '+to.n+' voor '+eur(amt)+'.', w:S.week}); save(); }
@@ -6219,11 +6246,8 @@ function rTrf(v){ var tabs=el('div','ttabs'); tabs.style.margin='0'; [['offers',
   ({offers:trOffers, bargain:trBargain, loans:trLoans, sell:trSell})[TRTAB](v); }
 function trOffers(v){ var pn=el('div','panel'); pn.appendChild(el('h3','','Biedingen op je spelers')); if(!S.offers.length) pn.appendChild(el('p','',trOpen()?'Geen biedingen op dit moment. Zet spelers op de transferlijst om interesse te wekken.':'Buiten een transferperiode komen er geen biedingen.'));
   if(!trOpen()){ pn.appendChild(el('p','','Transfermarkt gesloten, volgende periode: '+nextWinTxt()+'. Clubs die je spelers volgen, bieden bij de opening.')); (S.interest||[]).forEach(function(x){ var p=PL[x.pid], C=CL[x.club]; if(!p||!C) return; var r=el('div','',C.n+' volgt '+p.n+' ('+p.ovr+')'); r.style.cssText='padding:8px 0;border-top:1px solid #444a8a;font-weight:700'; pn.appendChild(r); }); }
-  S.offers.forEach(function(o){ var p=PL[o.pid], r=el('div',''); r.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #444a8a'; r.appendChild(el('b','',(o.last?'Last minute: ':'')+CL[o.club].n+' biedt '+eur(o.amt)+' voor '+p.n+' ('+p.ovr+', waarde '+eur(p.val)+')'));
-    var a=el('button','btnb sm green','Aanvaarden'); a.type='button'; a.addEventListener('click', function(){ sellPlayer(o.pid,o.club,o.amt); render(); });
-    var c=el('button','btnb sm','Meer vragen (+25%)'); c.type='button'; c.addEventListener('click', function(){ if(Math.random()<0.45){ o.amt=Math.round(o.amt*1.25/1000)*1000; toast(CL[o.club].n+' verhoogt naar '+eur(o.amt)); } else { S.offers=S.offers.filter(function(x){ return x!==o; }); toast(CL[o.club].n+' haakt af'); } save(); render(); });
-    var x=el('button','btnb sm red','Weigeren'); x.type='button'; x.addEventListener('click', function(){ S.offers=S.offers.filter(function(y){ return y!==o; }); if(Math.random()<0.35){ S.reoffer=S.reoffer||[]; S.reoffer.push({pid:o.pid, club:o.club, amt:Math.round(o.amt*1.2/1000)*1000}); } save(); render(); });
-    r.appendChild(a); r.appendChild(c); r.appendChild(x); pn.appendChild(r); }); v.appendChild(pn); }
+  bidList().forEach(function(o){ var r=el('div','bidtab'); r.appendChild(bidEl(o, true));
+    var bt=el('div','bidbtns'); bidButtons(bt, o, function(){ render(); }); r.appendChild(bt); pn.appendChild(r); }); v.appendChild(pn); }
 function trBargain(v){ var pn=el('div','panel'); pn.innerHTML='<h3>Buitenkansjes</h3><p class="muted">Vrije spelers teken je meteen, gratis. Spelers met een aflopend contract kun je vanaf de wintertransferperiode een voorcontract geven: ze komen na het seizoen gratis over.</p>'; v.appendChild(pn);
   var t=el('div','tbl'), tm='54px 34px minmax(0,1.2fr) minmax(0,1fr) 110px 46px 46px 110px'; t.appendChild(trow([[''],[''],['SPELER'],['STATUS'],['BEOORDELING'],[''],['LFTD','num'],['','num']],tm,'hd'));
   var list=Object.keys(PL).map(function(k){ return PL[k]; }).filter(function(p){ return !p.nto && p.club!==S.club && !p.loanFrom && (!p.club || p.ct<=1); }).sort(function(a,b){ return b.ovr-a.ovr; }).slice(0,40);
@@ -6476,10 +6500,9 @@ rDash=(function(old){ return function(v){ if(!NARROW()){ old(v); return; } var m
     c.innerHTML='<span class="hm-k">'+(fx.comp?fx.comp+' \u00b7 '+fx.rname:lgName(me.lg)+' \u00b7 speelronde '+(L.round+1))+'</span><span class="hm-vs"><span class="crestc" style="width:46px;height:46px">'+crest(me,30)+'</span><b>'+ms+'</b><span class="hm-x">vs</span><b>'+os+'</b><span class="crestc" style="width:46px;height:46px">'+crest(O,30)+'</span></span><span class="hm-opp">'+O.n+' <small>('+(fx.h===S.club?'thuis':'uit')+')</small></span>';
     c.addEventListener('click', openMatch); wrap.appendChild(c); } else wrap.appendChild(el('div','hm-next','Het seizoen is afgelopen.'));
   var st=el('div','hm-stats'); [['Stand', pos+'e', T.pts+' ptn','table'],['Budget', eur(S.money), (trOpen()?'markt open':'markt dicht'),'trf'],['Bestuur', S.board+'%', 'doel: '+(S.goalPos?S.goalPos+'e':''),'club'],['Fans', S.fans+'%', '','club']].forEach(function(x){ var b=el('button','hm-st'); b.type='button'; b.innerHTML='<small>'+x[0]+'</small><b>'+x[1]+'</b>'+(x[2]?'<span>'+x[2]+'</span>':''); b.addEventListener('click', function(){ go(x[3]); }); st.appendChild(b); }); wrap.appendChild(st);
-  var al=[]; if(S.offers.length) al.push(['\uD83D\uDCE9 '+S.offers.length+' bod'+(S.offers.length>1?'en':'')+' op je spelers','trf','offers']); var W=winInfo(); if(W.open) al.push([(W.deadline?'\u23F0 Deadlinedag! ':'\uD83D\uDFE2 Transferperiode open tot ronde '+W.end),'trf','buy']); else al.push(['\uD83D\uDD34 Transfermarkt gesloten, volgende periode: '+nextWinTxt(),'trf','offers']); var inj=me.pl.filter(function(pid){ return PL[pid].inj && lineupOf(S.club).indexOf(pid)<0 && PL[pid].ovr>=teamStr(S.club)-2; }).length; if(S.promos>0 && (S.youthPool||[]).length) al.push(['\uD83C\uDF31 Je mag nog '+S.promos+' jeugdspeler'+(S.promos>1?'s':'')+' bevorderen','youth']);
-  al.slice(0,3).forEach(function(a){ var b=el('button','hm-al',a[0]); b.type='button'; b.addEventListener('click', function(){ if(a[2]) TRTAB=a[2]; go(a[1]); }); wrap.appendChild(b); });
+  var bk=bidBlock('dash'); if(bk) wrap.appendChild(bk);
   var bb=el('div','hm-best'); var bl=el('button','btnb green','\u2605 BESTE OPSTELLING'); bl.type='button'; bl.addEventListener('click', applyBestXI); var fe=el('span','hm-k', (me.form||'4-4-2')+' \u00b7 energie '+Math.round(lineupOf(S.club).reduce(function(a,pid){ return a+(PL[pid].fit||100); },0)/11)+'%'); bb.appendChild(bl); bb.appendChild(fe); wrap.appendChild(bb);
-  var g=el('div','hm-grid'); HM_ITEMS.forEach(function(it){ var b=el('button','hm-ic'); b.type='button'; var badge=''; if(it[0]==='trf' && S.offers.length) badge='<i>'+S.offers.length+'</i>'; if(it[0]==='youth' && S.promos>0 && (S.youthPool||[]).length) badge='<i>'+S.promos+'</i>'; b.innerHTML='<span class="e">'+(typeof icoFor==='function'?icoFor(it[0],it[1]):it[1])+'</span><span class="t">'+it[2]+'</span>'+badge; b.addEventListener('click', function(){ if(it[0]==='trf') TRTAB='buy'; go(it[0]); }); g.appendChild(b); }); wrap.appendChild(g);
+  var g=el('div','hm-grid'); HM_ITEMS.forEach(function(it){ var b=el('button','hm-ic'); b.type='button'; var badge=dotHTML(it[0]); b.innerHTML='<span class="e">'+(typeof icoFor==='function'?icoFor(it[0],it[1]):it[1])+'</span><span class="t">'+it[2]+'</span>'+badge; b.addEventListener('click', function(){ if(it[0]==='trf') TRTAB='buy'; go(it[0]); }); g.appendChild(b); }); wrap.appendChild(g);
   var two=el('div','hm-two');
   var tb=el('button','hm-box'); tb.type='button'; var ord=sorted(L), i0=Math.max(0,Math.min(ord.length-5,pos-3)); tb.innerHTML='<b class="hm-h">'+lgName(me.lg)+'</b>'+ord.slice(i0,i0+5).map(function(id,j){ var r=L.table[id]; return '<span class="hm-row'+(id===S.club?' me':'')+'"><em>'+(i0+j+1)+'</em><span>'+CL[id].n+'</span><b>'+r.pts+'</b></span>'; }).join(''); tb.addEventListener('click', function(){ COMPLG=me.lg; go('table'); }); two.appendChild(tb);
   var nb=el('button','hm-box'); nb.type='button'; nb.innerHTML='<b class="hm-h">Nieuws</b>'+((S.inbox||[]).slice(0,4).map(function(m){ return '<span class="hm-news">'+m.t+'</span>'; }).join('')||'<span class="hm-news">Nog geen berichten.</span>'); nb.addEventListener('click', function(){ go('inbox'); }); two.appendChild(nb); wrap.appendChild(two);
@@ -6767,14 +6790,13 @@ function rNtDash(v){ var wrap=el('div','hm ntd'), fx=myFixture();
   wrap.appendChild(card);
   var st=el('div','hm-stats'); [['Ranglijst', rk+'e', starTxt(ntStars(c)),'rank'],['Sterkte', String(Math.round(teamStr(id))), (CL[id].form||'4-4-2'),'team'],['Selectie', CL[id].pl.length+'/26', CL[id].pl.filter(function(k){ return PL[k] && PL[k].inj; }).length+' geblesseerd','squad'],['Vorm', (S.coach.ntForm||[]).slice(-5).join(' ')||'–', 'laatste duels','intl']].forEach(function(x){ var b=el('button','hm-st'); b.type='button'; b.innerHTML='<small>'+x[0]+'</small><b>'+x[1]+'</b><span>'+x[2]+'</span>'; b.addEventListener('click', function(){ go(x[3]); }); st.appendChild(b); }); wrap.appendChild(st);
   var al=el('button','hm-al'); al.type='button'; al.innerHTML='🎯 Doel van de bond: '+ntGoal(c); al.addEventListener('click', function(){ go('profile'); }); wrap.appendChild(al);
-  if((S.jobs||[]).length){ var al2=el('button','hm-al'); al2.type='button'; al2.textContent='💼 '+S.jobs.length+' jobaanbieding(en)'; al2.addEventListener('click', function(){ go('profile'); }); wrap.appendChild(al2); }
-  var g=el('div','hm-grid'); [['squad','📋','Selectie'],['team','👕','Opstelling'],['intl','🌍','Interlands'],['rank','📈','Ranglijst'],['profile','👤','Profiel'],['world','🏆','Clubbekers'],['trophy','🥇','Trofeeën'],['inbox','📰','Nieuws']].forEach(function(it){ var b=el('button','hm-ic'); b.type='button'; b.innerHTML='<span class="e">'+(typeof icoFor==='function'?icoFor(it[0],it[1]):it[1])+'</span><span class="t">'+it[2]+'</span>'; b.addEventListener('click', function(){ go(it[0]); }); g.appendChild(b); }); wrap.appendChild(g);
+  var g=el('div','hm-grid'); [['squad','📋','Selectie'],['team','👕','Opstelling'],['intl','🌍','Interlands'],['rank','📈','Ranglijst'],['profile','👤','Profiel'],['world','🏆','Clubbekers'],['trophy','🥇','Trofeeën'],['inbox','📰','Nieuws']].forEach(function(it){ var b=el('button','hm-ic'); b.type='button'; b.innerHTML='<span class="e">'+(typeof icoFor==='function'?icoFor(it[0],it[1]):it[1])+'</span><span class="t">'+it[2]+'</span>'+dotHTML(it[0]); b.addEventListener('click', function(){ go(it[0]); }); g.appendChild(b); }); wrap.appendChild(g);
   var bx=el('div','hm-box'); bx.appendChild(el('span','hm-h','Je spelers bij hun club')); CL[id].pl.map(function(k){ return PL[k]; }).filter(Boolean).sort(function(a,b){ return b.ovr-a.ovr; }).slice(0,8).forEach(function(p){ var r=el('div','hm-row'); r.innerHTML='<span>'+p.ovr+'</span><span>'+p.n+' <em>'+(CL[p.club]?CL[p.club].s:'-')+'</em></span><span>'+p.apps+' wed., '+p.goals+' g'+(p.inj?' ✚':'')+'</span>'; bx.appendChild(r); }); wrap.appendChild(bx);
   v.appendChild(wrap); }
 rDash=(function(old){ return function(v){ if(noClub()){ rNtDash(v); return; } old(v); var fx=myFixture();
   if(fx && fx.intl){ var nc=v.querySelector('.hm-next'), C1=CL[fx.h], C2=CL[fx.a], html='<span class="hm-k">Interlandperiode · '+fx.comp+'</span><span class="hm-vs"><span class="crestc" style="width:46px;height:46px">'+crest(C1,30)+'</span><span class="hm-x">vs</span><span class="crestc" style="width:46px;height:46px">'+crest(C2,30)+'</span></span><span class="hm-opp">'+C1.n+' – '+C2.n+' <small>(je club speelt niet)</small></span>';
     Array.prototype.forEach.call(v.querySelectorAll('.tile'), function(t){ var th=t.querySelector('.th'); if(th && /volgende wedstrijd/i.test(th.textContent)){ th.textContent='Interlands'; var tb=t.querySelector('.tb'); if(tb) tb.innerHTML='<span class="muted">'+fx.comp+', '+fx.rname+'</span><b style="font-size:22px">'+C1.n+' \u2013 '+C2.n+'</b><span>Je club speelt niet tijdens de interlandperiode.</span>'; } });
-    if(nc){ nc.innerHTML=html; } else { var b=el('button','hm-al'); b.type='button'; b.innerHTML='🌍 Interlandperiode: '+C1.n+' – '+C2.n+'. Je club speelt niet. Tik om te simuleren.'; b.style.cssText='display:block;width:min(100%,820px);margin:0 auto 12px;font-size:17px'; b.addEventListener('click', openMatch); v.insertBefore(b, v.firstChild); } }
+    if(nc){ nc.innerHTML=html; } }
   var d=v.querySelector('.dash'); if(d){ var last=S.intl&&S.intl.last, rk=ntRank(), home=ctyOf(CL[S.club].lg); d.appendChild(tile('Interlands','intl','<b style="font-size:20px">'+natChip(home)+' '+ntName(home)+': '+(rk.indexOf(home)+1)+'e</b><span class="muted">'+(toursOpen().length?toursOpen().map(function(T){ return T.name; }).join(', ')+' bezig':'Volgende periode na speelronde '+(winRounds()[Math.floor(S.intl.md/2)]||'-'))+'</span><span>'+(S.intl.called||[]).length+' speler(s) opgeroepen</span>')); } }; })(rDash);
 if(typeof HM_ITEMS!=='undefined'){ HM_ITEMS.splice(9,0,['intl','🌍','Interlands']); HM_ITEMS.push(['profile','👤','Profiel']); HM_ITEMS.push(['rank','📈','Ranglijst']); }
 /* ---- kop, menu en spelerskaart ---- */
@@ -7336,6 +7358,61 @@ $('mSet').addEventListener('click', function(){ setTimeout(function(){ var body=
 liveShow=(function(old){ return function(res, kind, done){ old(res, kind, done); var ov=LIVE; if(!ov) return; var mine=res.fx.h===S.club?0:(res.fx.a===S.club?1:-1); var feed=ov.querySelector('.lv-feed'); if(feed && window.MutationObserver){ var mo=new MutationObserver(function(ms){ ms.forEach(function(m){ Array.prototype.forEach.call(m.addedNodes, function(n){ if(n.classList && n.classList.contains('goal')) buzz(mine>=0?[80,40,80]:40); }); }); }); mo.observe(feed,{childList:true}); } }; })(liveShow);
 window.addEventListener('resize', function(){ if(S && !$('sGame').classList.contains('hidden')) buildNav(); });
 
+/* ================= biedingen op je spelers: info bij elk bod, venster op het startscherm, bolletjes op knoppen ================= */
+function bidEsc(t){ return String(t==null?'':t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+/* potentieel zoals op de spelerskaart (bereik of exacte waarde, volgens potRange) */
+function bidPot(p){ return String(potRange(p)).replace(/\s*-\s*/,'-'); }
+/* momentopname van een bod: ook bewaard bij het bericht in Nieuws */
+function bidSnap(o){ var p=PL[o.pid], C=CL[o.club]; if(!p) return null; return {pid:o.pid, c:o.club, cn:C?C.n:'', a:o.amt, n:p.n, d:p.det||p.pos, o:p.ovr, pt:bidPot(p), g:p.age, v:Math.round(p.val||0), l:o.last?1:0}; }
+function bidValid(o){ var p=o && PL[o.pid]; return !!(p && p.club===S.club && CL[o.club]); }
+function bidList(){ return (S.offers||[]).filter(bidValid).slice().reverse(); }
+function bidCls(s){ return s.a>=s.v?'up':'down'; }
+function bidName(s, nameBtn){ return (nameBtn && PL[s.pid])?'<button type="button" class="bname" data-pid="'+bidEsc(s.pid)+'">'+bidEsc(s.n)+'</button>':'<b>'+bidEsc(s.n)+'</b>'; }
+function bidParts(s, nameBtn){ var nm=bidName(s, nameBtn);
+  return { l1:(s.l?'Last minute: ':'')+'<b>'+bidEsc(s.cn)+'</b> biedt <b class="bamt '+bidCls(s)+'">'+eur(s.a)+'</b> voor '+nm,
+    l2:[bidEsc(s.d), s.o, 'pot. '+bidEsc(s.pt), s.g+' jaar', 'waarde '+eur(s.v)].join(' · ') }; }
+function bidText(s){ var x=bidParts(s.amt!==undefined?bidSnap(s):s, false); return (x.l1+' · '+x.l2).replace(/<[^>]+>/g,''); }
+function bidWire(root){ Array.prototype.forEach.call(root.querySelectorAll('.bname'), function(b){ b.addEventListener('click', function(e){ e.stopPropagation(); openPlayer(b.getAttribute('data-pid')); }); }); }
+/* x is een bod uit S.offers of een momentopname */
+function bidEl(x, nameBtn, tag){ var s=x.amt!==undefined?bidSnap(x):x, e=el(tag||'div','bidln '+bidCls(s)), q=bidParts(s, nameBtn); e.innerHTML='<span class="bl1">'+q.l1+'</span><span class="bl2">'+q.l2+'</span>'; if(nameBtn) bidWire(e); return e; }
+/* dezelfde werking als vroeger in het tabblad Biedingen */
+function bidAccept(o){ sellPlayer(o.pid, o.club, o.amt); return 'sold'; }
+function bidAsk(o){ if(Math.random()<0.45){ o.amt=Math.round(o.amt*1.25/1000)*1000; toast(CL[o.club].n+' verhoogt naar '+eur(o.amt)); save(); return 'raised'; } S.offers=S.offers.filter(function(x){ return x!==o; }); toast(CL[o.club].n+' haakt af'); save(); return 'gone'; }
+function bidRefuse(o){ S.offers=S.offers.filter(function(y){ return y!==o; }); if(Math.random()<0.35){ S.reoffer=S.reoffer||[]; S.reoffer.push({pid:o.pid, club:o.club, amt:Math.round(o.amt*1.2/1000)*1000}); } save(); return 'refused'; }
+function bidButtons(box, o, after){ [['Aanvaarden','green',bidAccept],['Meer vragen (+25%)','',bidAsk],['Weigeren','red',bidRefuse]].forEach(function(x){ var b=el('button','btnb sm '+x[1],x[0]); b.type='button'; b.addEventListener('click', function(){ if(!bidValid(o)){ closeBox(); render(); return; } after(x[2](o), o); }); box.appendChild(b); }); }
+/* klein venster met één bod */
+function openBidBox(o){ if(!bidValid(o)){ closeBox(); render(); return; } var p=PL[o.pid], C=CL[o.club], s=bidSnap(o), q=bidParts(s, true), w=el('div','bidbox'); w.style.display='contents';
+  w.appendChild(el('h2','', o.last?'LAST MINUTE BOD':'BOD OP JE SPELER'));
+  var hd=el('div','bidhd'); hd.innerHTML='<span class="crestc" style="width:56px;height:56px">'+crest(C,38)+'</span><span><b>'+bidEsc(C.n)+'</b> biedt<br><b class="bamt big '+bidCls(s)+'">'+eur(o.amt)+'</b></span>'; w.appendChild(hd);
+  var pr=el('div','bidpl'); pr.innerHTML='<span class="bpface">'+face(p,56)+'</span><span class="bptx">'+bidName(s, true)+'<span>'+q.l2+'</span></span>'; bidWire(pr); w.appendChild(pr);
+  var df=o.amt-(p.val||0), pct=p.val>0?Math.round(Math.abs(df)/p.val*100):0; w.appendChild(el('p','bidcmp '+bidCls(s), (df>=0?'+':'−')+eur(Math.abs(df))+' ('+pct+'% '+(df>=0?'boven':'onder')+' de waarde)'));
+  var bt=el('div','bidbtns'); bidButtons(bt, o, function(r){ if(r==='raised'){ render(); openBidBox(o); return; } if(r==='sold') toast(p.n+' vertrekt naar '+C.n); closeBox(); render(); }); w.appendChild(bt);
+  var x=el('button','btnb sm grey','Sluiten'); x.type='button'; x.addEventListener('click', closeBox); w.appendChild(x); openBox(w); }
+/* lijst met biedingen: 'dash' (rechtop), 'land' (liggend), 'res' (uitslagscherm, alleen nieuwe biedingen) */
+function bidBlock(kind){ if(!S || noClub()) return null; var all=bidList(), L=kind==='res'?all.filter(function(o){ return o.nw; }):all; if(!L.length) return null;
+  var box=el('div','bids '+kind); if(kind==='res') box.appendChild(el('b','bidh', L.length>1?'Nieuwe biedingen':'Nieuw bod'));
+  var show=L.slice(0,3); show.forEach(function(o){ var b=bidEl(o, false, 'button'); b.type='button'; b.classList.add('bidrow'); b.addEventListener('click', function(){ if(typeof buzz==='function') buzz(8); openBidBox(o); }); box.appendChild(b); });
+  if(all.length>show.length){ var a=el('button','btnb sm bidall','Alle biedingen ('+all.length+')'); a.type='button'; a.addEventListener('click', function(){ closeBox(); TRTAB='offers'; go('trf'); }); box.appendChild(a); }
+  return box; }
+/* bolletjes op knoppen in plaats van meldingen op het startscherm */
+var DOT_LBL={ok:'nieuw', warn:'dringend', acc:'nieuw'};
+function navDots(){ var d={}; if(!S) return d; if((S.jobs||[]).length) d.profile='acc'; if(noClub()) return d; var W=winInfo(); if(W.open) d.trf=W.deadline?'warn':'ok'; if(S.promos>0 && (S.youthPool||[]).length) d.youth='ok'; return d; }
+function dotHTML(k, D){ var c=(D||navDots())[k]; return c?'<b class="hm-dot '+c+'" role="img" aria-label="'+DOT_LBL[c]+'"></b>':''; }
+tile=(function(old){ return function(t, go_, body, cls){ var b=old(t, go_, body, cls); if(typeof go_==='string') b.setAttribute('data-go', go_); return b; }; })(tile);
+/* liggend: biedingen bovenaan en bolletjes op de tegels */
+rDash=(function(old){ return function(v){ old(v); if(!S || noClub() || NARROW()) return; var bk=bidBlock('land'); if(bk) v.insertBefore(bk, v.firstChild); var D=navDots(), seen={};
+  Array.prototype.forEach.call(v.querySelectorAll('.tile[data-go]'), function(t){ var k=t.getAttribute('data-go'), d=dotHTML(k, D), th=t.querySelector('.th'); if(seen[k]) return; seen[k]=1; if(d && th && !th.querySelector('.hm-dot')) th.innerHTML='<span class="thl">'+th.innerHTML+d+'</span>'; }); }; })(rDash);
+/* onderbalk rechtop */
+buildNav=(function(old){ return function(){ old(); var nav=$('bnav'); if(!nav || !S || !NARROW()) return; var tabs=navTabs(), D=navDots(); Array.prototype.forEach.call(nav.children, function(b, i){ var t=tabs[i]; if(t && D[t[0]] && !b.querySelector('.hm-dot')) b.insertAdjacentHTML('beforeend', dotHTML(t[0], D).replace('hm-dot ','hm-dot nv ')); }); }; })(buildNav);
+/* uitslagscherm: biedingen met info in plaats van de korte meldingen */
+growthAlertBlock=(function(old){ return function(w){ var A=S.alerts; S.alerts=(A||[]).filter(function(a){ return a.k!=='bid'; }); try{ old(w); } finally { S.alerts=A; }
+  var bk=bidBlock('res'); if(bk) w.appendChild(bk); var had=false; (S.offers||[]).forEach(function(o){ if(o.nw){ delete o.nw; had=true; } }); if(had) save(); }; })(growthAlertBlock);
+/* Nieuws: biedingen met dezelfde info (momentopname van toen het bod kwam) */
+rInbox=function(v){ var pn=el('div','panel'); if(!S.inbox.length) pn.appendChild(el('p','muted','Geen berichten.'));
+  S.inbox.forEach(function(m){ pn.appendChild(el('b','',m.t)); if(m.bid && m.bid.n){ var sn={}; Object.keys(m.bid).forEach(function(k){ sn[k]=m.bid[k]; }); if(/^Last minute/i.test(m.t)) sn.l=0; var e=bidEl(sn, true); e.classList.add('innews'); pn.appendChild(e); } else pn.appendChild(el('p','muted',m.d)); }); v.appendChild(pn);
+  if((S.news||[]).length){ var nw=el('div','panel'); nw.appendChild(el('h3','','Transfernieuws')); S.news.forEach(function(t){ nw.appendChild(el('p','',t)); }); v.appendChild(nw); } };
+migrate=(function(old){ return function(){ old(); if(!Array.isArray(S.offers)) S.offers=[]; if(!Array.isArray(S.inbox)) S.inbox=[]; }; })(migrate);
+
 /* ================= KOPPELING ================= */
 $('mPlay').addEventListener('click', renderSlots);
 $('mMuseum').addEventListener('click', function(){ var L=slotList(), h='<h3>Museum</h3>'; if(!L.length) h+='<p class="muted">Nog geen carri\u00e8res.</p>'; L.forEach(function(s){ var o=null; try{ o=JSON.parse(localStorage.getItem('kampioenen_'+s.id)); }catch(e){} var hs=o&&o.S&&o.S.hist||[]; h+='<p><b>'+s.club+'</b> ('+s.era+'): '+hs.length+' seizoenen, '+hs.filter(function(x){ return x.pos===1; }).length+' titels</p>'; }); showInfo('MUSEUM', h); });
@@ -7350,7 +7427,7 @@ function openDrawer(){ var d=$('drawer'); d.innerHTML=''; var x=el('button','x',
 function closeDrawer(){ $('drawer').classList.add('hidden'); $('scrim').classList.add('hidden'); }
 $('gMenu').addEventListener('click', openDrawer); $('scrim').addEventListener('click', closeDrawer);
 $('mBox').addEventListener('click', function(e){ if(e.target===$('mBox')) closeBox(); });
-window.__K={get S(){ return S; }, get CL(){ return CL; }, get PL(){ return PL; }, newGame:newGame, simMatch:simMatch, playRound:playRound, myFixture:myFixture, render:render, go:go, teamStr:teamStr, openPlayer:openPlayer, openBid:openBid, openMatch:openMatch, renderSlots:renderSlots, load:load, slotList:slotList, doNext:doNext, simUntil:simUntil, winInfo:winInfo, loanIn:loanIn, loanOut:loanOut, bigDeal:bigDeal, editPlayer:editPlayer, simOne:simOne, takeNT:takeNT, takeClub:takeClub, ntBegin:ntBegin, ntRank:ntRank, ntStars:ntStars, coachStars:coachStars, bigKind:bigKind, startBuild:startBuild, expiring:expiring, applyBestXI:applyBestXI, _dbg:{save:function(){ saveNow(); }, ai:function(){ aiTransfers(); }, off:function(){ incomingOffers(); }, chk:function(){ checkSpecials(); }, wk:function(){ weekly(null); }, nosave:function(b){ NOSAVE=b; }, natdbg:function(){ var out={}; Object.keys(PL).forEach(function(k){ var c=PL[k].nat; if(!c) return; var n=natName(c); if(typeof n!=='string') out[c]=typeof n+':'+String(n).slice(0,40); }); return out; }, raw:function(id){ return KV.get('kampioenen_'+id); }, idb:function(){ return KV.usesIDB(); }, zsize:function(o){ return lzwC(asciiJSON(o)).length; }, pack:function(){ return packPL(PL); }}};
+window.__K={get S(){ return S; }, get CL(){ return CL; }, get PL(){ return PL; }, newGame:newGame, simMatch:simMatch, playRound:playRound, myFixture:myFixture, render:render, go:go, teamStr:teamStr, openPlayer:openPlayer, openBid:openBid, openMatch:openMatch, renderSlots:renderSlots, load:load, slotList:slotList, doNext:doNext, simUntil:simUntil, winInfo:winInfo, loanIn:loanIn, loanOut:loanOut, bigDeal:bigDeal, editPlayer:editPlayer, simOne:simOne, takeNT:takeNT, takeClub:takeClub, ntBegin:ntBegin, ntRank:ntRank, ntStars:ntStars, coachStars:coachStars, bigKind:bigKind, startBuild:startBuild, expiring:expiring, applyBestXI:applyBestXI, openBidBox:openBidBox, bidList:bidList, bidText:bidText, _dbg:{save:function(){ saveNow(); }, ai:function(){ aiTransfers(); }, off:function(){ incomingOffers(); }, chk:function(){ checkSpecials(); }, wk:function(){ weekly(null); }, nosave:function(b){ NOSAVE=b; }, natdbg:function(){ var out={}; Object.keys(PL).forEach(function(k){ var c=PL[k].nat; if(!c) return; var n=natName(c); if(typeof n!=='string') out[c]=typeof n+':'+String(n).slice(0,40); }); return out; }, raw:function(id){ return KV.get('kampioenen_'+id); }, idb:function(){ return KV.usesIDB(); }, zsize:function(o){ return lzwC(asciiJSON(o)).length; }, pack:function(){ return packPL(PL); }}};
 var _rz=null; window.addEventListener('resize', function(){ clearTimeout(_rz); _rz=setTimeout(function(){ if(S && !document.getElementById('sGame').classList.contains('hidden')) render(); }, 250); });
 KV.init(); migrateOld(); showScr('sMenu');
 })();
