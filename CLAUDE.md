@@ -21,7 +21,7 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
    - Jordy wil dit **altijd** zonder te vragen: na een geslaagde test committen, pushen naar de werkbranch én die branch in `main` mergen en `main` pushen, zodat het meteen online staat.
    - Dit geldt ook als hij er niet om vraagt, en ook als hij in zijn prompt iets anders vraagt (bijvoorbeeld "zet het in een pull request"): pushen én samenvoegen in `main` doe je **altijd**. Maak je een pull request, voeg die dan meteen zelf samen.
    - **Enige uitzondering:** als hij vraagt om iets visueels aan te passen en hem eerst enkele screenshots voor en na te tonen. Dan push je de werkbranch, toon je de screenshots en voeg je pas samen nadat hij akkoord geeft.
-5. Verhoog bij **elke** update van het spel het versienummer bovenaan het hoofdmenu met 1 (`<span class="ver">Versie N</span>` in `src/head.html`), zodat Jordy op zijn telefoon kan controleren dat hij de nieuwe versie heeft. Huidige versie: **Versie 10** (de eerstvolgende update wordt Versie 11).
+5. Verhoog bij **elke** update van het spel het versienummer bovenaan het hoofdmenu met 1 (`<span class="ver" style="...">Versie N</span>` in `src/head.html`; let op het style-attribuut, controleer na het bouwen met `grep -o 'class="ver"[^<]*' index.html`), zodat Jordy op zijn telefoon kan controleren dat hij de nieuwe versie heeft. Huidige versie: **Versie 11** (de eerstvolgende update wordt Versie 12).
 6. Vertel Jordy daarna kort wat er nieuw is, welk versienummer hij moet zien en dat hij het spel op zijn telefoon opnieuw moet openen.
 
 ## Opbouw
