@@ -19,7 +19,7 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
    - Jordy wil dit **altijd** zonder te vragen: na een geslaagde test committen, pushen naar de werkbranch én die branch in `main` mergen en `main` pushen, zodat het meteen online staat.
    - Dit geldt ook als hij er niet om vraagt, en ook als hij in zijn prompt iets anders vraagt (bijvoorbeeld "zet het in een pull request"): pushen én samenvoegen in `main` doe je **altijd**. Maak je een pull request, voeg die dan meteen zelf samen.
    - **Enige uitzondering:** als hij vraagt om iets visueels aan te passen en hem eerst enkele screenshots voor en na te tonen. Dan push je de werkbranch, toon je de screenshots en voeg je pas samen nadat hij akkoord geeft.
-5. Verhoog bij **elke** update van het spel het versienummer bovenaan het hoofdmenu met 1 (`<span class="ver">Versie N</span>` in `src/head.html`), zodat Jordy op zijn telefoon kan controleren dat hij de nieuwe versie heeft. Huidige versie: **Versie 5** (de eerstvolgende update wordt Versie 6).
+5. Verhoog bij **elke** update van het spel het versienummer bovenaan het hoofdmenu met 1 (`<span class="ver">Versie N</span>` in `src/head.html`), zodat Jordy op zijn telefoon kan controleren dat hij de nieuwe versie heeft. Huidige versie: **Versie 6** (de eerstvolgende update wordt Versie 7).
 6. Vertel Jordy daarna kort wat er nieuw is, welk versienummer hij moet zien en dat hij het spel op zijn telefoon opnieuw moet openen.
 
 ## Opbouw
@@ -58,14 +58,15 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
    - `ui13.js`: mobiele look: eigen SVG-iconen (`ICONS`, `ico()`), onderbalk en DOORGAAN-knop rechtop (`buildNav`), overgangen, optellend geld, feestanimatie (`celebrate`), trillingen (`buzz`, instelling `kampioenen_vib`), lege lijsten (`emptyStates`). Het designsysteem (kleuren, lettertypes, 8-punten-raster) staat in `DESIGN.md` en als CSS-variabelen onderaan `src/head.html`. Tekst is nooit kleiner dan 14 px.
    - `bids.js`: biedingen op je spelers. Info-regel bij elk bod (`bidSnap`, `bidParts`, `bidEl`: naam, positie, score, potentieel via `potRange`, leeftijd, waarde en bedrag, groen boven en rood onder de waarde), venster met Aanvaarden/Meer vragen/Weigeren (`openBidBox`, `bidButtons`), lijst bovenaan het startscherm en op het uitslagscherm (`bidBlock`: max. 3, daarna knop Alle biedingen). Op het startscherm staan alleen nog biedingen als melding; de rest is een bolletje op de knop (`navDots`, `dotHTML`: Transfers bij een open transferperiode, oranje op deadlinedag; Jeugd als je spelers kunt bevorderen; Profiel bij jobaanbiedingen), ook op de onderbalk en liggend op de tegels. Een bericht in Nieuws over een bod bewaart een momentopname (`bid` in `S.inbox`); nieuwe biedingen hebben `o.nw` tot ze op het uitslagscherm getoond zijn; meldingen over biedingen hebben `k:'bid'` in `S.alerts`.
    - `coach5.js`: formatieslot (`S.formLock`, knop `.flock` naast de formatiekeuze; `applyBestXI` in `ui7.js` blijft dan binnen de formatie), trainingsscherm met 5 niveaus per speler (blokjes, voortgang `p.gp` naar het volgende punt, verwachte groei `trExpect`, energie en blessurerisico, uitleg, iedereen in één keer), faciliteiten met cijfers (`facInfo`, `facPanel`, `openFacBox`: nu → na upgrade met prijs en bouwtijd; vervangt `confirmBuild`) en het scherm Club en financiën.
+   - `surp6.js`: verrassingen per carrière (instelling `S.surp` = off, norm of veel bij een nieuwe carrière, `NEW_SURP`; `S.sseed` = carrièreseed). `surpApply` geeft spelers van 23 of jonger een afwijkend potentieel (Normaal: σ 2,5 en 3% parels +8 tot +15 (`p.pr`), 3% tegenvallers −5 tot −10; Veel: σ 3,6 en 6%/6%; score ≥ 85: hooguit ±1; nooit onder de score, max. 99). Echte spelers vertrekken van `potBase` (score +9 tot 20 jaar, +5 tot 23, +1 tot 26); verzonnen spelers krijgen het in `genFill` met een seed uit `S.sseed`, zodat er niets extra opgeslagen wordt. Groeitype `gType` (vroegrijp 25%, normaal 50%, laatbloeier 25%, daalleeftijd 29–33) wordt uit de seed afgeleid, niet opgeslagen. Scouting: `potRange` geeft een bereik van ±(12 − 1,5 × (netwerk − 1) − 4 × keer gescout), eigen spelers tellen als 2× gescout; `S.scouted[id]` is nu een teller. "Talenten zoeken" kan parels vinden (`pearlHunt`, `pearlNews`, `S.pearls`). Carrières zonder `S.sseed` (van vóór Versie 6) werken zoals vroeger.
    - `tail3.js`: opstart, menu's, instellingen en `window.__K` (testhaken).
 
 ## Training, groei en faciliteiten (formules in `mgmt.js`, ook gebruikt voor alle uitleg)
 - Wekelijkse groei (alleen je eigen spelers, één keer per competitiespeelronde): `growRate` = `trainBase` × leeftijd × trainingsniveau × speeltijd, maximaal 0,95. Elke week komt er `growRate × (0,5 tot 1,5)` bij `p.gp`; bij 1 stijgt de score met 1 punt. Geen groei boven het potentieel.
   - `trainBase` = 0,05 + 0,006 × trainingscomplex (niveau 1 tot 20).
-  - Leeftijd (`AGEG`): tot 23 jaar ×1,6, 24–28 ×1,0, vanaf 29 ×0,4.
+  - Leeftijd (`AGEG`, groeitype Normaal): tot 23 jaar ×1,6, 24–28 ×1,0, vanaf 29 ×0,4. Vroegrijp: tot 21 ×2,0, 22–23 ×1,6, daarna ×0,3. Laatbloeier: tot 21 ×1,1, 22–27 ×1,4, daarna ×0,45 (`GT` in `surp6.js`).
   - Speeltijd: gespeeld die week ×1,2, niet gespeeld ×0,85, uitgeleend ×1,3 (week zonder wedstrijd ×1).
-  - Einde seizoen (alle spelers, `endSeason`): na de verjaardag tot 24 jaar +0 tot +2 (niet boven het potentieel), vanaf 31 jaar −0 tot −3.
+  - Einde seizoen (alle spelers, `seasonAge`): na de verjaardag jonge spelers +0 tot +2 (niet boven het potentieel; tot 22/24/27 jaar volgens het groeitype, parels +0 tot +1 extra), vanaf de daalleeftijd (29–33, oude carrières 31) −0 tot −3.
 - Trainingsniveaus (`TRL`):
 
 | Niveau | Groei | Energie per week | Blessure op training per week |
@@ -79,7 +80,7 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
 - Energie: een wedstrijd kost 8 tot 14% (+4 bij hoge druk); elke week +`fitRecover` = 10 + 2 × medisch centrum; daarna het trainingseffect (tussen 40 en 100%). Oude waarde `extra` wordt in `migrate()` Intensief.
 - Medisch centrum (1–5): blessurekans per basisspeler per wedstrijd `matchInjChance` = 0,009 × (1,2 − 0,1 × niveau). Onderhoud +6.000 × eco per week per niveau.
 - Jeugdcomplex (1–20): `youthCount` = 5 + niveau/5 (naar beneden) talenten per seizoen, score 46 + 0,9 × niveau (−4 tot +6), potentieel score + 6 tot 16 + niveau/3.
-- Scoutingnetwerk (1–5): vanaf niveau 4 zie je het potentieel van alle spelers.
+- Scoutingnetwerk (1–5): in nieuwe carrières maakt elk niveau het potentieelbereik 1,5 punt nauwkeuriger (zie `surp6.js`); in oude carrières zie je vanaf niveau 4 het potentieel van alle spelers.
 - Stadion: toeschouwers `homeAtt`, tickets `ticketInc` (zelfde formule als `weekly`).
 
 ## Belangrijk
@@ -90,6 +91,7 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
 ## Nog te doen (Jordy's plan)
 - **Fase 3, carrière:** trainersprofiel, trainerspunten (ook promoties), sterrenniveaus en clubs vrijspelen zijn klaar. Jobaanbiedingen, ontslag volgens de strengheid en bondscoach bestaan ook. Nog te doen: drie startmanieren (kleine club naar keuze, werkloos met aanbiedingen, een al vrijgespeelde club) en trainer en speler van het jaar.
 - **Landenploegen:** klaar (tot 60 landen, EK, WK, Copa América, Afrika Cup en bondscoach). Een Gold Cup zit er nog niet in.
+- **Wereld:** er komen tijdens een carrière geen nieuwe verzonnen spelers bij in de rest van de wereld; alleen je jeugdacademie en scouts maken nieuwe talenten.
 - **Fase 4:** de vier tijdperken (1997/98, 2005/06, 2014/15, 2025/26) hebben de volledige wereld. Nog te doen: een live seizoen 2026/27 met de transfers van die zomer.
 - **Wensen:** carrière exporteren en importeren met een code, en een offline app-versie (manifest en service worker) met eigen icoon.
 
