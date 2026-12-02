@@ -7,6 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@500;600;700&family=Roboto+Condensed:wght@400;500;700;800&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0A0F3A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kampioenen">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{ color-scheme:dark; --bg:#0A0F3A; --bg2:#141A55; --head:#4A4D86; --body:#383B6E; --row:#C9CAD3; --row2:#D7D8DF; --ink:#1B1E44; --hdr:#33365F; --btn:#16338A; --btn2:#0E2466; --lil:#C9C6FF; --gold:#FFC93C; --green:#1EB45A; --red:#D0202A; --muted:#B9BEDF; --cond:'Roboto Condensed','Arial Narrow',Arial,sans-serif;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
@@ -493,11 +501,14 @@ body.nofab .toast{ bottom:calc(90px + env(safe-area-inset-bottom)) !important; }
 .tacnext{ display:flex; flex-direction:column; gap:6px; width:100%; } .mytac, .opptac{ display:flex; align-items:center; gap:10px; text-align:left; font-size:15px; background:rgba(255,255,255,.06); border:1px solid var(--d-line); border-radius:12px; padding:8px 10px; } .mytac svg, .opptac svg{ color:var(--gold); flex:none; }
 .tacgo{ border:0 !important; background:none !important; color:var(--gold) !important; text-decoration:underline; font:inherit; padding:0 4px !important; min-height:0 !important; }
 .tacres{ font-size:15px; text-align:left; background:rgba(255,255,255,.06); border:1px solid var(--d-line); border-radius:12px; padding:8px 10px; width:100%; box-sizing:border-box; }
+/* app: updatebalk en installatie (app9.js) */
+#updBar{ position:fixed; left:12px; right:12px; top:calc(10px + env(safe-area-inset-top,0px)); z-index:9800; display:flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:10px 16px; border:0; border-radius:14px; background:var(--gold); color:#1B1E44; font-weight:800; font-size:17px; box-shadow:0 6px 18px rgba(0,0,0,.45); }
+#updBar.hidden{ display:none; } .instx{ font-size:15px; line-height:1.45; }
 </style>
 </head>
 <body>
 <div class="scr menu" id="sMenu">
-  <div class="mtop"><span class="logo">KAMPIOENEN</span><span class="ver" style="font-size:20px;font-weight:800">Versie 8</span></div>
+  <div class="mtop"><span class="logo">KAMPIOENEN</span><span class="ver" style="font-size:20px;font-weight:800">Versie 9</span></div>
   <div class="center"><div class="biglogo">KAMPIOENEN<small>VOETBALMANAGER</small></div>
     <button class="mbtn main" type="button" id="mPlay"><span class="ic">&#9917;</span><span class="t">SPEEL</span></button>
     <div class="mgrid"><button class="mbtn" type="button" id="mMuseum"><span class="ic">&#127942;</span><span class="t">MUSEUM</span></button><button class="mbtn" type="button" id="mSet"><span class="ic">&#9881;</span><span class="t">INSTELLINGEN</span></button><button class="mbtn" type="button" id="mAbout"><span class="ic">i</span><span class="t">OVER</span></button></div></div>
@@ -9033,6 +9044,27 @@ function seed26(){ if(!S || S.era!=='2026' || S.s26 || typeof CHAMP26==='undefin
   (FREE26||[]).forEach(function(s){ var f=s.split('/'), p={n:f[0], pos:PMAP[f[1]]||f[1], age:+f[2], ovr:+f[3], nat:f[4]||'EGY'}; p.id='p'+(S.nextId++); p.club=null; p.det=detPos(p.pos); surpApply(p, potBase(p), Math.random); p.ct=1; p.fit=100; p.form=0; p.mor=70; p.goals=0; p.apps=0; p.inj=0; p.val=valueOf(p); p.wage=wageOf(p); p.ovrS=p.ovr; PL[p.id]=p; }); }
 initComps=(function(old){ return function(){ var first=S && S.era==='2026' && !S.s26; if(first) seed26(); old(); if(first && typeof superCups==='function'){ try{ superCups(); }catch(e){} } }; })(initComps);
 intlInit=(function(old){ return function(){ old(); if(S && S.era==='2026' && S.intl && S.intl.hist && !S.intl.hist.some(function(h){ return h.k==='WK' && h.year===2026; })){ S.intl.hist.unshift({k:'WK', name:'WK', year:2026, winner:CHAMP26.wk[0], runner:CHAMP26.wk[1]}); } }; })(intlInit);
+
+/* ================= installeerbare app: service worker, updatebalk, installatieknop ================= */
+var APP_PROMPT=null, APP_UPD=false;
+function appStandalone(){ try{ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true; }catch(e){ return false; } }
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); APP_PROMPT=e; });
+window.addEventListener('appinstalled', function(){ APP_PROMPT=null; toast('Kampioenen is geïnstalleerd als app'); });
+function showUpdBar(reg){ var b=$('updBar'); if(!b){ b=el('button',''); b.id='updBar'; b.type='button'; document.body.appendChild(b); }
+  b.textContent='Nieuwe versie beschikbaar, tik om bij te werken'; b.classList.remove('hidden');
+  b.onclick=function(){ b.textContent='Bijwerken…'; try{ if(S && typeof saveNow==='function'){ clearTimeout(_saveT); _saveT=null; saveNow(); } }catch(e){} APP_UPD=true; var w=reg.waiting; if(w) w.postMessage('skipWaiting'); else location.reload(); }; }
+(function(){ if(!('serviceWorker' in navigator) || location.protocol==='file:') return; try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+  var reloading=false; navigator.serviceWorker.addEventListener('controllerchange', function(){ if(reloading || !APP_UPD) return; reloading=true; location.reload(); });
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js', {scope:'./'}).then(function(reg){
+      if(reg.waiting && navigator.serviceWorker.controller) showUpdBar(reg);
+      reg.addEventListener('updatefound', function(){ var nw=reg.installing; if(!nw) return; nw.addEventListener('statechange', function(){ if(nw.state==='installed' && navigator.serviceWorker.controller) showUpdBar(reg); }); });
+      document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='visible') reg.update().catch(function(){}); });
+      setInterval(function(){ reg.update().catch(function(){}); }, 30*60*1000); }).catch(function(){}); }); })();
+/* Instellingen: installeren als app */
+$('mSet').addEventListener('click', function(){ setTimeout(function(){ var body=$('infoBody'); if(!body) return; body.appendChild(el('h3','','App'));
+  if(appStandalone()){ body.appendChild(el('p','muted','Je gebruikt Kampioenen al als app. Je carrières en je trainersprofiel blijven bewaard bij elke update.')); return; }
+  if(APP_PROMPT){ var b=el('button','btnb green','Installeer als app'); b.type='button'; b.addEventListener('click', function(){ var pr=APP_PROMPT; APP_PROMPT=null; pr.prompt(); pr.userChoice.then(function(c){ if(c && c.outcome==='accepted') toast('Kampioenen wordt geïnstalleerd'); }).catch(function(){}); }); body.appendChild(b); }
+  var p=el('p','muted instx'); p.innerHTML=(APP_PROMPT?'Gaat het niet automatisch? ':'')+'In Chrome: tik op de <b>drie puntjes</b> rechtsboven en kies <b>App installeren</b> (of <b>Toevoegen aan startscherm</b>). Daarna start het spel als een eigen app, ook zonder internet.'; body.appendChild(p); }, 0); });
 
 /* ================= KOPPELING ================= */
 $('mPlay').addEventListener('click', renderSlots);

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E3BB0"/><stop offset="1" stop-color="#0A0F33"/></linearGradient>
+    <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6BFF"/><stop offset="1" stop-color="#16338A"/></linearGradient>
+    <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#F0A23A"/></linearGradient>
+  </defs>
+  <rect id="back" width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g id="art">
+    <!-- kroon -->
+    <path d="M166 150 L190 92 L226 128 L256 74 L286 128 L322 92 L346 150 Z" fill="url(#gd)" stroke="#8A5A10" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="190" cy="90" r="11" fill="#FFE08A"/><circle cx="256" cy="72" r="12" fill="#FFE08A"/><circle cx="322" cy="90" r="11" fill="#FFE08A"/>
+    <!-- schild -->
+    <path d="M256 158 C306 172 350 176 392 168 L392 284 C392 368 330 418 256 446 C182 418 120 368 120 284 L120 168 C162 176 206 172 256 158 Z" fill="url(#sh)" stroke="url(#gd)" stroke-width="16" stroke-linejoin="round"/>
+    <path d="M256 186 C300 198 336 201 364 196 L364 284 C364 350 318 392 256 416 Z" fill="#FFFFFF" opacity=".10"/>
+    <!-- ster -->
+    <path d="M256 228 L274 276 L326 278 L286 310 L300 360 L256 332 L212 360 L226 310 L186 278 L238 276 Z" fill="#FFFFFF" stroke="#FFC93C" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+</svg>
