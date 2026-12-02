@@ -4,7 +4,7 @@ import os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = ['db.js', 'dbw.js', 'dbx.js', 'dbe.js', 'db97.js', 'dbw97.js', 'dbe97.js', 'db05.js', 'dbw05.js', 'dbx05.js', 'dbe05.js', 'db14.js', 'dbw14.js', 'dbx14.js', 'dbe14.js', 'db26.js']
 JS = ['mgmt.js', 'store.js', 'kv.js', 'seed.js', 'names2.js', 'comps2.js', 'scouts.js', 'ui3.js', 'ui4.js', 'ui5.js',
-      'ui6.js', 'ui7.js', 'ui8.js', 'ui9.js', 'ui10.js', 'ui11.js', 'intl.js', 'ui12.js', 'comps3.js', 'match2.js', 'club2.js', 'world5.js', 'light.js', 'prof.js', 'europe.js', 'ui13.js', 'bids.js', 'coach5.js', 'surp6.js', 'tac7.js', 'era26.js', 'tail3.js']
+      'ui6.js', 'ui7.js', 'ui8.js', 'ui9.js', 'ui10.js', 'ui11.js', 'intl.js', 'ui12.js', 'comps3.js', 'match2.js', 'club2.js', 'world5.js', 'light.js', 'prof.js', 'europe.js', 'ui13.js', 'bids.js', 'coach5.js', 'surp6.js', 'tac7.js', 'era26.js', 'app9.js', 'tail3.js']
 def rd(*p):
     with open(os.path.join(ROOT, *p), encoding='utf-8') as f:
         return f.read()
@@ -12,3 +12,12 @@ out = rd('src', 'head.html') + ''.join(rd('src', 'data', f) + '\n' for f in DATA
 with open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
     f.write(out)
 print('index.html gebouwd:', len(out), 'tekens')
+# installeerbare app: manifest kopiëren en de service worker met een nieuwe cacheversie schrijven
+import hashlib, shutil
+shutil.copyfile(os.path.join(ROOT, 'src', 'pwa', 'manifest.json'), os.path.join(ROOT, 'manifest.json'))
+ver = hashlib.sha1(out.encode('utf-8')).hexdigest()[:10]
+with open(os.path.join(ROOT, 'src', 'pwa', 'sw.js'), encoding='utf-8') as f:
+    sw = f.read().replace('__VERSION__', ver)
+with open(os.path.join(ROOT, 'sw.js'), 'w', encoding='utf-8', newline='\n') as f:
+    f.write(sw)
+print('sw.js en manifest.json geschreven, cacheversie', ver)

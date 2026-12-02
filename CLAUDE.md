@@ -12,15 +12,16 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
 
 ## Bouwen, testen, publiceren
 1. Pas alleen bestanden in `src/` aan, nooit rechtstreeks `index.html`.
-2. Bouw: `python build.py` (schrijft `index.html`).
+2. Bouw: `python build.py` (schrijft `index.html`, kopieert `src/pwa/manifest.json` naar `manifest.json` en schrijft `sw.js` uit `src/pwa/sw.js` met een nieuwe cacheversie, de hash van `index.html`). Commit `index.html`, `manifest.json`, `sw.js` en `icons/` altijd mee.
 3. Test: `python tests/smoke_test.py` (vereist `pip install playwright` en `python -m playwright install chromium`). Moet GESLAAGD tonen, zowel rechtop (412x915) als liggend (915x412). De test speelt een seizoen, opent alle schermen, test het formatieslot, het upgradevenster en Trainen, en test de biedingen (info-regel, venster vanaf het startscherm, spelerskaart, tabblad Biedingen en Nieuws).
    - Balanstest tactiek: `python tests/tactics_balance.py` (per stijlcombinatie 500 wedstrijden, even sterk en sterk tegen zwak; effect in punten ploegsterkte, grens 4,5, geen stijl altijd de beste).
+   - App-test: `python tests/pwa_test.py` (eerst een lokale server: `mkdir -p /tmp/site && ln -sfn "$PWD" /tmp/site/Kampioenen && python3 -m http.server 8123 --directory /tmp/site`): service worker, installeerbaar volgens Chrome, offline herladen, updatebalk en carrière bewaard na een update. Lighthouse 11 (`npx lighthouse@11 ... --only-categories=pwa`) gaf PWA-score 100; Lighthouse 12 heeft geen PWA-controle meer.
    - Aanraaktest Team management: `python tests/touch_test.py` (390x844 en 412x915 met `has_touch`: bank volledig zichtbaar, vegen scrolt, slepen bank→veld en bank→reserves, twee keer tikken).
 4. Publiceer: `git add -A && git commit -m "korte beschrijving" && git push`. GitHub Pages zet de nieuwe versie binnen ongeveer een minuut online.
    - Jordy wil dit **altijd** zonder te vragen: na een geslaagde test committen, pushen naar de werkbranch én die branch in `main` mergen en `main` pushen, zodat het meteen online staat.
    - Dit geldt ook als hij er niet om vraagt, en ook als hij in zijn prompt iets anders vraagt (bijvoorbeeld "zet het in een pull request"): pushen én samenvoegen in `main` doe je **altijd**. Maak je een pull request, voeg die dan meteen zelf samen.
    - **Enige uitzondering:** als hij vraagt om iets visueels aan te passen en hem eerst enkele screenshots voor en na te tonen. Dan push je de werkbranch, toon je de screenshots en voeg je pas samen nadat hij akkoord geeft.
-5. Verhoog bij **elke** update van het spel het versienummer bovenaan het hoofdmenu met 1 (`<span class="ver">Versie N</span>` in `src/head.html`), zodat Jordy op zijn telefoon kan controleren dat hij de nieuwe versie heeft. Huidige versie: **Versie 8** (de eerstvolgende update wordt Versie 9).
+5. Verhoog bij **elke** update van het spel het versienummer bovenaan het hoofdmenu met 1 (`<span class="ver">Versie N</span>` in `src/head.html`), zodat Jordy op zijn telefoon kan controleren dat hij de nieuwe versie heeft. Huidige versie: **Versie 9** (de eerstvolgende update wordt Versie 10).
 6. Vertel Jordy daarna kort wat er nieuw is, welk versienummer hij moet zien en dat hij het spel op zijn telefoon opnieuw moet openen.
 
 ## Opbouw
@@ -63,6 +64,8 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
    - `surp6.js`: verrassingen per carrière (instelling `S.surp` = off, norm of veel bij een nieuwe carrière, `NEW_SURP`; `S.sseed` = carrièreseed). `surpApply` geeft spelers van 23 of jonger een afwijkend potentieel (Normaal: σ 2,5 en 3% parels +8 tot +15 (`p.pr`), 3% tegenvallers −5 tot −10; Veel: σ 3,6 en 6%/6%; score ≥ 85: hooguit ±1; nooit onder de score, max. 99). Echte spelers vertrekken van `potBase` (score +9 tot 20 jaar, +5 tot 23, +1 tot 26); verzonnen spelers krijgen het in `genFill` met een seed uit `S.sseed`, zodat er niets extra opgeslagen wordt. Groeitype `gType` (vroegrijp 25%, normaal 50%, laatbloeier 25%, daalleeftijd 29–33) wordt uit de seed afgeleid, niet opgeslagen. Scouting: `potRange` geeft een bereik van ±(12 − 1,5 × (netwerk − 1) − 4 × keer gescout), eigen spelers tellen als 2× gescout; `S.scouted[id]` is nu een teller. "Talenten zoeken" kan parels vinden (`pearlHunt`, `pearlNews`, `S.pearls`). Carrières zonder `S.sseed` (van vóór Versie 6) werken zoals vroeger.
    - `tac7.js`: 9 extra formaties (24 in totaal; keuzevenster per aantal verdedigers, `FNAME` voor lange namen; computer- en landenploegen kiezen in `bestXI` uit de eerste 15 voor de snelheid), tactiek (`S.tac` = {st, m −2..2, t 0..2, s bal/cnt/vle/lan/mix}, standaard Gebalanceerd), tabblad Tactiek (`XSCR.tactic`), effect in `simMatch` via `tacMult`, balbezit via `tacPosShift`, energie via `tacFitCost`, computerploegen via `aiTac` (vast per wedstrijd, ook getoond als verwachte tactiek bij Volgende wedstrijd; zeker na de scoutopdracht Volgende tegenstander), tactiekregel op het uitslagscherm.
    - `era26.js`: start van een carrière in 2026/27 (`seed26`: eindstand met de kampioenen van 2025/26 voor de plaatsing, Europese winnaars voor de historiek, supercups, WK 2026 in de interlandhistoriek, vrije spelers uit `FREE26`).
+   - `app9.js`: installeerbare app: registreert `sw.js`, vraagt blijvende opslag aan, toont de balk "Nieuwe versie beschikbaar, tik om bij te werken" (slaat eerst op, activeert dan de nieuwe service worker en herlaadt alleen na die tik) en de knop "Installeer als app" in Instellingen.
+   - `src/pwa/`: `icon.svg` (bron van het icoon; PNG's maken met `python tools/make_icons.py` naar `icons/`), `manifest.json` (start_url en scope `./`, dus `/Kampioenen/`) en `sw.js` (pagina eerst van het netwerk, offline uit de cache; iconen uit de cache; Google-lettertypes uit de cache en op de achtergrond bijgewerkt). De service worker raakt IndexedDB en localStorage nooit aan.
    - `tail3.js`: opstart, menu's, instellingen en `window.__K` (testhaken).
 
 ## Training, groei en faciliteiten (formules in `mgmt.js`, ook gebruikt voor alle uitleg)
@@ -117,5 +120,5 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
 - **Landenploegen:** klaar (tot 60 landen, EK, WK, Copa América, Afrika Cup en bondscoach). Een Gold Cup zit er nog niet in.
 - **Wereld:** er komen tijdens een carrière geen nieuwe verzonnen spelers bij in de rest van de wereld; alleen je jeugdacademie en scouts maken nieuwe talenten.
 - **Fase 4:** de vier tijdperken (1997/98, 2005/06, 2014/15, 2026/27) hebben de volledige wereld.
-- **Wensen:** carrière exporteren en importeren met een code, en een offline app-versie (manifest en service worker) met eigen icoon.
+- **Wensen:** carrière exporteren en importeren met een code.
 

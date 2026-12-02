@@ -7,6 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@500;600;700&family=Roboto+Condensed:wght@400;500;700;800&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0A0F3A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kampioenen">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{ color-scheme:dark; --bg:#0A0F3A; --bg2:#141A55; --head:#4A4D86; --body:#383B6E; --row:#C9CAD3; --row2:#D7D8DF; --ink:#1B1E44; --hdr:#33365F; --btn:#16338A; --btn2:#0E2466; --lil:#C9C6FF; --gold:#FFC93C; --green:#1EB45A; --red:#D0202A; --muted:#B9BEDF; --cond:'Roboto Condensed','Arial Narrow',Arial,sans-serif;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
@@ -493,11 +501,14 @@ body.nofab .toast{ bottom:calc(90px + env(safe-area-inset-bottom)) !important; }
 .tacnext{ display:flex; flex-direction:column; gap:6px; width:100%; } .mytac, .opptac{ display:flex; align-items:center; gap:10px; text-align:left; font-size:15px; background:rgba(255,255,255,.06); border:1px solid var(--d-line); border-radius:12px; padding:8px 10px; } .mytac svg, .opptac svg{ color:var(--gold); flex:none; }
 .tacgo{ border:0 !important; background:none !important; color:var(--gold) !important; text-decoration:underline; font:inherit; padding:0 4px !important; min-height:0 !important; }
 .tacres{ font-size:15px; text-align:left; background:rgba(255,255,255,.06); border:1px solid var(--d-line); border-radius:12px; padding:8px 10px; width:100%; box-sizing:border-box; }
+/* app: updatebalk en installatie (app9.js) */
+#updBar{ position:fixed; left:12px; right:12px; top:calc(10px + env(safe-area-inset-top,0px)); z-index:9800; display:flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:10px 16px; border:0; border-radius:14px; background:var(--gold); color:#1B1E44; font-weight:800; font-size:17px; box-shadow:0 6px 18px rgba(0,0,0,.45); }
+#updBar.hidden{ display:none; } .instx{ font-size:15px; line-height:1.45; }
 </style>
 </head>
 <body>
 <div class="scr menu" id="sMenu">
-  <div class="mtop"><span class="logo">KAMPIOENEN</span><span class="ver" style="font-size:20px;font-weight:800">Versie 8</span></div>
+  <div class="mtop"><span class="logo">KAMPIOENEN</span><span class="ver" style="font-size:20px;font-weight:800">Versie 9</span></div>
   <div class="center"><div class="biglogo">KAMPIOENEN<small>VOETBALMANAGER</small></div>
     <button class="mbtn main" type="button" id="mPlay"><span class="ic">&#9917;</span><span class="t">SPEEL</span></button>
     <div class="mgrid"><button class="mbtn" type="button" id="mMuseum"><span class="ic">&#127942;</span><span class="t">MUSEUM</span></button><button class="mbtn" type="button" id="mSet"><span class="ic">&#9881;</span><span class="t">INSTELLINGEN</span></button><button class="mbtn" type="button" id="mAbout"><span class="ic">i</span><span class="t">OVER</span></button></div></div>
