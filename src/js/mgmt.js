@@ -28,11 +28,12 @@ function attrsOf(p){ var h=hashS(p.id+p.n), r=function(k){ return ((h>>(k*3))&15
   var base={GK:[45,55,30,35,60],DF:[66,62,45,82,74],MF:[70,82,66,62,80],FW:[82,66,84,38,72]}[g];
   return ['spd','pas','sch','tkl','sta'].map(function(k,i){ return clamp(Math.round(base[i]+(o-75)*0.9+r(i)),20,99); }); }
 var PMAP={G:'GK',D:'DF',M:'MF',F:'FW'};
-var S=null, CL={}, PL={}, KEY='kampioenen_v2', START_ERA='live';
+var S=null, CL={}, PL={}, KEY='kampioenen_v2', START_ERA='2026';
 var ERAS=[{id:'1997', n:'1997/98', year:1997, db:DB97.concat(typeof DBW97!=='undefined'?DBW97:[], typeof DBE97!=='undefined'?DBE97:[]), pw:3, money:0.2, eco:0.4, d:'Ronaldo, Zidane en Bergkamp. Overal drie punten per zege.'},
  {id:'2005', n:'2005/06', year:2005, db:DB05.concat(typeof DBW05!=='undefined'?DBW05:[], typeof DBX05!=='undefined'?DBX05:[], typeof DBE05!=='undefined'?DBE05:[]), pw:3, money:0.45, eco:0.6, d:'Ronaldinho, Henry en een jonge Messi.'},
  {id:'2014', n:'2014/15', year:2014, db:DB14.concat(typeof DBW14!=='undefined'?DBW14:[], typeof DBX14!=='undefined'?DBX14:[], typeof DBE14!=='undefined'?DBE14:[]), pw:3, money:0.7, eco:0.8, d:'Messi tegen Ronaldo, De Bruyne bij Wolfsburg en Mertens bij Napoli.'},
- {id:'live', n:'2025/26', year:2025, db:DB.concat(DBW, typeof DBX!=='undefined'?DBX:[], typeof DBE!=='undefined'?DBE:[]), pw:3, money:1, eco:1, d:'Het meest recente seizoen, met de transfers van de zomer van 2025.'}];
+ {id:'live', n:'2025/26', year:2025, hidden:true, db:DB.concat(DBW, typeof DBX!=='undefined'?DBX:[], typeof DBE!=='undefined'?DBE:[]), pw:3, money:1, eco:1, d:'Het seizoen 2025/26 (alleen nog voor bestaande carrières).'},
+ {id:'2026', n:'2026/27', year:2026, latest:true, db:DB26.concat(DBW26, DBX26, DBE26), pw:3, money:1, eco:1, d:'Het meest recente seizoen, met de transfers van de zomer van 2026. Spanje is wereldkampioen.'}];
 function ptsWin(lg){ var pw=S&&S.pw; if(pw && typeof pw==='object') return pw[lg]||pw.d||3; return pw||3; }
 function ERA_(){ var id=(S&&S.era)||START_ERA; return ERAS.filter(function(e){ return e.id===id; })[0]||ERAS[ERAS.length-1]; }
 function CURDB(){ return ERA_().db; }
