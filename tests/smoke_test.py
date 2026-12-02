@@ -17,6 +17,9 @@ async def run(w, h):
             return {matches:n, season:K.S.season}; }""")
         for v in SCREENS:
             await pg.evaluate(f"window.__K.go('{v}')")
+        r['slot'] = await pg.evaluate("""()=>{ const K=window.__K, me=K.CL[K.S.club]; K.go('team'); const btn=document.querySelector('.flock'); me.form='5-4-1'; K.S.formLock=false; btn.click(); const locked=K.S.formLock; K.applyBestXI(); const kept=me.form==='5-4-1'; K.S.formLock=false; K.applyBestXI();
+            K.go('club'); K.openFacBox('train'); const box=!!document.querySelector('#mBody .faccmp'); document.getElementById('mBox').classList.add('hidden'); K.go('train');
+            return locked && kept && box && document.querySelectorAll('.trc').length>10; }""")
         r['nt'] = await pg.evaluate("""()=>{ const K=window.__K; K._dbg.nosave(true); K.takeNT('BEL'); let n=0, intl=0; while(n<40){ const f=K.myFixture(); if(!f) break; if(f.intl) intl++; K.simOne(); n++; } K._dbg.nosave(false); return {weeks:n, intl:intl, job:K.S.job}; }""")
         for v in ['dash','squad','team','intl','rank','profile','inbox']:
             await pg.evaluate(f"window.__K.go('{v}')")
@@ -52,7 +55,7 @@ async def main():
     ok = True
     for (w, h) in [(412, 915), (915, 412)]:
         r, errs = await run(w, h)
-        print(f'{w}x{h}:', json.dumps(r), 'fouten:', errs[:3]); ok = ok and not errs and r['matches'] > 30 and r['nt']['intl'] > 0
+        print(f'{w}x{h}:', json.dumps(r), 'fouten:', errs[:3]); ok = ok and not errs and r['matches'] > 30 and r['nt']['intl'] > 0 and r['slot']
         bok, br, berrs = await run_bids(w, h)
         print(f'{w}x{h} biedingen:', json.dumps(br, ensure_ascii=False), 'fouten:', berrs[:3]); ok = ok and bok and not berrs
     print('GESLAAGD' if ok else 'MISLUKT'); raise SystemExit(0 if ok else 1)

@@ -452,11 +452,39 @@ body.nofab .toast{ bottom:calc(90px + env(safe-area-inset-bottom)) !important; }
 .hm-dot.warn{ background:var(--warn); } .hm-dot.acc{ background:#4DA3FF; }
 #bnav button{ position:relative; } .hm-dot.nv{ top:5px; right:auto; left:calc(50% + 7px); width:13px; height:13px; border-color:#090D2C; }
 .tile .th .thl{ display:inline-flex; align-items:center; gap:10px; } .tile .th .hm-dot{ position:static; flex:none; width:16px; height:16px; }
+/* formatieslot, bank, training en faciliteiten (coach5.js) */
+.fsel{ position:relative; }
+.teamw .bestrow{ gap:6px !important; } .teamw .bestrow .fsel button{ width:38px !important; flex:none; } .teamw .bestrow .fsel span{ white-space:nowrap; font-size:18px !important; padding:0 2px; } .teamw .bestrow .flock{ width:44px !important; min-width:44px; } .teamw .bestrow .btnb{ padding:0 8px !important; } .teamw .bestrow .btnb.two{ line-height:1.1; text-align:center; padding:4px 10px !important; }
+.flock{ width:48px !important; min-width:48px; min-height:48px; flex:none; align-self:stretch; display:grid !important; place-items:center; border:0; margin:0 2px; border-radius:10px; background:rgba(255,255,255,.12) !important; color:var(--d-ink2) !important; }
+.flock.on{ background:var(--gold) !important; color:#1B1E44 !important; }
+.tok{ -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
+@media (max-width:640px), (orientation:portrait) and (max-width:1100px){
+  .bench .grid{ display:grid !important; grid-template-columns:repeat(auto-fill,minmax(74px,1fr)) !important; overflow:visible !important; gap:10px 4px !important; padding:8px 4px !important; }
+  .bench .grid .tok{ width:auto !important; flex:initial !important; }
+}
+.trhelp p{ margin:0; font-size:15px; line-height:1.4; }
+.trmass .ttabs{ flex-wrap:wrap; justify-content:flex-start; }
+.trset{ display:flex; flex-wrap:wrap; gap:8px; }
+.trlist{ display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:10px; }
+.trc{ background:linear-gradient(180deg,#232B6C,#1C235C); border:1px solid var(--d-line); border-radius:14px; padding:10px 12px; display:flex; flex-direction:column; gap:8px; color:#fff; }
+.trh{ display:flex; align-items:center; gap:8px; }
+.trh .trf{ flex:none; } .trn{ flex:1; min-width:0; text-align:left; border:0 !important; background:none !important; color:#fff !important; font-weight:800; font-size:17px; padding:0 !important; min-height:0 !important; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.tra{ color:var(--d-ink2); font-size:15px; } .tro{ font-size:22px; font-family:var(--f-head); min-width:30px; text-align:right; }
+.trlv{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; }
+.trb{ min-height:44px; border:1px solid var(--d-line) !important; background:rgba(255,255,255,.07) !important; color:var(--d-mute) !important; font-size:14px !important; font-weight:700; border-radius:8px; padding:0 2px !important; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.trb.fill.l1{ background:#2E7DD7 !important; } .trb.fill.l2{ background:#2E9E8F !important; } .trb.fill.l3{ background:#2BA84A !important; } .trb.fill.l4{ background:#E3901E !important; } .trb.fill.l5{ background:#D9452F !important; }
+.trb.fill{ color:#fff !important; } .trb.cur{ outline:3px solid #fff; outline-offset:-3px; font-weight:800; }
+.trpg{ display:flex; align-items:center; gap:8px; font-size:15px; } .trpg .pbar{ flex:1; height:12px; border-radius:6px; background:rgba(255,255,255,.12); overflow:hidden; display:block; } .trpg .pbar i{ display:block; height:100%; background:var(--pos); border-radius:6px; }
+.trx{ font-size:15px; line-height:1.4; color:var(--d-ink2); } .trx b{ color:#fff; }
+.fac .fach{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; } .fac .fach span{ color:var(--gold); font-weight:800; }
+.fac ul, .faccmp ul{ margin:0; padding-left:20px; display:flex; flex-direction:column; gap:2px; font-size:15px; } .facnx{ color:var(--d-ink2); } .facnx b{ color:#fff; }
+.faccmp{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; width:100%; text-align:left; } .faccmp > div{ background:rgba(255,255,255,.06); border:1px solid var(--d-line); border-radius:12px; padding:10px 12px; } .faccmp .na{ border-color:rgba(43,212,107,.5); }
+.facprice{ font-weight:700; } .yn2{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
 </style>
 </head>
 <body>
 <div class="scr menu" id="sMenu">
-  <div class="mtop"><span class="logo">KAMPIOENEN</span><span class="ver" style="font-size:20px;font-weight:800">Versie 4</span></div>
+  <div class="mtop"><span class="logo">KAMPIOENEN</span><span class="ver" style="font-size:20px;font-weight:800">Versie 5</span></div>
   <div class="center"><div class="biglogo">KAMPIOENEN<small>VOETBALMANAGER</small></div>
     <button class="mbtn main" type="button" id="mPlay"><span class="ic">&#9917;</span><span class="t">SPEEL</span></button>
     <div class="mgrid"><button class="mbtn" type="button" id="mMuseum"><span class="ic">&#127942;</span><span class="t">MUSEUM</span></button><button class="mbtn" type="button" id="mSet"><span class="ic">&#9881;</span><span class="t">INSTELLINGEN</span></button><button class="mbtn" type="button" id="mAbout"><span class="ic">i</span><span class="t">OVER</span></button></div></div>
