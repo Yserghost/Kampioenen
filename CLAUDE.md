@@ -13,12 +13,13 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
 ## Bouwen, testen, publiceren
 1. Pas alleen bestanden in `src/` aan, nooit rechtstreeks `index.html`.
 2. Bouw: `python build.py` (schrijft `index.html`).
-3. Test: `python tests/smoke_test.py` (vereist `pip install playwright` en `python -m playwright install chromium`). Moet GESLAAGD tonen, zowel rechtop (412x915) als liggend (915x412). De test speelt een seizoen, opent alle schermen en test de biedingen (info-regel, venster vanaf het startscherm, spelerskaart, tabblad Biedingen en Nieuws).
+3. Test: `python tests/smoke_test.py` (vereist `pip install playwright` en `python -m playwright install chromium`). Moet GESLAAGD tonen, zowel rechtop (412x915) als liggend (915x412). De test speelt een seizoen, opent alle schermen, test het formatieslot, het upgradevenster en Trainen, en test de biedingen (info-regel, venster vanaf het startscherm, spelerskaart, tabblad Biedingen en Nieuws).
+   - Aanraaktest Team management: `python tests/touch_test.py` (390x844 en 412x915 met `has_touch`: bank volledig zichtbaar, vegen scrolt, slepen bank→veld en bank→reserves, twee keer tikken).
 4. Publiceer: `git add -A && git commit -m "korte beschrijving" && git push`. GitHub Pages zet de nieuwe versie binnen ongeveer een minuut online.
    - Jordy wil dit **altijd** zonder te vragen: na een geslaagde test committen, pushen naar de werkbranch én die branch in `main` mergen en `main` pushen, zodat het meteen online staat.
    - Dit geldt ook als hij er niet om vraagt, en ook als hij in zijn prompt iets anders vraagt (bijvoorbeeld "zet het in een pull request"): pushen én samenvoegen in `main` doe je **altijd**. Maak je een pull request, voeg die dan meteen zelf samen.
    - **Enige uitzondering:** als hij vraagt om iets visueels aan te passen en hem eerst enkele screenshots voor en na te tonen. Dan push je de werkbranch, toon je de screenshots en voeg je pas samen nadat hij akkoord geeft.
-5. Verhoog bij **elke** update van het spel het versienummer bovenaan het hoofdmenu met 1 (`<span class="ver">Versie N</span>` in `src/head.html`), zodat Jordy op zijn telefoon kan controleren dat hij de nieuwe versie heeft. Huidige versie: **Versie 4** (de eerstvolgende update wordt Versie 5).
+5. Verhoog bij **elke** update van het spel het versienummer bovenaan het hoofdmenu met 1 (`<span class="ver">Versie N</span>` in `src/head.html`), zodat Jordy op zijn telefoon kan controleren dat hij de nieuwe versie heeft. Huidige versie: **Versie 5** (de eerstvolgende update wordt Versie 6).
 6. Vertel Jordy daarna kort wat er nieuw is, welk versienummer hij moet zien en dat hij het spel op zijn telefoon opnieuw moet openen.
 
 ## Opbouw
@@ -42,7 +43,7 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
    - `scouts.js`: scouts met opdrachten.
    - `ui3.js` en verder: schermen. Latere bestanden **overschrijven of omwikkelen** functies uit eerdere bestanden (`rDash=(function(old){ return function(v){ old(v); ... }; })(rDash);`). Zoek dus altijd de laatste definitie van een functie op.
    - `ui7.js`: kaartweergave van lijsten rechtop, knop Beste opstelling, eenvoudig kopen.
-   - `ui8.js`: slepen om spelers te wisselen.
+   - `ui8.js`: slepen om spelers te wisselen (met aanraking pas na 250 ms drukken of een duidelijke zijwaartse beweging; `touch-action: pan-y`, zodat vegen scrolt). De bank en reserves staan rechtop in een raster over meerdere rijen.
    - `ui9.js`: nachtmodus (maanknop, 40% en 60%), twee kolommen rechtop.
    - `ui10.js`: 15 formaties, formatiekeuze, overzichtelijk startscherm rechtop.
    - `ui11.js`: zoekfilters in het tabblad KOPEN (ook nationaliteit).
@@ -56,7 +57,30 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
    - `ui12.js`: schermen Interlands, Wereldranglijst, Selectie, Profiel en het dashboard als bondscoach.
    - `ui13.js`: mobiele look: eigen SVG-iconen (`ICONS`, `ico()`), onderbalk en DOORGAAN-knop rechtop (`buildNav`), overgangen, optellend geld, feestanimatie (`celebrate`), trillingen (`buzz`, instelling `kampioenen_vib`), lege lijsten (`emptyStates`). Het designsysteem (kleuren, lettertypes, 8-punten-raster) staat in `DESIGN.md` en als CSS-variabelen onderaan `src/head.html`. Tekst is nooit kleiner dan 14 px.
    - `bids.js`: biedingen op je spelers. Info-regel bij elk bod (`bidSnap`, `bidParts`, `bidEl`: naam, positie, score, potentieel via `potRange`, leeftijd, waarde en bedrag, groen boven en rood onder de waarde), venster met Aanvaarden/Meer vragen/Weigeren (`openBidBox`, `bidButtons`), lijst bovenaan het startscherm en op het uitslagscherm (`bidBlock`: max. 3, daarna knop Alle biedingen). Op het startscherm staan alleen nog biedingen als melding; de rest is een bolletje op de knop (`navDots`, `dotHTML`: Transfers bij een open transferperiode, oranje op deadlinedag; Jeugd als je spelers kunt bevorderen; Profiel bij jobaanbiedingen), ook op de onderbalk en liggend op de tegels. Een bericht in Nieuws over een bod bewaart een momentopname (`bid` in `S.inbox`); nieuwe biedingen hebben `o.nw` tot ze op het uitslagscherm getoond zijn; meldingen over biedingen hebben `k:'bid'` in `S.alerts`.
+   - `coach5.js`: formatieslot (`S.formLock`, knop `.flock` naast de formatiekeuze; `applyBestXI` in `ui7.js` blijft dan binnen de formatie), trainingsscherm met 5 niveaus per speler (blokjes, voortgang `p.gp` naar het volgende punt, verwachte groei `trExpect`, energie en blessurerisico, uitleg, iedereen in één keer), faciliteiten met cijfers (`facInfo`, `facPanel`, `openFacBox`: nu → na upgrade met prijs en bouwtijd; vervangt `confirmBuild`) en het scherm Club en financiën.
    - `tail3.js`: opstart, menu's, instellingen en `window.__K` (testhaken).
+
+## Training, groei en faciliteiten (formules in `mgmt.js`, ook gebruikt voor alle uitleg)
+- Wekelijkse groei (alleen je eigen spelers, één keer per competitiespeelronde): `growRate` = `trainBase` × leeftijd × trainingsniveau × speeltijd, maximaal 0,95. Elke week komt er `growRate × (0,5 tot 1,5)` bij `p.gp`; bij 1 stijgt de score met 1 punt. Geen groei boven het potentieel.
+  - `trainBase` = 0,05 + 0,006 × trainingscomplex (niveau 1 tot 20).
+  - Leeftijd (`AGEG`): tot 23 jaar ×1,6, 24–28 ×1,0, vanaf 29 ×0,4.
+  - Speeltijd: gespeeld die week ×1,2, niet gespeeld ×0,85, uitgeleend ×1,3 (week zonder wedstrijd ×1).
+  - Einde seizoen (alle spelers, `endSeason`): na de verjaardag tot 24 jaar +0 tot +2 (niet boven het potentieel), vanaf 31 jaar −0 tot −3.
+- Trainingsniveaus (`TRL`):
+
+| Niveau | Groei | Energie per week | Blessure op training per week |
+|---|---|---|---|
+| Rust | ×0,3 (en +1 vorm) | +8 | 0% |
+| Licht | ×0,65 | +4 | 0% |
+| Normaal | ×1 | 0 | 0% |
+| Intensief | ×1,45 | −4 | 1,2% (1 tot 2 weken) |
+| Zwaar | ×1,9 | −9 | 3% (1 tot 3 weken) |
+
+- Energie: een wedstrijd kost 8 tot 14% (+4 bij hoge druk); elke week +`fitRecover` = 10 + 2 × medisch centrum; daarna het trainingseffect (tussen 40 en 100%). Oude waarde `extra` wordt in `migrate()` Intensief.
+- Medisch centrum (1–5): blessurekans per basisspeler per wedstrijd `matchInjChance` = 0,009 × (1,2 − 0,1 × niveau). Onderhoud +6.000 × eco per week per niveau.
+- Jeugdcomplex (1–20): `youthCount` = 5 + niveau/5 (naar beneden) talenten per seizoen, score 46 + 0,9 × niveau (−4 tot +6), potentieel score + 6 tot 16 + niveau/3.
+- Scoutingnetwerk (1–5): vanaf niveau 4 zie je het potentieel van alle spelers.
+- Stadion: toeschouwers `homeAtt`, tickets `ticketInc` (zelfde formule als `weekly`).
 
 ## Belangrijk
 - Breek nooit bestaande opgeslagen carrières. Nieuwe velden krijgen een standaardwaarde in `migrate()`.
