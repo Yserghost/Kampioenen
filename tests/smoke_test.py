@@ -5,7 +5,7 @@ Gebruik: python tests/smoke_test.py"""
 import asyncio, os, json
 from playwright.async_api import async_playwright
 URL = 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'index.html'))
-SCREENS = ['dash','team','roles','train','youth','search','results','trf','sched','table','stats','world','coef','scouts','club','trophy','inbox','editor','intl','rank','profile','contracts','history']
+SCREENS = ['dash','team','roles','train','youth','search','results','trf','sched','table','stats','world','coef','scouts','club','trophy','inbox','editor','intl','rank','profile','contracts','history','tactic']
 async def run(w, h):
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': w, 'height': h})
@@ -20,6 +20,7 @@ async def run(w, h):
         r['slot'] = await pg.evaluate("""()=>{ const K=window.__K, me=K.CL[K.S.club]; K.go('team'); const btn=document.querySelector('.flock'); me.form='5-4-1'; K.S.formLock=false; btn.click(); const locked=K.S.formLock; K.applyBestXI(); const kept=me.form==='5-4-1'; K.S.formLock=false; K.applyBestXI();
             K.go('club'); K.openFacBox('train'); const box=!!document.querySelector('#mBody .faccmp'); document.getElementById('mBox').classList.add('hidden'); K.go('train');
             return locked && kept && box && document.querySelectorAll('.trc').length>10; }""")
+        r['tactiek'] = await pg.evaluate("""()=>{ const K=window.__K; K.go('tactic'); const n=document.querySelectorAll('.tacst').length; document.querySelectorAll('.tacst')[3].click(); const ok1=K.S.tac.st==='cnt'; K.openFormPick(); const groups=document.querySelectorAll('#mBody .fgh').length, forms=document.querySelectorAll('#mBody .fgrid .btnb').length; document.getElementById('mBox').classList.add('hidden'); K.go('dash'); K.go('team'); return n===8 && ok1 && groups===3 && forms>=23; }""")
         r['nt'] = await pg.evaluate("""()=>{ const K=window.__K; K._dbg.nosave(true); K.takeNT('BEL'); let n=0, intl=0; while(n<40){ const f=K.myFixture(); if(!f) break; if(f.intl) intl++; K.simOne(); n++; } K._dbg.nosave(false); return {weeks:n, intl:intl, job:K.S.job}; }""")
         for v in ['dash','squad','team','intl','rank','profile','inbox']:
             await pg.evaluate(f"window.__K.go('{v}')")
@@ -55,7 +56,7 @@ async def main():
     ok = True
     for (w, h) in [(412, 915), (915, 412)]:
         r, errs = await run(w, h)
-        print(f'{w}x{h}:', json.dumps(r), 'fouten:', errs[:3]); ok = ok and not errs and r['matches'] > 30 and r['nt']['intl'] > 0 and r['slot']
+        print(f'{w}x{h}:', json.dumps(r), 'fouten:', errs[:3]); ok = ok and not errs and r['matches'] > 30 and r['nt']['intl'] > 0 and r['slot'] and r['tactiek']
         bok, br, berrs = await run_bids(w, h)
         print(f'{w}x{h} biedingen:', json.dumps(br, ensure_ascii=False), 'fouten:', berrs[:3]); ok = ok and bok and not berrs
     print('GESLAAGD' if ok else 'MISLUKT'); raise SystemExit(0 if ok else 1)

@@ -14,12 +14,13 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
 1. Pas alleen bestanden in `src/` aan, nooit rechtstreeks `index.html`.
 2. Bouw: `python build.py` (schrijft `index.html`).
 3. Test: `python tests/smoke_test.py` (vereist `pip install playwright` en `python -m playwright install chromium`). Moet GESLAAGD tonen, zowel rechtop (412x915) als liggend (915x412). De test speelt een seizoen, opent alle schermen, test het formatieslot, het upgradevenster en Trainen, en test de biedingen (info-regel, venster vanaf het startscherm, spelerskaart, tabblad Biedingen en Nieuws).
+   - Balanstest tactiek: `python tests/tactics_balance.py` (per stijlcombinatie 500 wedstrijden, even sterk en sterk tegen zwak; effect in punten ploegsterkte, grens 4,5, geen stijl altijd de beste).
    - Aanraaktest Team management: `python tests/touch_test.py` (390x844 en 412x915 met `has_touch`: bank volledig zichtbaar, vegen scrolt, slepen bank→veld en bank→reserves, twee keer tikken).
 4. Publiceer: `git add -A && git commit -m "korte beschrijving" && git push`. GitHub Pages zet de nieuwe versie binnen ongeveer een minuut online.
    - Jordy wil dit **altijd** zonder te vragen: na een geslaagde test committen, pushen naar de werkbranch én die branch in `main` mergen en `main` pushen, zodat het meteen online staat.
    - Dit geldt ook als hij er niet om vraagt, en ook als hij in zijn prompt iets anders vraagt (bijvoorbeeld "zet het in een pull request"): pushen én samenvoegen in `main` doe je **altijd**. Maak je een pull request, voeg die dan meteen zelf samen.
    - **Enige uitzondering:** als hij vraagt om iets visueels aan te passen en hem eerst enkele screenshots voor en na te tonen. Dan push je de werkbranch, toon je de screenshots en voeg je pas samen nadat hij akkoord geeft.
-5. Verhoog bij **elke** update van het spel het versienummer bovenaan het hoofdmenu met 1 (`<span class="ver">Versie N</span>` in `src/head.html`), zodat Jordy op zijn telefoon kan controleren dat hij de nieuwe versie heeft. Huidige versie: **Versie 6** (de eerstvolgende update wordt Versie 7).
+5. Verhoog bij **elke** update van het spel het versienummer bovenaan het hoofdmenu met 1 (`<span class="ver">Versie N</span>` in `src/head.html`), zodat Jordy op zijn telefoon kan controleren dat hij de nieuwe versie heeft. Huidige versie: **Versie 7** (de eerstvolgende update wordt Versie 8).
 6. Vertel Jordy daarna kort wat er nieuw is, welk versienummer hij moet zien en dat hij het spel op zijn telefoon opnieuw moet openen.
 
 ## Opbouw
@@ -45,7 +46,7 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
    - `ui7.js`: kaartweergave van lijsten rechtop, knop Beste opstelling, eenvoudig kopen.
    - `ui8.js`: slepen om spelers te wisselen (met aanraking pas na 250 ms drukken of een duidelijke zijwaartse beweging; `touch-action: pan-y`, zodat vegen scrolt). De bank en reserves staan rechtop in een raster over meerdere rijen.
    - `ui9.js`: nachtmodus (maanknop, 40% en 60%), twee kolommen rechtop.
-   - `ui10.js`: 15 formaties, formatiekeuze, overzichtelijk startscherm rechtop.
+   - `ui10.js`: de eerste 15 formaties, overzichtelijk startscherm rechtop.
    - `ui11.js`: zoekfilters in het tabblad KOPEN (ook nationaliteit).
    - `intl.js`: 60 landenploegen (`NTS`, als clubs `NT_XXX` in `CL` met `nt`), wereldranglijst (Elo, startwaarden per seizoen in `NTR`), interlandperiodes (`winRounds`, rond speelronde 6, 11, 16 en 28), kwalificatie, WK/EK/Copa América/Afrika Cup in de zomer, bondscoachjob (`S.job` = club, nt of free; `S.ntc`), trainerspunten en strengheid (`S.coach`), jobaanbiedingen (`S.jobs`). Gebruik `clubIds()` in plaats van `Object.keys(CL)` als je alleen echte clubs wilt. Landen zonder genoeg echte spelers (oude seizoenen) krijgen virtuele internationals (`p.nto`), die nooit bij een club spelen.
    - `comps3.js`: Europese bekers in het formaat van 2005/06, 2014/15 en 2020/21 (Kampioenenbeker met 8 groepen van 4, Europabeker met 8 groepen van 5 of 12 groepen van 4, geen Conferentiebeker), coëfficiënten en plaatsen per seizoen.
@@ -59,6 +60,7 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
    - `bids.js`: biedingen op je spelers. Info-regel bij elk bod (`bidSnap`, `bidParts`, `bidEl`: naam, positie, score, potentieel via `potRange`, leeftijd, waarde en bedrag, groen boven en rood onder de waarde), venster met Aanvaarden/Meer vragen/Weigeren (`openBidBox`, `bidButtons`), lijst bovenaan het startscherm en op het uitslagscherm (`bidBlock`: max. 3, daarna knop Alle biedingen). Op het startscherm staan alleen nog biedingen als melding; de rest is een bolletje op de knop (`navDots`, `dotHTML`: Transfers bij een open transferperiode, oranje op deadlinedag; Jeugd als je spelers kunt bevorderen; Profiel bij jobaanbiedingen), ook op de onderbalk en liggend op de tegels. Een bericht in Nieuws over een bod bewaart een momentopname (`bid` in `S.inbox`); nieuwe biedingen hebben `o.nw` tot ze op het uitslagscherm getoond zijn; meldingen over biedingen hebben `k:'bid'` in `S.alerts`.
    - `coach5.js`: formatieslot (`S.formLock`, knop `.flock` naast de formatiekeuze; `applyBestXI` in `ui7.js` blijft dan binnen de formatie), trainingsscherm met 5 niveaus per speler (blokjes, voortgang `p.gp` naar het volgende punt, verwachte groei `trExpect`, energie en blessurerisico, uitleg, iedereen in één keer), faciliteiten met cijfers (`facInfo`, `facPanel`, `openFacBox`: nu → na upgrade met prijs en bouwtijd; vervangt `confirmBuild`) en het scherm Club en financiën.
    - `surp6.js`: verrassingen per carrière (instelling `S.surp` = off, norm of veel bij een nieuwe carrière, `NEW_SURP`; `S.sseed` = carrièreseed). `surpApply` geeft spelers van 23 of jonger een afwijkend potentieel (Normaal: σ 2,5 en 3% parels +8 tot +15 (`p.pr`), 3% tegenvallers −5 tot −10; Veel: σ 3,6 en 6%/6%; score ≥ 85: hooguit ±1; nooit onder de score, max. 99). Echte spelers vertrekken van `potBase` (score +9 tot 20 jaar, +5 tot 23, +1 tot 26); verzonnen spelers krijgen het in `genFill` met een seed uit `S.sseed`, zodat er niets extra opgeslagen wordt. Groeitype `gType` (vroegrijp 25%, normaal 50%, laatbloeier 25%, daalleeftijd 29–33) wordt uit de seed afgeleid, niet opgeslagen. Scouting: `potRange` geeft een bereik van ±(12 − 1,5 × (netwerk − 1) − 4 × keer gescout), eigen spelers tellen als 2× gescout; `S.scouted[id]` is nu een teller. "Talenten zoeken" kan parels vinden (`pearlHunt`, `pearlNews`, `S.pearls`). Carrières zonder `S.sseed` (van vóór Versie 6) werken zoals vroeger.
+   - `tac7.js`: 9 extra formaties (24 in totaal; keuzevenster per aantal verdedigers, `FNAME` voor lange namen; computer- en landenploegen kiezen in `bestXI` uit de eerste 15 voor de snelheid), tactiek (`S.tac` = {st, m −2..2, t 0..2, s bal/cnt/vle/lan/mix}, standaard Gebalanceerd), tabblad Tactiek (`XSCR.tactic`), effect in `simMatch` via `tacMult`, balbezit via `tacPosShift`, energie via `tacFitCost`, computerploegen via `aiTac` (vast per wedstrijd, ook getoond als verwachte tactiek bij Volgende wedstrijd; zeker na de scoutopdracht Volgende tegenstander), tactiekregel op het uitslagscherm.
    - `tail3.js`: opstart, menu's, instellingen en `window.__K` (testhaken).
 
 ## Training, groei en faciliteiten (formules in `mgmt.js`, ook gebruikt voor alle uitleg)
@@ -82,6 +84,26 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
 - Jeugdcomplex (1–20): `youthCount` = 5 + niveau/5 (naar beneden) talenten per seizoen, score 46 + 0,9 × niveau (−4 tot +6), potentieel score + 6 tot 16 + niveau/3.
 - Scoutingnetwerk (1–5): in nieuwe carrières maakt elk niveau het potentieelbereik 1,5 punt nauwkeuriger (zie `surp6.js`); in oude carrières zie je vanaf niveau 4 het potentieel van alle spelers.
 - Stadion: toeschouwers `homeAtt`, tickets `ticketInc` (zelfde formule als `weekly`).
+
+## Tactiek (`tac7.js`)
+- Stijlen: Gebalanceerd (m0, normaal, gemengd), Tiki-taka (m+1, normaal, balbezit), Balbezit (m0, rustig, balbezit), Counter (m−1, snel, counter), Vleugelspel (m+1, normaal, vleugel), Lange ballen (m0, snel, lang), Bus parkeren (m−2, rustig, gemengd), Totaalvoetbal (m+2, snel, gemengd).
+- Mentaliteit m: eigen kansen én kansen van de tegenstander ×(1 + 0,06 × m). Tempo: beide ×(1 + 0,05 × (tempo − 1)); snel kost 4% extra energie per wedstrijd, rustig 2% minder (zeer aanvallend nog +2%).
+- Speelstijl (constanten `TK`): balbezit eigen ×0,89 en tegenstander ×0,91, +18% tegen een diep blok (bus); counter +22% tegen aanvallende ploegen of balbezit, +14% tegen vleugelspel (de grootste bonus telt), −25% tegen verdedigende ploegen; vleugelspel +18% tegen een diep blok, +11% tegen lange ballen; lange ballen +18% tegen druk (m + tempo − 1 ≥ 1), +25% tegen zware druk (≥ 3), −18% tegen balbezit. Spelers: ±14% volgens PAS van de middenvelders (balbezit), SPD voorin (counter), flanken en spitsen.
+- Eindfactor per ploeg tussen 0,75 en 1,35. Gemeten (500 wedstrijden per combinatie): grootste effect ongeveer 2,7 punten ploegsterkte.
+- Sterk en zwak (gemeten, ≥ 0,8 punt):
+
+| Stijl | Sterk tegen | Zwak tegen |
+|---|---|---|
+| Gebalanceerd | Counter, Lange ballen | – (veilig) |
+| Tiki-taka | Lange ballen, Bus parkeren | Counter |
+| Balbezit | Lange ballen, Bus parkeren | Counter |
+| Counter | Tiki-taka, Balbezit, Vleugelspel, Totaalvoetbal | Gebalanceerd, Bus parkeren |
+| Vleugelspel | Bus parkeren | Counter |
+| Lange ballen | Totaalvoetbal | Balbezit, Tiki-taka, Gebalanceerd, Bus parkeren |
+| Bus parkeren | Counter, Lange ballen | Tiki-taka, Balbezit, Vleugelspel |
+| Totaalvoetbal | – | Counter, Lange ballen |
+
+- Bus parkeren geeft minder goals aan beide kanten; daardoor haalt een zwakke ploeg er meer punten mee tegen een sterke (0,91 → 1,12 punten per wedstrijd in de balanstest).
 
 ## Belangrijk
 - Breek nooit bestaande opgeslagen carrières. Nieuwe velden krijgen een standaardwaarde in `migrate()`.
