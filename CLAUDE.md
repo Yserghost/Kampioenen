@@ -13,10 +13,12 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
 ## Bouwen, testen, publiceren
 1. Pas alleen bestanden in `src/` aan, nooit rechtstreeks `index.html`.
 2. Bouw: `python build.py` (schrijft `index.html`).
-3. Test: `python tests/smoke_test.py` (vereist `pip install playwright` en `python -m playwright install chromium`). Moet GESLAAGD tonen, zowel rechtop (412x915) als liggend (915x412).
+3. Test: `python tests/smoke_test.py` (vereist `pip install playwright` en `python -m playwright install chromium`). Moet GESLAAGD tonen, zowel rechtop (412x915) als liggend (915x412). De test speelt een seizoen, opent alle schermen en test de biedingen (info-regel, venster vanaf het startscherm, spelerskaart, tabblad Biedingen en Nieuws).
 4. Publiceer: `git add -A && git commit -m "korte beschrijving" && git push`. GitHub Pages zet de nieuwe versie binnen ongeveer een minuut online.
    - Jordy wil dit **altijd** zonder te vragen: na een geslaagde test committen, pushen naar de werkbranch én die branch in `main` mergen en `main` pushen, zodat het meteen online staat.
-5. Verhoog bij **elke** update van het spel het versienummer bovenaan het hoofdmenu met 1 (`<span class="ver">Versie N</span>` in `src/head.html`), zodat Jordy op zijn telefoon kan controleren dat hij de nieuwe versie heeft. Huidige versie: **Versie 3** (de eerstvolgende update wordt Versie 4).
+   - Dit geldt ook als hij er niet om vraagt, en ook als hij in zijn prompt iets anders vraagt (bijvoorbeeld "zet het in een pull request"): pushen én samenvoegen in `main` doe je **altijd**. Maak je een pull request, voeg die dan meteen zelf samen.
+   - **Enige uitzondering:** als hij vraagt om iets visueels aan te passen en hem eerst enkele screenshots voor en na te tonen. Dan push je de werkbranch, toon je de screenshots en voeg je pas samen nadat hij akkoord geeft.
+5. Verhoog bij **elke** update van het spel het versienummer bovenaan het hoofdmenu met 1 (`<span class="ver">Versie N</span>` in `src/head.html`), zodat Jordy op zijn telefoon kan controleren dat hij de nieuwe versie heeft. Huidige versie: **Versie 4** (de eerstvolgende update wordt Versie 5).
 6. Vertel Jordy daarna kort wat er nieuw is, welk versienummer hij moet zien en dat hij het spel op zijn telefoon opnieuw moet openen.
 
 ## Opbouw
@@ -53,6 +55,7 @@ Kampioenen is Jordy's eigen voetbalmanagerspel, in de stijl van World Soccer Cha
    - `europe.js`: de 24 extra Europese landen (namen, bekers, coëfficiënten, landenploegen in `NTS_ALL`; `setNTS` kiest per tijdperk welke landenploegen bestaan: Montenegro vanaf 2006, Gibraltar vanaf 2013, Kosovo vanaf 2016; Rusland doet in 2025/26 niet mee in Europese bekers en toernooien).
    - `ui12.js`: schermen Interlands, Wereldranglijst, Selectie, Profiel en het dashboard als bondscoach.
    - `ui13.js`: mobiele look: eigen SVG-iconen (`ICONS`, `ico()`), onderbalk en DOORGAAN-knop rechtop (`buildNav`), overgangen, optellend geld, feestanimatie (`celebrate`), trillingen (`buzz`, instelling `kampioenen_vib`), lege lijsten (`emptyStates`). Het designsysteem (kleuren, lettertypes, 8-punten-raster) staat in `DESIGN.md` en als CSS-variabelen onderaan `src/head.html`. Tekst is nooit kleiner dan 14 px.
+   - `bids.js`: biedingen op je spelers. Info-regel bij elk bod (`bidSnap`, `bidParts`, `bidEl`: naam, positie, score, potentieel via `potRange`, leeftijd, waarde en bedrag, groen boven en rood onder de waarde), venster met Aanvaarden/Meer vragen/Weigeren (`openBidBox`, `bidButtons`), lijst bovenaan het startscherm en op het uitslagscherm (`bidBlock`: max. 3, daarna knop Alle biedingen). Op het startscherm staan alleen nog biedingen als melding; de rest is een bolletje op de knop (`navDots`, `dotHTML`: Transfers bij een open transferperiode, oranje op deadlinedag; Jeugd als je spelers kunt bevorderen; Profiel bij jobaanbiedingen), ook op de onderbalk en liggend op de tegels. Een bericht in Nieuws over een bod bewaart een momentopname (`bid` in `S.inbox`); nieuwe biedingen hebben `o.nw` tot ze op het uitslagscherm getoond zijn; meldingen over biedingen hebben `k:'bid'` in `S.alerts`.
    - `tail3.js`: opstart, menu's, instellingen en `window.__K` (testhaken).
 
 ## Belangrijk
