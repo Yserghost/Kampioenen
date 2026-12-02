@@ -34,7 +34,7 @@ const TR=[['Enzo Fernández','Chelsea','Manchester City'],['Barcola','Paris Sain
  ['Robertson','Liverpool','Tottenham Hotspur','transfervrij'],['Stones','Manchester City','Inter','transfervrij'],['Lewandowski','FC Barcelona','Chicago Fire','transfervrij']];
 TR.forEach(t=>{ put(take(t[0],t[1]), t[2]); LOG.push(t[0]+': '+t[1]+' → '+t[2]+(t[3]?' ('+t[3]+')':'')); });
 // spelers die niet in de data stonden
-[['Awoniyi/F/29/74/NGA','Coventry City','van Nottingham Forest'],['Palestra/D/21/78/ITA','Chelsea','van Atalanta']].forEach(x=>{ put(x[0],x[1]); LOG.push('Toegevoegd: '+x[0]+' bij '+x[1]+' ('+x[2]+')'); });
+[['Awoniyi/CA/29/74/NGA','Coventry City','van Nottingham Forest'],['Palestra/RA/21/78/ITA','Chelsea','van Atalanta']].forEach(x=>{ put(x[0],x[1]); LOG.push('Toegevoegd: '+x[0]+' bij '+x[1]+' ('+x[2]+')'); });
 // 4. vertrokken naar competities buiten het spel en vrije spelers
 const FREE=[]; [['Martinelli','Arsenal','Al-Hilal'],['Summerville','West Ham United','Al-Hilal'],['Watkins','Aston Villa','Al-Hilal'],['Reijnders','Manchester City','Al-Qadsiah']].forEach(x=>{ take(x[0],x[1]); LOG.push(x[0]+': '+x[1]+' → '+x[2]+' (uit het spel)'); });
 FREE.push(take('Salah','Liverpool')); LOG.push('Salah: Liverpool → vrije speler');

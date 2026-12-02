@@ -1,0 +1,116 @@
+# 1997/98 hoofdcompetities (DB97)
+Arsenal|rlccc vvaaa ccc
+Manchester United|rlccc vaava ccc l
+Liverpool|cccll vvaaa ccc
+Chelsea|clcr vva cccc
+Leeds United|ccclr vvaa cc
+Blackburn Rovers|rccl vv cc aa
+Aston Villa|cclr vva cccc
+West Ham United|ccl vva lcc
+Derby County|ccr va ccc
+Leicester City|ccc vvv cc
+Coventry City|ccl av ccc
+Southampton|rccl vv ccc
+Newcastle United|rccr vvaa ccc
+Tottenham Hotspur|rccl aav ccc
+Wimbledon|rcc vv ccc
+Sheffield Wednesday|ccl v ccc r
+Everton|ccl vav cc
+Bolton Wanderers|rc vv cc
+Barnsley|cc v cc
+Crystal Palace|rl av cc
+FC Barcelona|rcclr vaava lccc
+Athletic Bilbao|rcccacacv
+Real Sociedad|lcr ava cc v
+Real Madrid|rccl vva ccccl
+RCD Mallorca|rc vva cc a
+Celta de Vigo|cc vaaa cc
+Real Valladolid|cr v c a
+Real Betis|rcc vaa cc
+Real Oviedo|cccvc
+Atlético Madrid|ccr a cc avav
+Deportivo La Coruña|rc vavva cc
+RCD Espanyol|cc v c a
+Valencia CF|clc vv r a ccc
+Racing Santander|c cc
+CD Tenerife|c v cc
+Real Zaragoza|cr av r a
+SD Compostela|a c
+UD Salamanca|a c
+CP Mérida|v c
+Sporting Gijón|a c
+1. FC Kaiserslautern|vcclvaaaccac
+FC Bayern München|rccl vavva cccc
+Bayer Leverkusen|cccl vva cc aa
+VfB Stuttgart|cc vva cc lr
+FC Schalke 04|cccc vaa cc l a
+Hansa Rostock|c va c
+Werder Bremen|ccvlaavcc
+MSV Duisburg|c vv c a
+Hamburger SV|cc vvvaa c
+Borussia Dortmund|ccrlc avav cc
+Hertha BSC|cc va ccc
+VfL Bochum|cc aa cr
+TSV 1860 München|vcaccc
+VfL Wolfsburg|c v lc
+Borussia Mönchengladbach|cc ava cc a
+Karlsruher SC|c av cc
+1. FC Köln|cc a cc
+Arminia Bielefeld|c va c
+Juventus|rcccl vvava lcc
+Inter|ccccr vvaa ccc
+Udinese|crc avaa ccc
+AS Roma|rccl vv lrcc a
+Fiorentina|ccc avv rcc
+Parma|rccl vaa cc a
+Lazio|rccl avav ccc
+Bologna|cc va ccc a
+Sampdoria|rcc va c a
+AC Milan|lc vaaa c cc a l c
+Bari|c c a c v
+Empoli|c v cc
+Piacenza|c v cc
+Vicenza|aaca
+Lecce|cc v
+Atalanta|c a c a c
+Brescia|c c a
+Napoli|cr cc a
+RC Lens|rcc aav cc v c
+FC Metz|cc a c av cc
+AS Monaco|rc v l aa ccl c
+Olympique de Marseille|cc c c a cc a r
+Girondins de Bordeaux|rc va cc a
+Paris Saint-Germain|rcl aav c a
+AJ Auxerre|cc c aa c r
+Olympique Lyonnais|c a rc aa c
+SC Bastia|c a c
+Stade Rennais|c av c
+FC Nantes|cc avaa cc
+RC Strasbourg|cc cc v
+Montpellier HSC|c va c
+Toulouse FC|c v c
+Le Havre AC|c v c
+La Berrichonne de Châteauroux|c v c
+EA Guingamp|c va c
+AS Cannes|v c c
+Ajax|rccl vaa rcl va
+PSV|clcl vva c v
+Vitesse|aa ccr a c
+Feyenoord|a rc v c ? c
+Willem II|c v c a
+sc Heerenveen|cc a c a v
+FC Twente|cc v c a c
+Roda JC|c a c a c
+NAC|c a c
+Fortuna Sittard|v c a
+FC Utrecht|c v c
+Club Brugge|lccr a c vaa c v
+KRC Genk|v c a ccc
+Germinal Ekeren|l rc a
+RSC Anderlecht|rcc av cl a c
+KRC Harelbeke|c v c
+KSC Lokeren|c a c
+Standard Luik|aacvlac
+Excelsior Moeskroen|cacv
+Lierse SK|lccar
+KVC Westerlo|cca

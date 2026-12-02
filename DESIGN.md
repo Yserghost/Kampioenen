@@ -96,7 +96,15 @@ Screenshots van elk scherm rechtop (390x844 en 412x915) en liggend (915x412). Pe
 | Interlands | ![](docs/design/before_intl.jpg) | ![](docs/design/after_intl.jpg) |
 | Home liggend (915x412) | ![](docs/design/before_landscape_dash.jpg) | ![](docs/design/after_landscape_dash.jpg) |
 
+
+### Zoekscherm KOPEN (Versie 10, rechtop 412x915)
+
+Compact: de transferperiode staat op één regel in de kopbalk naast het budget, daaronder de keuzes (Zelf zoeken, Versterkingen, Talenten, Koopjes) als schuivende knoppen, een zoekveld met "Filters · N" en sorteren, positieknoppen (meerdere tegelijk), een tellijn ("312 spelers · 280 willen komen") met de schakelaar Wil komen (standaard aan, onthouden) en rijen van hooguit 60 px. Het filterblad schuift onderaan omhoog (Toon X spelers, Wissen); actieve filters staan als knoppen met een kruisje boven de lijst. Buitenkansjes gebruikt dezelfde rijen en filters.
+
+| Voor (Versie 9) | Na (Versie 10) | Filterblad | Buitenkansjes |
+|---|---|---|---|
+| ![](docs/design/kopen_voor.jpg) | ![](docs/design/kopen_na.jpg) | ![](docs/design/kopen_filterblad.jpg) | ![](docs/design/buitenkansjes_na.jpg) |
+
 ## 7. Wat nog beter kan
 
 - Het live verslag kan nog een eigen veldje met de positie van de bal krijgen.
-- De lijsten met keuzelijsten bij KOPEN kunnen in een uitklapbaar filterblad.

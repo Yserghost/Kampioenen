@@ -1,0 +1,131 @@
+# 2025/26 hoofdcompetities (DB)
+Arsenal|ccrllcl vavvva rclrlc
+Aston Villa|cclrc vvava crlrl
+AFC Bournemouth|clrr vvaa rlc a c
+Brentford|ccrrl vvav clll
+Brighton|cclrr vvav lrcc l
+Burnley|cccrl vvv lccc r
+Chelsea|ccclrrlc vava ccrrll
+Crystal Palace|cccrl vav rclc
+Everton|ccclr vvvaa lccl
+Fulham|ccclr vvaa rcc a
+Leeds United|cccrr vvva lcccl
+Liverpool|cccllrrc vvava rcclr
+Manchester City|ccccclrr vvaaavv clcr
+Manchester United|cccclrrl avvva lrcrc
+Newcastle United|ccclrrl vvva lrlccr
+Nottingham Forest|ccrr vv l a rrcc a l
+Sunderland|crclr vvaa cc rl a
+Tottenham Hotspur|cccrlr vvvvvaa rrccl
+West Ham United|cccrl vavv rlcc
+Wolverhampton|cccr vvva lcrl
+Alavés|cclr vvaa ccc
+Athletic Club|cccrrl vvva lrcl
+Atlético Madrid|cclcrlr vvvav rccc a c
+FC Barcelona|ccccrll vvavaa rlccl
+Celta Vigo|cccrl vva cclr
+Elche|ccrl avaa ccc
+Espanyol|cclr avv lccc
+Getafe|ccvarvrcca
+Girona|cccrl va rrclc
+Levante|ccrl vv rclc
+Mallorca|cclr vva ccrl
+Osasuna|cclr vva lcrl
+Rayo Vallecano|cclr vva rrclc
+Real Betis|cccrl vvaaa rlcc
+Real Madrid|cccccllrr vvvaav clrrc
+Real Oviedo|cccl vvaa ccr
+Real Sociedad|cccrl ava rlc v c
+Sevilla|cccr vvv lrcrc
+Valencia|cclr vva lcrl
+Villarreal|crccl vvva rcclc
+Bayern München|cccllrrc vvva rrlc a c
+Bayer Leverkusen|cccrl vvvvaa r a ccll
+Eintracht Frankfurt|ccrlc vvaaa rrcc
+Borussia Dortmund|ccclrrl vvvaa lrcc a
+SC Freiburg|cclrr vvv lccl
+Mainz 05|vclcravaarcc
+RB Leipzig|cclrr vvva lrcr
+Werder Bremen|lccrl vva rlc
+VfB Stuttgart|cclr vva lrcc a
+Borussia Mönchengladbach|crcrl vvaa rclc
+VfL Wolfsburg|cclr vvv ccrl a
+FC Augsburg|cccl vva cc a
+1. FC Union Berlin|cccrl vvaa ccr
+FC St. Pauli|cccr vaa lcc
+TSG Hoffenheim|cccll vv clccr
+1. FC Heidenheim|clc vva lcc
+1. FC Köln|cccl vv l a clr
+Hamburger SV|cc v l vaa rcl a
+Atalanta|cccccrl vvaa clcc a
+Bologna|cccrl vvaa rllccl
+Cagliari|ccrl vvaa clc
+Como|cclr vvvaa rlccr
+Cremonese|cccl av lcc
+Fiorentina|cccrl vvva rccc
+Genoa|cclr vvav rcl
+Hellas Verona|ccll vvva rcc
+Inter|ccccclrl vvaaav cccc
+Juventus|ccccll vvaa lrrccc
+Lazio|ccrl vva lrrccr
+Lecce|ccl vva rlcc
+AC Milan|cccclr vvvavv rlcc
+Napoli|rcccllc vavav rrlccc
+Parma|rccl avv lccc
+Pisa|ccr vv lccc
+Roma|cccrlr vvva rccc a
+Sassuolo|cclc avv rlc a
+Torino|cccrr vvav rccc
+Udinese|ccclr vaa rcc a
+Paris Saint-Germain|cccrl vvvvaa clrlc
+Olympique de Marseille|cccrlr vvaa rcll v
+AS Monaco|ccvrlvaalalcc
+OGC Nice|ccrl vvv rcllc
+LOSC Lille|cccrl vvav clrr
+Olympique Lyonnais|ccrrl avav lr av r
+RC Strasbourg|cclc va r lrcc
+RC Lens|ccclr av r clcr
+Stade Brestois|vcrvvrclr
+Toulouse FC|ccc vva lcc
+AJ Auxerre|rcl vv rcl
+Stade Rennais|cclrc v cc l a
+FC Nantes|ccr vvv lrc
+Angers SCO|rcc va lc
+Le Havre AC|ccl va r r c
+FC Lorient|cc c vv r l
+Paris FC|clc va cr a
+FC Metz|rcl va c
+Club Brugge|ccclrr vva llcc a r a
+Union Saint-Gilloise|ccclr vv cc av r
+RSC Anderlecht|cclrc aa rc vv l
+KRC Genk|cclr vvva rcl a
+KAA Gent|ccl vvaa rcl
+Royal Antwerp FC|rcl v lcc a c
+Standard Luik|cccc a rc v l
+KVC Westerlo|rracvvc
+KV Mechelen|cvcvala
+Sporting Charleroi|cc vva cr
+OH Leuven|cc ava cr
+Cercle Brugge|ccavclr
+Sint-Truidense VV|alccvcr
+FCV Dender|vccarlc
+SV Zulte Waregem|clvacrl
+RAAL La Louvière|lc va crl
+PSV|ccccrr vaaa rlcl r
+Feyenoord|crccl vava rcl l a
+Ajax|ccclr vavvv lrcr a
+AZ Alkmaar|cccr vvaaa crll
+FC Twente|cccr aaa c v c
+FC Utrecht|ccrlcavlrc
+NEC Nijmegen|cclvcavrr
+Go Ahead Eagles|rccacvl
+sc Heerenveen|lcrcvcaa
+Fortuna Sittard|ccvarra
+Sparta Rotterdam|ccrclar
+PEC Zwolle|cc av ccr
+Heracles Almelo|accccvl
+NAC Breda|ccrvccla
+FC Groningen|clr aa cc
+Excelsior|crvracl
+Telstar|clvrcal
+FC Volendam|cc va crl
