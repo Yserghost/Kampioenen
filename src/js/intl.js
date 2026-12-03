@@ -19,7 +19,7 @@ function lidw(k){ return (k==='WK'||k==='EK')?'het':'de'; }
 function ntId(c){ return 'NT_'+c; }
 function natName(c){ if(NTS[c]) return ntName(c); return NATN[c]||c; }
 function ntName(c){ var o=NTOLD[S&&S.era]; return (o&&o[c])||(NTS[c]?NTS[c][0]:c); }
-function natChip(c){ if(!c) return ''; var T=NTS[c], bg=T?T[2]:'#5A5E86', fg=T?T[3]:'#FFFFFF'; if(T && lum(bg)>0.8 && lum(fg)>0.8) fg='#14213D'; if(lum(bg)>0.6 && lum(fg)>0.6) fg='#14213D'; if(lum(bg)<0.35 && lum(fg)<0.35) fg='#FFFFFF'; return '<span class="natc" style="background:'+bg+';color:'+fg+'" title="'+natName(c)+'">'+c+'</span>'; }
+function natChip(c){ if(!c) return ''; var T=NTS[c], bg=T?T[2]:'#3a4a54', fg=T?T[3]:'#FFFFFF'; if(T && lum(bg)>0.8 && lum(fg)>0.8) fg='#1b242a'; if(lum(bg)>0.6 && lum(fg)>0.6) fg='#1b242a'; if(lum(bg)<0.35 && lum(fg)<0.35) fg='#FFFFFF'; return '<span class="natc" style="background:'+bg+';color:'+fg+'" title="'+natName(c)+'">'+c+'</span>'; }
 function natList(extra){ var seen={}; Object.keys(PL).forEach(function(k){ var n=PL[k].nat; if(n) seen[n]=1; }); if(extra) seen[extra]=1; var nt=Object.keys(NTS).filter(function(c){ return seen[c]; }).sort(function(a,b){ return natName(a).localeCompare(natName(b)); }); return nt.concat(Object.keys(seen).filter(function(c){ return !NTS[c]; }).sort(function(a,b){ return natName(a).localeCompare(natName(b)); })); }
 function isNT(){ return !!(S && S.job==='nt'); }
 function isFree(){ return !!(S && S.job==='free'); }
