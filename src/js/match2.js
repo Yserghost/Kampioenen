@@ -113,7 +113,7 @@ var FFM=null;
 simUntil=(function(old){ return function(stop){ FFM=[]; S.pendLive=null; try{ old(stop); } finally { var list=FFM; FFM=null; if(list.length){ var box=document.querySelector('#mBody'); if(box){ var d=el('div','ibox'); d.innerHTML='<b>Man van de match</b>'+list.slice(-12).map(function(x){ return '<div>'+x+'</div>'; }).join(''); var btn=box.querySelector('.btnb'); box.insertBefore(d, btn||null); } } } }; })(simUntil);
 afterMyMatch=(function(old){ return function(res){ old(res); if(FFM && res.motm && PL[res.motm]){ var f=res.fx; FFM.push(CL[f.h].s+' '+res.sc[0]+'-'+res.sc[1]+' '+CL[f.a].s+': '+PL[res.motm].n+' '+rBadge(res.rt[res.motm])); } }; })(afterMyMatch);
 /* ---- spelerskaart, veld, lijsten en spelersstats ---- */
-function fitCol(f){ return f>=80?'#2DDC4A':(f>=65?'#F29A2E':'#E03A2E'); }
+function fitCol(f){ return f>=80?'#2bd46b':(f>=65?'#F29A2E':'#E03A2E'); }
 function enBar(p){ var f=Math.round(p.fit===undefined?100:p.fit); return '<span class="enb"><i style="width:'+f+'%;background:'+fitCol(f)+'"></i></span><em class="enp" style="color:'+fitCol(f)+'">'+f+'%</em>'; }
 function stIcons(p){ var f=p.fit===undefined?100:p.fit; return (p.inj?'<em class="ico inj" title="Geblesseerd">✚ '+p.inj+'w</em>':'')+(!p.inj && f<70?'<em class="ico tir" title="Vermoeid">🥵</em>':''); }
 tokHTML=function(p, role){ var fit=Math.round(p.fit===undefined?100:p.fit), eo=role?effOvr(p,ROLEG[role],role):p.ovr, ar=avgR(p); return '<span class="r">'+eo+pb(role||p.det,true)+'</span>'+(ar!==null?'<em class="trt '+rCls(ar)+'">'+rFmt(ar)+'</em>':'')+stIcons(p)+'<span class="en"><i style="width:'+fit+'%;background:'+fitCol(fit)+'"></i></span><em class="tfit" style="color:'+fitCol(fit)+'">'+fit+'%</em><span class="n">'+lastName(p.n)+'</span>'; };

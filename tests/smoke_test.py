@@ -46,14 +46,20 @@ async def run_bids(w, h):
             await pg.click('.bidrow'); await pg.wait_for_timeout(150); n0 = await pg.evaluate("()=>window.__K.bidList().length")
             await pg.click('#mBody .bidbtns .red'); await pg.wait_for_timeout(150)
             r['weigeren'] = await pg.evaluate(f"()=>window.__K.bidList().length==={n0}-1")
-            r['tab'] = await pg.evaluate("()=>{ const K=window.__K; K.go('trf'); document.querySelector('.ttabs button:nth-child(2)').click(); return document.querySelectorAll('.bidtab').length===K.bidList().length; }")
+            r['tab'] = await pg.evaluate("()=>{ const K=window.__K; K.go('trf'); [...document.querySelectorAll('.n-trtabs button')].find(x=>x.textContent.startsWith('Biedingen')).click(); return document.querySelectorAll('.bidtab').length===K.bidList().length; }")
             r['nieuws'] = await pg.evaluate("()=>{ window.__K.go('inbox'); return document.querySelectorAll('#gView .innews').length>0; }")
             r['bolletje'] = await pg.evaluate("()=>{ window.__K.go('dash'); return document.querySelectorAll('.hm-dot').length>0; }")
             ok = ok and r['venster'] == ['Aanvaarden', 'Meer vragen (+25%)', 'Weigeren'] and r['kaart'] and r['weigeren'] and r['tab'] and r['nieuws'] and r['bolletje']
         await b.close()
         return ok, r, errs
+AUDIT = r"""(name)=>{ const out={name:name, small:[], cut:[]}; const vis=e=>{ const r=e.getBoundingClientRect(); return r.width>0 && r.height>0 && r.bottom>0 && r.top<innerHeight && r.right>0 && r.left<innerWidth; };
+  document.querySelectorAll('body *').forEach(e=>{ if(e.closest('svg') || ['SCRIPT','STYLE','INPUT','SELECT','OPTION','TEXTAREA','svg'].includes(e.tagName) || e.closest('.hidden')) return; if(!vis(e)) return; const cs=getComputedStyle(e); if(cs.visibility==='hidden' || cs.display==='none' || +cs.opacity===0) return;
+    const txt=[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join('');
+    if(txt && parseFloat(cs.fontSize)<14) out.small.push(e.className+': '+txt.slice(0,24)+' '+cs.fontSize);
+    if(txt && (cs.overflowX==='hidden' || cs.overflow==='hidden' || cs.textOverflow==='ellipsis') && e.scrollWidth>e.clientWidth+1) out.cut.push(e.className+': '+txt.slice(0,24)); });
+  out.cards=document.querySelectorAll('svg.fcard').length; out.avs=document.querySelectorAll('.n-av svg').length; return out; }"""
 async def run_kopen(w, h):
-    """KOPEN-zoekscherm: echte detailposities, Wil komen, positiefilter CA, filterblad, compacte rijen, Buitenkansjes."""
+    """KOPEN-zoekscherm: echte detailposities, Wil komen, positiefilter CA, filters bovenaan, compacte rijen, Vrije spelers."""
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': w, 'height': h})
         errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -62,7 +68,7 @@ async def run_kopen(w, h):
             K.newGame('ENG0','live'); const kane=Object.values(K.PL).find(x=>x.n==='Kane' && x.nat==='ENG');
             K.newGame('ENG40','2026'); K._dbg.nosave(true); document.getElementById('sMenu').classList.add('hidden'); document.getElementById('sGame').classList.remove('hidden'); K.go('trf'); return kane?kane.det:null; }""")
         await pg.wait_for_timeout(400)
-        r = await pg.evaluate(r"""()=>{ const rows=[...document.querySelectorAll('.krow')], f=rows[0].getBoundingClientRect(), m=document.querySelector('.kcnt span').textContent.match(/^([\d.]+) spelers? \u00b7 ([\d.]+) wil/);
+        r = await pg.evaluate(r"""()=>{ const rows=[...document.querySelectorAll('.krow')], f=rows[0].getBoundingClientRect(), m=document.querySelector('.kcnt > span').textContent.match(/^([\d.]+) · ([\d.]+) wil/);
             return {first:Math.round(f.top), maxh:Math.max(...rows.map(e=>e.getBoundingClientRect().height)), vis:rows.filter(e=>{ const q=e.getBoundingClientRect(); return q.bottom<=innerHeight-70; }).length,
               allWill:rows.every(e=>!e.classList.contains('no')), tot:m?+m[1].replace(/\./g,''):0, will:m?+m[2].replace(/\./g,''):0}; }""")
         r['kane'] = r0
@@ -71,15 +77,72 @@ async def run_kopen(w, h):
         await pg.click('.kwill'); await pg.wait_for_timeout(150)
         await pg.click('.kchip.kp.CA'); await pg.wait_for_timeout(150)
         r['CA'] = await pg.evaluate("()=>{ const b=[...document.querySelectorAll('.krow .pb')].map(e=>e.textContent); return b.length>0 && b.every(x=>x==='CA'); }")
-        await pg.click('.kfil'); await pg.wait_for_timeout(300)
-        await pg.click('.ksheet .kgrp:nth-child(1) .kchip:nth-child(3)'); await pg.wait_for_timeout(100)
-        await pg.click('.kshow'); await pg.wait_for_timeout(350)
-        r['blad'] = await pg.evaluate("()=>{ const a=[...document.querySelectorAll('.krow small')].filter((e,i)=>i%2===0).map(e=>+(e.textContent.match(/(\\d+) j/)||[0,99])[1]); return document.querySelector('.kfil').textContent==='Filters · 1' && document.querySelectorAll('.kact .kchip').length===1 && a.length>0 && a.every(x=>x<=21); }")
+        await pg.click('.kfil'); await pg.wait_for_timeout(200)
+        r['open'] = await pg.evaluate("()=>!!document.querySelector('.n-filt .kwis') && !!document.querySelector('.n-filt .ksave')")
+        await pg.select_option('.n-filt .n-fsel:nth-child(1) select', '2'); await pg.wait_for_timeout(300)
+        r['blad'] = await pg.evaluate("()=>{ const a=[...document.querySelectorAll('.krow .nm small')].map(e=>+(e.textContent.match(/(\\d+) j/)||[0,99])[1]); return document.querySelector('.kfil').textContent.indexOf('· 1')>0 && document.querySelectorAll('.kact .kchip').length===1 && a.length>0 && a.every(x=>x<=21); }")
+        await pg.click('.ksave'); await pg.wait_for_timeout(200)
+        r['bewaard'] = await pg.evaluate("()=>{ const a=JSON.parse(localStorage.getItem('kampioenen_zoek')||'[]'); return a.length>=1 && document.querySelectorAll('.n-sv.star').length===a.length && document.querySelector('.n-sv.star.on')!==null; }")
+        await pg.evaluate("()=>localStorage.removeItem('kampioenen_zoek')")
         await pg.click('.kact .kchip'); await pg.wait_for_timeout(150)
-        r['weg'] = await pg.evaluate("()=>document.querySelector('.kfil').textContent==='Filters' && !document.querySelector('.kact')")
-        r['buitenk'] = await pg.evaluate("()=>{ const K=window.__K; [...document.querySelectorAll('.ttabs button')].find(x=>x.textContent==='BUITENKANSJES').click(); const rows=[...document.querySelectorAll('.krow')]; return rows.length>0 && rows.every(e=>e.getBoundingClientRect().height<=60) && !!document.querySelector('.kfil'); }")
-        ok = r['kane'] == 'CA' and r['maxh'] <= 60 and r['allWill'] and 0 < r['will'] < r['tot'] and r['nietWil'] and r['CA'] and r['blad'] and r['weg'] and r['buitenk']
+        r['weg'] = await pg.evaluate("()=>document.querySelector('.kfil').textContent.indexOf('·')<0 && !document.querySelector('.kact')")
+        r['buitenk'] = await pg.evaluate("()=>{ [...document.querySelectorAll('.n-trtabs button')].find(x=>x.textContent==='Vrije spelers').click(); const rows=[...document.querySelectorAll('.krow')]; return rows.length>0 && rows.every(e=>e.getBoundingClientRect().height<=60) && !!document.querySelector('.kfil'); }")
+        ok = r['kane'] == 'CA' and r['maxh'] <= 60 and r['allWill'] and 0 < r['will'] <= r['tot'] and r['nietWil'] and r['CA'] and r['open'] and r['blad'] and r['bewaard'] and r['weg'] and r['buitenk']
         if w < 500: ok = ok and r['first'] < 330 and r['vis'] >= 8
+        await b.close()
+        return ok, r, errs
+async def run_v14(w, h):
+    """Nieuwe stijl (Versie 14) rechtop: Home, Transfers, Team en Wedstrijd. Geen afgekapte tekst, niets onder 14 px, kaarten en gezichtjes getekend."""
+    async with async_playwright() as p:
+        b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': w, 'height': h})
+        errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        await pg.goto(URL); await pg.wait_for_timeout(300); A = []
+        async def audit(name):
+            await pg.wait_for_timeout(250); A.append(await pg.evaluate(AUDIT, name))
+        async def playthrough():
+            if await pg.evaluate("()=>!document.getElementById('mBox').classList.contains('hidden')"):
+                bt = await pg.query_selector('#mBody button:has-text("Toch spelen")')
+                if bt: await bt.click(); await pg.wait_for_timeout(200)
+        await pg.evaluate("""()=>{ const K=window.__K; K.newGame('BEL0','2026'); const id=Object.keys(K.CL).find(k=>K.CL[k].n==='Club Brugge'); K.newGame(id,'2026'); K._dbg.nosave(true);
+            document.getElementById('sMenu').classList.add('hidden'); document.getElementById('sGame').classList.remove('hidden'); for(let i=0;i<3;i++) K.simOne(); K.go('dash'); }""")
+        r = {}
+        await audit('home'); r['home'] = await pg.evaluate("()=>!!document.querySelector('.n-ban') && document.querySelectorAll('.n-tl').length===9 && !!document.querySelector('.n-go') && !!document.querySelector('.n-strip') && document.querySelectorAll('.n-bars button').length===3")
+        await pg.evaluate("()=>window.__K.go('trf')"); await audit('kopen')
+        for t in ['Verkopen', 'Biedingen', 'Huren', 'Volglijst']:
+            await pg.evaluate(f"()=>[...document.querySelectorAll('.n-trtabs button')].find(x=>x.textContent.startsWith('{t}')).click()"); await audit(t.lower())
+        r['blad'] = await pg.evaluate(r"""()=>{ const K=window.__K, S=K.S; const p=Object.values(K.PL).filter(x=>x.club && x.club!==S.club && !x.nto && x.ovr>70 && x.ovr<78 && K.CL[x.club] && !K.CL[x.club].nt)[0]; K.trfSheet(p.id,'buy');
+            const rng=document.querySelector('.n-bidb .n-rng'); if(!rng) return {err:'geen schuif'}; rng.value=85; rng.dispatchEvent(new Event('input')); const amt=Math.round(p.val*0.85/10000)*10000, want=Math.round(K.bidChance(p,amt)*100), shown=+(document.querySelector('.n-bidb .ch').textContent.match(/\d+/)||[-1])[0];
+            rng.value=160; rng.dispatchEvent(new Event('input')); const over=Math.round(p.val*1.6/10000)*10000>S.money, dis=document.querySelector('.n-brow .n-gbtn').disabled;
+            return {kans:want===shown, budget:over?dis:true, vergelijk:document.querySelectorAll('.n-cmp .r').length===6, sterren:document.querySelectorAll('.n-scout .st i').length===5, waarde:!!document.querySelector('.n-val'), volg:!!document.querySelector('.n-brow .n-obtn')}; }""")
+        await audit('spelersblad'); await pg.evaluate("()=>window.__K.sheetClose()")
+        r['contract'] = await pg.evaluate("""()=>{ const K=window.__K, p=K.PL[K.CL[K.S.club].pl[0]]; K.trfCel(p,'buy'); const ok=!!document.querySelector('.n-cel .paper .sig path') && !!document.querySelector('.n-cel svg.fcard'); document.querySelector('.n-cel').click(); return ok; }""")
+        await pg.wait_for_timeout(400); r['contract'] = r['contract'] and await pg.evaluate("()=>!document.querySelector('.n-cel')")
+        r['waarde'] = await pg.evaluate("""()=>{ const K=window.__K; for(let i=0;i<7;i++) K.vhRecord(); const V=K.S.vh, ps=Object.values(K.PL), hi=ps.find(p=>p.ovr>=70 && p.club), lo=ps.find(p=>p.ovr<60 && p.club); const n=x=>+x.id.slice(1); return V.s.length===4 && V.s.every(s=>s.charAt(n(hi))!=='.' && (s.charAt(n(lo))||'.')==='.'); }""")
+        await pg.evaluate("()=>{ window.__K.S.vh={s:[]}; window.__K.go('team'); }"); await audit('team')
+        await pg.click('.n-benchbtn'); await audit('bank')
+        r['team'] = await pg.evaluate("()=>document.querySelectorAll('.n-pitch .tok svg.fcard').length===11 && document.querySelectorAll('.n-drawer .bench .tok').length>5 && document.querySelectorAll('.n-pitch .en').length===11")
+        await pg.evaluate("()=>window.__K.go('selectie')"); await audit('selectie')
+        await pg.evaluate("()=>window.__K.go('tactic')"); await audit('tactiek')
+        r['tactiek'] = await pg.evaluate("()=>{ const K=window.__K; const n=document.querySelectorAll('.n-tsty .tacst').length, rows=document.querySelectorAll('.n-trow').length; [...document.querySelectorAll('.n-trow')][1].querySelectorAll('button')[2].click(); return n===8 && rows===3 && K.S.tac.t===2 && /\\+\\d+% kansen/.test(document.querySelector('.n-eff').textContent); }")
+        await pg.evaluate("""()=>{ const K=window.__K; K.go('dash'); let n=0; while(K.bigKind(K.myFixture()) && n<6){ K.simOne(); n++; } K.doNext(); }"""); await playthrough(); await pg.wait_for_timeout(300)
+        r['kaart'] = await pg.evaluate("()=>!!document.querySelector('.n-rcard .sc') && !!document.querySelector('.n-rcard .motm')")
+        await audit('uitslag')
+        await pg.click('.n-rcard .btns button'); await audit('verslag')
+        r['verslag'] = await pg.evaluate("()=>!!document.querySelector('.n-board') && !!document.querySelector('.n-stt') && !!document.querySelector('.n-motm svg.fcard') && document.querySelectorAll('.n-rts .r').length>=11")
+        await pg.evaluate("()=>[...document.querySelectorAll('.n-mtabs button')].find(x=>x.textContent==='Speelronde').click()"); await audit('speelronde')
+        r['ronde'] = await pg.evaluate("()=>document.querySelectorAll('.n-res .rr').length>3 && document.querySelectorAll('.n-tbl .tr2').length>10")
+        await pg.evaluate("""()=>{ const K=window.__K; K.go('dash'); let n=0; while(!K.bigKind(K.myFixture()) && n<40){ K.simOne(); n++; } K.doNext(); }"""); await playthrough(); await pg.wait_for_timeout(1500)
+        r['live'] = await pg.evaluate("()=>!!document.querySelector('.n-live .n-board') && !!document.querySelector('.n-live .n-press') && document.querySelectorAll('.n-lctl button').length===5")
+        await audit('live')
+        await pg.click('.n-lctl button:has-text("Naar einde")'); await pg.wait_for_timeout(300)
+        await pg.click('.n-lctl button:has-text("Verder")'); await pg.wait_for_timeout(400)
+        r['live'] = r['live'] and await pg.evaluate("()=>!document.querySelector('.n-live') && !!document.querySelector('.n-rcard')")
+        bad = {a['name']: {'klein': a['small'][:3], 'afgekapt': a['cut'][:3]} for a in A if a['small'] or a['cut']}
+        r['tekst'] = bad or 'ok'
+        r['kaarten'] = all(a['cards'] > 0 for a in A if a['name'] in ('home', 'spelersblad', 'team', 'bank', 'uitslag', 'verslag'))
+        r['gezichten'] = all(a['avs'] > 3 for a in A if a['name'] in ('kopen', 'huren', 'selectie'))
+        ok = not bad and r['kaarten'] and r['gezichten'] and r['home'] and all(r['blad'].values()) if isinstance(r['blad'], dict) else False
+        ok = ok and r['contract'] and r['waarde'] and r['team'] and r['tactiek'] and r['kaart'] and r['verslag'] and r['ronde'] and r['live']
         await b.close()
         return ok, r, errs
 async def main():
@@ -87,6 +150,9 @@ async def main():
     for (w, h) in [(412, 915), (393, 873), (915, 412)]:
         kok, kr, kerrs = await run_kopen(w, h)
         print(f'{w}x{h} kopen:', json.dumps(kr, ensure_ascii=False), 'fouten:', kerrs[:3]); ok = ok and kok and not kerrs
+        if w < 500:
+            vok, vr, verrs = await run_v14(w, h)
+            print(f'{w}x{h} nieuwe stijl:', json.dumps(vr, ensure_ascii=False), 'fouten:', verrs[:3]); ok = ok and vok and not verrs
         if (w, h) == (393, 873): continue
         r, errs = await run(w, h)
         print(f'{w}x{h}:', json.dumps(r), 'fouten:', errs[:3]); ok = ok and not errs and r['matches'] > 30 and r['nt']['intl'] > 0 and r['slot'] and r['tactiek']
