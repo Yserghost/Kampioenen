@@ -628,3 +628,17 @@ body.n18 .panel h3{ font:italic 800 19px var(--n-hc) !important; color:#f3d27a !
 body.n18 .ttabs:not(.n-pills) button{ border-radius:999px !important; }
 /* oude tabellen: nooit afkappen, liever op twee regels */
 body.n18 .tbl .nm, body.n18 .itbl .nm{ white-space:normal !important; overflow:visible !important; text-overflow:clip !important; overflow-wrap:anywhere; line-height:1.15; }
+/* ================= Versie 16: zoeken op één regel en filterblad ================= */
+.n-chiprow{ flex-wrap:nowrap !important; overflow-x:auto; scrollbar-width:none; margin-top:5px !important; } .n-chiprow::-webkit-scrollbar{ display:none; } .n-chiprow .n-chipx{ flex:none; }
+.n-trf .n-srch .n-mf.on{ background:#2b2616; border-color:#f3d27a; }
+.n-cnt2{ display:block; margin:4px 2px 0; font:600 14px var(--n-b); color:#a9b4ba; min-height:0; }
+.n-fsh2{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding-right:44px; } .n-fsh2 h3{ margin:0; font:italic 800 26px var(--n-hc); color:#f3d27a; } .n-fsh2 span{ font:600 14px var(--n-b); color:#a9b4ba; }
+.n-fsaved{ display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; } .n-fsaved .save{ border-style:dashed; }
+.n-fl{ display:block; margin:14px 0 6px; font:italic 800 17px var(--n-hc); color:#f6f1e3; }
+.n-fpos{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; } .n-fpos button{ min-height:40px; border-radius:8px; border:1px solid #3a4a54; background:#151d22; color:#f6f1e3; font:800 16px var(--n-hc); padding:0; }
+.n-fpos button.on{ background:#f3d27a; color:#2b1e05; border-color:#f3d27a; }
+.n-fwill{ margin-top:14px; padding:10px 12px; border-radius:10px; background:#121a1f; border:1px solid #2c3840; } .n-fwill .n-swl span{ font:700 16px var(--n-b); color:#f6f1e3; }
+.n-fsort{ display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)); } .n-fsort button{ justify-content:center; padding:0 4px; }
+.n-filt2{ margin-top:14px; border:1px solid #2c3840 !important; border-radius:10px !important; padding:10px 12px 12px !important; background:#121a1f !important; }
+.n-fft2{ position:sticky; bottom:-12px; display:grid; grid-template-columns:1fr 1.6fr; gap:10px; margin:14px -16px -12px; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:linear-gradient(180deg,rgba(18,24,28,.6),#12181c 30%); }
+.n-fft2 > *{ margin:0; min-height:50px; height:50px; font-size:19px; }

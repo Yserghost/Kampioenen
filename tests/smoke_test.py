@@ -68,27 +68,31 @@ async def run_kopen(w, h):
             K.newGame('ENG0','live'); const kane=Object.values(K.PL).find(x=>x.n==='Kane' && x.nat==='ENG');
             K.newGame('ENG40','2026'); K._dbg.nosave(true); document.getElementById('sMenu').classList.add('hidden'); document.getElementById('sGame').classList.remove('hidden'); K.go('trf'); return kane?kane.det:null; }""")
         await pg.wait_for_timeout(400)
-        r = await pg.evaluate(r"""()=>{ const rows=[...document.querySelectorAll('.krow')], f=rows[0].getBoundingClientRect(), m=document.querySelector('.kcnt > span').textContent.match(/^([\d.]+) · ([\d.]+) wil/);
+        r = await pg.evaluate(r"""()=>{ const rows=[...document.querySelectorAll('.krow')], f=rows[0].getBoundingClientRect(), m=document.querySelector('.kcnt > span').textContent.match(/([\d.]+) spelers? · ([\d.]+) wil/);
             return {first:Math.round(f.top), maxh:Math.max(...rows.map(e=>e.getBoundingClientRect().height)), vis:rows.filter(e=>{ const q=e.getBoundingClientRect(); return q.bottom<=innerHeight-70; }).length,
               allWill:rows.every(e=>!e.classList.contains('no')), tot:m?+m[1].replace(/\./g,''):0, will:m?+m[2].replace(/\./g,''):0}; }""")
         r['kane'] = r0
-        await pg.click('.kwill'); await pg.wait_for_timeout(150)
+        async def sheet(): 
+            await pg.click('.kfil'); await pg.wait_for_timeout(250)
+        await sheet(); await pg.click('.n-sheet .kwill'); await pg.wait_for_timeout(200)
         r['nietWil'] = await pg.evaluate("()=>document.querySelectorAll('.krow.no').length>0 && localStorage.getItem('kampioenen_wil')==='0'")
-        await pg.click('.kwill'); await pg.wait_for_timeout(150)
-        await pg.click('.kchip.kp.CA'); await pg.wait_for_timeout(150)
-        r['CA'] = await pg.evaluate("()=>{ const b=[...document.querySelectorAll('.krow .pb')].map(e=>e.textContent); return b.length>0 && b.every(x=>x==='CA'); }")
-        await pg.click('.kfil'); await pg.wait_for_timeout(200)
-        r['open'] = await pg.evaluate("()=>!!document.querySelector('.n-filt .kwis') && !!document.querySelector('.n-filt .ksave')")
-        await pg.select_option('.n-filt .n-fsel:nth-child(1) select', '2'); await pg.wait_for_timeout(300)
-        r['blad'] = await pg.evaluate("()=>{ const a=[...document.querySelectorAll('.krow .nm small')].map(e=>+(e.textContent.match(/(\\d+) j/)||[0,99])[1]); return document.querySelector('.kfil').textContent.indexOf('· 1')>0 && document.querySelectorAll('.kact .kchip').length===1 && a.length>0 && a.every(x=>x<=21); }")
-        await pg.click('.ksave'); await pg.wait_for_timeout(200)
-        r['bewaard'] = await pg.evaluate("()=>{ const a=JSON.parse(localStorage.getItem('kampioenen_zoek')||'[]'); return a.length>=1 && document.querySelectorAll('.n-sv.star').length===a.length && document.querySelector('.n-sv.star.on')!==null; }")
-        await pg.evaluate("()=>localStorage.removeItem('kampioenen_zoek')")
-        await pg.click('.kact .kchip'); await pg.wait_for_timeout(150)
-        r['weg'] = await pg.evaluate("()=>document.querySelector('.kfil').textContent.indexOf('·')<0 && !document.querySelector('.kact')")
+        await pg.click('.n-sheet .kwill'); await pg.wait_for_timeout(200)
+        await pg.click('.n-sheet .n-fpos .kp.CA'); await pg.wait_for_timeout(200)
+        await pg.click('.n-sheet .kshow'); await pg.wait_for_timeout(300)
+        r['CA'] = await pg.evaluate("()=>{ const b=[...document.querySelectorAll('.krow .pb')].map(e=>e.textContent); return b.length>0 && b.every(x=>x==='CA') && document.querySelectorAll('.kact .kchip').length===1; }")
+        await pg.click('.kact .kchip'); await pg.wait_for_timeout(200)
+        await sheet(); r['open'] = await pg.evaluate("()=>!!document.querySelector('.n-sheet .kwis') && !!document.querySelector('.n-sheet .n-sv.save') && document.querySelectorAll('.n-sheet .n-fsel').length>=8")
+        await pg.select_option('.n-sheet .n-fsel:nth-child(2) select', '2'); await pg.wait_for_timeout(300)
+        await pg.click('.n-sheet .kshow'); await pg.wait_for_timeout(300)
+        r['blad'] = await pg.evaluate("()=>{ const a=[...document.querySelectorAll('.krow .nm small')].map(e=>+(e.textContent.match(/(\\d+) j/)||[0,99])[1]); return document.querySelector('.kfil').textContent.indexOf('\u00b7 1')>0 && document.querySelectorAll('.kact .kchip').length===1 && a.length>0 && a.every(x=>x<=21); }")
+        await sheet(); await pg.click('.n-sheet .n-sv.save'); await pg.wait_for_timeout(250)
+        r['bewaard'] = await pg.evaluate("()=>{ const a=JSON.parse(localStorage.getItem('kampioenen_zoek')||'[]'); return a.length>=1 && document.querySelectorAll('.n-sheet .n-sv.star').length===a.length && document.querySelector('.n-sheet .n-sv.star.on')!==null; }")
+        await pg.evaluate("()=>{ localStorage.removeItem('kampioenen_zoek'); window.__K.sheetClose(); }"); await pg.wait_for_timeout(200)
+        await pg.click('.kact .kchip'); await pg.wait_for_timeout(200)
+        r['weg'] = await pg.evaluate("()=>document.querySelector('.kfil').textContent.indexOf('\u00b7')<0 && !document.querySelector('.kact')")
         r['buitenk'] = await pg.evaluate("()=>{ [...document.querySelectorAll('.n-trtabs button')].find(x=>x.textContent==='Vrije spelers').click(); const rows=[...document.querySelectorAll('.krow')]; return rows.length>0 && rows.every(e=>e.getBoundingClientRect().height<=60) && !!document.querySelector('.kfil'); }")
         ok = r['kane'] == 'CA' and r['maxh'] <= 60 and r['allWill'] and 0 < r['will'] <= r['tot'] and r['nietWil'] and r['CA'] and r['open'] and r['blad'] and r['bewaard'] and r['weg'] and r['buitenk']
-        if w < 500: ok = ok and r['first'] < 330 and r['vis'] >= 8
+        if w < 500: ok = ok and r['first'] < 230 and r['vis'] >= 8
         await b.close()
         return ok, r, errs
 async def run_v14(w, h):
