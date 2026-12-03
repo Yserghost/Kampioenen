@@ -646,3 +646,8 @@ body.n18 .tbl .nm, body.n18 .itbl .nm{ white-space:normal !important; overflow:v
 .n-bcnt{ margin:6px 0 0 !important; font:600 14px var(--n-b) !important; color:#a9b4ba !important; }
 .n-bidb .cq{ margin:6px 0 2px !important; font:italic 700 17px/1.3 var(--n-b) !important; color:#f6f1e3 !important; }
 .n-st.ok{ background:#10201a; color:#2bd46b; border-color:#2bd46b; }
+/* vlaggen en wapens */
+.n-flag{ display:inline-block; vertical-align:-2px; border-radius:2px; flex:none; }
+small .n-flag, .n-natl .n-flag{ margin-right:2px; }
+.n-natc{ display:inline-flex; align-items:center; gap:4px; } .n-natc .n-flag{ vertical-align:middle; }
+.n-cr{ display:inline-block; vertical-align:middle; filter:drop-shadow(0 1px 2px rgba(0,0,0,.4)); }

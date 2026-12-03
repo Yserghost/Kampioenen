@@ -30,7 +30,7 @@ XSCR.selectie=function(v){ if(noClub()){ go('dash'); return; } swapTabs('selecti
   LINES.forEach(function(L){ if(SELF_LINE!=='all' && SELF_LINE!==L[0]) return; var ps=me.pl.map(function(k){ return PL[k]; }).filter(function(p){ return p && p.pos===L[0]; }).sort(function(a,b){ return (lu.indexOf(b.id)>=0)-(lu.indexOf(a.id)>=0) || b.ovr-a.ovr; }); if(!ps.length) return;
     w.appendChild(nHead(L[1], ps.length+' speler'+(ps.length===1?'':'s')));
     ps.forEach(function(p){ var role=p.inj?'geblesseerd ('+p.inj+' wk)':(lu.indexOf(p.id)>=0?'basis':(rest.indexOf(p.id)<9?'bank':'reserve')), f=fitOf(p), r=el('button','n-row n-srow2'+(p.inj?' inj':'')); r.type='button';
-      r.innerHTML=pb(p.det)+avatar(p,38)+'<span class="nm"><b class="fit">'+esc18(p.n)+upMark(p)+'</b><small class="fit">'+p.age+' jaar · '+role+(p.loanFrom?' · gehuurd':'')+'</small></span><span class="en" aria-label="Energie '+f+'%"><em style="width:'+clamp(f,0,100)+'%;background:'+enCol(f)+'"></em></span><b class="ov">'+p.ovr+'</b>';
+      r.innerHTML=pb(p.det)+avatar(p,38)+'<span class="nm"><b class="fit">'+esc18(p.n)+upMark(p)+'</b><small class="fit">'+flag20(p.nat,20,14)+' '+p.age+' jaar · '+role+(p.loanFrom?' · gehuurd':'')+'</small></span><span class="en" aria-label="Energie '+f+'%"><em style="width:'+clamp(f,0,100)+'%;background:'+enCol(f)+'"></em></span><b class="ov">'+p.ovr+'</b>';
       r.addEventListener('click', function(){ openPlayer(p.id); }); w.appendChild(r); }); });
   v.appendChild(w); };
 /* ---- tactiek met knoppen ---- */
