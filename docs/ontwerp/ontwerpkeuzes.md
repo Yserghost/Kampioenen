@@ -1,6 +1,6 @@
 # Kampioenen: visuele ontwerpkeuzes (stand 3 december 2026)
 
-Gekozen door Jordy in een reeks prototypes (stijl B tot B6, Transfers T1 tot T3, Team T1, Wedstrijd W1), telkens met een cijfer op 10. Het werkende prototype staat in `prototype.html` in deze map (open het in een browser op 412 px breed; knoppen bovenaan wisselen tussen Wedstrijd, Team, Transfers en Startscherm, en tussen normale en lange namen). **Bij een verschil tussen het prototype en dit document wint dit document.**
+Gekozen door Jordy in een reeks prototypes (stijl B tot B6, Transfers T1 tot T3, Team T1, Wedstrijd W1, Jeugd en training J1-J2, Faciliteiten F1, Stand S1, Nieuw spel N1), telkens met een cijfer op 10. Het werkende prototype staat in `prototype.html` in deze map (open het in een browser op 412 px breed; knoppen bovenaan wisselen tussen Nieuw spel, Startscherm, Wedstrijd, Team, Transfers, Trainen, Jeugd, Club en Stand, en tussen normale en lange namen). **Bij een verschil tussen het prototype en dit document wint dit document.**
 
 ## Waar het prototype afwijkt van de keuzes
 - Team: in het prototype staat de bank in twee rijen; gekozen is een **lade** die openklapt (zie Team).
@@ -8,6 +8,11 @@ Gekozen door Jordy in een reeks prototypes (stijl B tot B6, Transfers T1 tot T3,
 - Wedstrijd: in het prototype komt er een gouden GOAL!-banner; gekozen is **geen viering** (zie Wedstrijd).
 - Wedstrijd: na een gewone speeldag toont het prototype geen uitslagkaart; gekozen is een **korte uitslagkaart** (zie Wedstrijd).
 - Transfers: vergelijken, scoutsterren, waardeverloop, volglijst en de drie knoppen voor de vraagprijs staan niet in het prototype maar zijn wel gekozen.
+- Stand: kampioen worden toont in het prototype alleen het gouden scherm; gekozen is **daarna ook de 3 beste spelers** als kaarten.
+- Hoofdmenu: in het prototype staan stadion en knoppen; gekozen is **"Verder spelen" als grote kaart** (zie Nieuw spel).
+- Tijdperk: in het prototype kaarten onder elkaar; gekozen is een **tijdlijn** (zie Nieuw spel).
+- Club kiezen: in het prototype staan vergrendelde clubs gedempt; gekozen is **alleen vrije clubs tonen** (zie Nieuw spel).
+- Carrière starten: in het prototype alleen de persconferentie; gekozen is **persconferentie én bestuursdoelen**.
 - Minimale lettergrootte: het prototype krimpt tot 13 px; in het spel geldt de bestaande regel van **14 px**.
 
 ## Algemene stijl (startscherm 8/10)
@@ -93,5 +98,14 @@ Gekozen door Jordy in een reeks prototypes (stijl B tot B6, Transfers T1 tot T3,
 - Prijzenkast: kast met houten planken, per soort prijs een getekende beker (goud, zilver, brons-kleur) met het aantal. Daaronder per seizoen wat je won.
 - Kampioen worden: gouden scherm "KAMPIOEN!" met de beker die in beeld springt, confetti en de trainerspunten; daarna je 3 beste spelers van het seizoen als kaarten. Tik om verder te gaan.
 
+## Hoofdmenu en nieuw spel (9/10)
+- Hoofdmenu: titel KAMPIOENEN in cursief goud met stadionsfeer. Bovenaan groot "Verder spelen": je laatste carrière als kaart met gouden rand (clublogo, clubnaam, seizoen, plaats, speelronde en de kaart van je beste speler) en een gouden knop SPEEL. Daaronder kleiner: Nieuw spel (goud), Carrières (aantal opgeslagen), Trainersprofiel (niveau in sterren), Instellingen. Onderaan je trainersniveau met een balk naar het volgende niveau en "nog X punten". Versienummer blijft zichtbaar.
+- Nieuw spel in 4 stappen met bolletjes bovenaan en een terugknop: tijdperk, land, club, bevestigen.
+- Tijdperk: een tijdlijn van 1997 tot nu met vier punten (1997/98, 2005/06, 2014/15, 2026/27). Tik een jaar: eronder verschijnt één zin en drie kaarten van sterren uit die tijd, met een knop Kiezen.
+- Land: raster van vlaggen met naam en aantal divisies, filter per werelddeel.
+- Club: per divisie alleen de clubs die vrij zijn (sterkte erbij). Bovenaan je niveau en punten, en een kaart "Volgende ontgrendeling: … · nog X punten". Onderaan "nog N clubs op slot".
+- Bevestigen: je club groot (logo, competitie, sterkte, tijdperk, budget), keuzeknoppen voor moeilijkheid, verrassingen (Uit/Normaal/Veel) en echte toekomstige spelers (Uit/Aan, alleen bij 1997/98, 2005/06 en 2014/15), het doel van het bestuur en een gouden START CARRIÈRE.
+- Start: eerst een korte persconferentie ("Nieuwe trainer voor …", microfoons, flitsen, één zin), daarna een scherm met de bestuursdoelen voor het seizoen, dan Home. Tik om door te gaan.
+
 ## Nog te ontwerpen
-Nieuw spel / carrière, Club, Scouts, Statistieken, Nieuws, zijlade Meer, liggende weergave.
+Scouts, Statistieken, Nieuws, Interlands/bondscoach, zijlade Meer, Instellingen, liggende weergave: zelfde stijl toepassen (kaarten, schuine vormen, goud, tekst past), geen aparte keuzes.
