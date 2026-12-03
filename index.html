@@ -1131,6 +1131,41 @@ body.n18 #gBack .bk{ font:800 30px/1 var(--n-hc); margin-top:-3px; }
 .n-champ .cf{ position:absolute; inset:0; pointer-events:none; overflow:hidden; } .n-champ .cf i{ position:absolute; top:-12px; width:9px; height:14px; border-radius:2px; animation:nconf linear infinite; }
 @keyframes nconf{ to{ transform:translateY(110vh) rotate(540deg); } }
 .n-champ .best{ display:flex; gap:10px; justify-content:center; } .n-champ .bp{ display:flex; flex-direction:column; align-items:center; gap:4px; animation:ncelCard .5s cubic-bezier(.2,1.4,.4,1) both; } .n-champ .bp b{ font:800 18px var(--n-hc); max-width:110px; } .n-champ .bp small{ font:600 14px var(--n-b); color:#f3d27a; }
+/* ================= Versie 15: de rest ================= */
+.n-sc{ width:min(100%,640px); margin:0 auto; padding:0 2px 18px; font-family:var(--n-b); color:#f6f1e3; display:flex; flex-direction:column; gap:8px; }
+.n-scc{ padding:12px; border:1px solid #2c3840; border-radius:4px; background:linear-gradient(160deg,#1f2a31,#12181c); clip-path:polygon(0 0,100% 0,100% 90%,94% 100%,0 100%); }
+.n-scc .h{ display:flex; align-items:center; gap:12px; } .n-scc .h > div{ min-width:0; display:flex; flex-direction:column; } .n-scc .h small{ font:italic 800 15px var(--n-hc); color:#f3d27a; } .n-scc .h b{ font:800 22px/1.1 var(--n-hc); }
+.n-scc .st{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 10px; margin-top:10px; font:600 15px var(--n-b); color:#c7d0d5; align-items:center; }
+.n-scc .tk{ margin-top:10px; padding:8px 12px; border-left:3px solid #2bd46b; background:#10201a; display:flex; flex-direction:column; } .n-scc .tk.on{ border-left-color:#f3d27a; background:#2b2616; } .n-scc .tk small{ font:600 14px var(--n-b); color:#a9b4ba; } .n-scc .tk b{ font:800 18px var(--n-hc); } .n-scc .tk span{ font:600 14px var(--n-b); color:#ffb020; }
+.n-scc .bt{ display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; } .n-scc .bt > *{ flex:1 1 auto; margin:0; min-height:42px; height:42px; font-size:15px; padding:0 10px; } .n-scc .bt .x{ color:#ffb3ac; border-color:#5a3a3a; }
+.n-newsw{ width:min(100%,640px); margin:0 auto; padding:0 2px 18px; }
+.n-news{ display:flex; flex-direction:column; gap:6px; font-family:var(--n-b); color:#f6f1e3; }
+.n-nw{ display:grid; grid-template-columns:36px minmax(0,1fr); gap:10px; align-items:flex-start; padding:10px 12px; border-radius:3px; background:linear-gradient(90deg,#1e2a31,#141b20); clip-path:polygon(0 0,100% 0,100% 100%,1.5% 100%); }
+.n-nw .ic{ width:36px; height:36px; border-radius:50%; background:#24313a; color:#f3d27a; display:flex; align-items:center; justify-content:center; } .n-nw .tx{ min-width:0; } .n-nw .tx > b{ display:block; font:800 17px/1.2 var(--n-hc); }
+.n-nw .tx p{ margin:3px 0 0; font:500 15px/1.35 var(--n-b); color:#c7d0d5; } .n-nw .innews{ margin-top:4px; }
+body.n18 .drawer.n-drw{ background:linear-gradient(180deg,#151d22,#0e1418) !important; border-right:1px solid #c9a24a; box-shadow:8px 0 30px rgba(0,0,0,.6) !important; gap:2px; padding:12px 12px 20px; }
+body.n18 .drawer.n-drw .x{ align-self:flex-end; width:44px; height:44px; border-radius:50%; border:1px solid #3a4a54; background:#121a1f; color:#f6f1e3; font-size:18px; }
+.n-drh{ display:flex; align-items:center; gap:12px; margin:0 0 10px; padding:10px 12px; border:1px solid #8d7639; border-radius:8px; background:linear-gradient(100deg,#2b2616,#141812); } .n-drh > div{ min-width:0; display:flex; flex-direction:column; } .n-drh b{ font:800 20px/1.1 var(--n-hc); color:#f6f1e3; } .n-drh small{ font:600 14px var(--n-b); color:#c7d0d5; }
+body.n18 .drawer.n-drw button.dri, body.n18 .drawer.n-drw > button:not(.x){ min-height:48px; padding:0 12px; border:0; border-radius:3px; background:linear-gradient(90deg,#1b252b,#131a1e); color:#f6f1e3; font:700 17px var(--n-b); text-align:left; clip-path:polygon(0 0,100% 0,100% 100%,2% 100%); }
+body.n18 .drawer.n-drw > button:not(.x):hover{ background:linear-gradient(90deg,#2b2616,#141812); }
+body.n18 .drawer.n-drw > button:last-child{ margin-top:8px; border:1px solid #5a3a3a; color:#ffb3ac; }
+body.n18 .toast{ background:#1b242a !important; color:#f6f1e3 !important; border:1px solid #c9a24a !important; box-shadow:0 10px 30px rgba(0,0,0,.6); font-family:var(--n-b); }
+body.n18 .modal .mbox, body.n18 #mBox .mbox{ background:linear-gradient(180deg,#1b242a,#10161a) !important; border-top:2px solid #c9a24a !important; color:#f6f1e3 !important; }
+body.n18 #mBox h2{ font:italic 800 26px var(--n-hc) !important; color:#f3d27a !important; }
+body.n18 .btnb.green{ background:linear-gradient(180deg,#f9e08f,#d6a538) !important; color:#2b1e05 !important; border-color:#c9a24a !important; box-shadow:0 3px 0 #8d7639 !important; }
+body.n18 .btnb.red{ background:#2b1d1f !important; color:#ffb3ac !important; border:1px solid #5a3a3a !important; box-shadow:none !important; }
+body.n18 .btnb.grey{ background:#151d22 !important; color:#f6f1e3 !important; border:1px solid #3a4a54 !important; box-shadow:none !important; }
+#sInfo{ background:radial-gradient(120% 50% at 50% 0,#24313a,#0e1418 70%) !important; color:#f6f1e3; }
+#sInfo .mtop{ background:rgba(18,26,31,.95) !important; border-bottom:1px solid #2c3840; box-shadow:none !important; } #sInfo .mtop .logo{ font:italic 800 24px var(--n-hc) !important; color:#f3d27a !important; }
+#sInfo #infoBody{ width:min(100%,560px); margin:0 auto; background:none !important; border:0 !important; box-shadow:none !important; font-family:var(--n-b); }
+#sInfo #infoBody h3{ margin:16px 0 6px !important; font:italic 800 19px var(--n-hc) !important; color:#f3d27a !important; }
+#sInfo #infoBody p{ font:500 15px/1.4 var(--n-b); color:#c7d0d5; }
+#sInfo #infoBody .btnb{ min-height:44px; }
+#sSlots{ background:radial-gradient(120% 50% at 50% 0,#24313a,#0e1418 70%) !important; } #sSlots .mtop{ background:rgba(18,26,31,.95) !important; box-shadow:none !important; border-bottom:1px solid #2c3840; } #sSlots .mtop .logo{ font:italic 800 24px var(--n-hc) !important; color:#f3d27a !important; }
+#sSlots .slot{ background:linear-gradient(90deg,#1e2a31,#141b20) !important; border:1px solid #2c3840 !important; border-radius:4px !important; } #sSlots .slot b{ font:800 19px var(--n-hc); color:#f6f1e3; } #sSlots .slot small{ font:600 14px var(--n-b); color:#a9b4ba; } #sSlots .slot.new{ border-color:#c9a24a !important; background:linear-gradient(100deg,#2b2616,#141812) !important; }
+body.n18 .panel{ background:linear-gradient(180deg,#1b242a,#12181c) !important; border:1px solid #2c3840 !important; border-radius:6px !important; }
+body.n18 .panel h3{ font:italic 800 19px var(--n-hc) !important; color:#f3d27a !important; letter-spacing:.01em; }
+body.n18 .ttabs:not(.n-pills) button{ border-radius:999px !important; }
 
 </style>
 </head>
@@ -10903,6 +10938,29 @@ function champShow(I, gain){ var o=el('div','n-ngov n-champ'), cf=''; var cols=[
   o.innerHTML='<div class="cf">'+cf+'</div><div class="cup">'+cupSvg('#f3d27a',130)+'</div><h2>KAMPIOEN!</h2><p class="q">'+esc18(I.club.n)+' · '+esc18(I.lg)+'</p>'+(gain>0?'<p class="tp">+'+gain+' trainerspunten</p>':'')+'<p class="tap">Tik om verder te gaan</p>'; var step=0;
   o.addEventListener('click', function(){ step++; if(step===1){ var ps=I.best.map(function(k){ return PL[k]; }).filter(Boolean); o.classList.add('two'); o.innerHTML='<h2>DE BESTE SPELERS</h2><p class="q">van je kampioenenseizoen</p><div class="best">'+ps.map(function(p,i){ var r=avgR(p); return '<div class="bp" style="animation-delay:'+(i*0.18)+'s">'+fcard(p, 104)+'<b class="fit">'+esc18(lastName(p.n))+'</b><small>'+(r?'gemiddeld '+rFmt(r):'score '+p.ovr)+'</small></div>'; }).join('')+'</div><p class="tap">Tik om verder te gaan</p>'; fitText(o); return; } o.classList.add('out'); setTimeout(function(){ o.remove(); }, 220); });
   document.body.appendChild(o); if(typeof buzz==='function') buzz([120,60,200]); }
+
+/* ================= Versie 15, deel 6: de rest in dezelfde stijl ================= */
+HTITLE.scouts='Scouts'; HTITLE.stats='Statistieken'; HTITLE.inbox='Nieuws'; HTITLE.intl='Interlands'; HTITLE.rank='Ranglijst';
+/* ---- scouts ---- */
+rScouts=(function(old){ return function(v){ if(!NARROW() || noClub()){ old(v); return; } scoutsInit(); var hire=Math.round(150000*ERA_().eco), w=el('div','n-sc');
+  var fs=el('button','n-fstrip'); fs.type='button'; fs.innerHTML=ico('scout',22)+'<span class="fit">Scoutingnetwerk <b>niveau '+S.fac.scout+'</b> · '+esc18(scoutTxt(S.fac.scout)[0])+'</span><em>Verbeteren ›</em>'; fs.addEventListener('click', function(){ clubSheet('scout'); }); w.appendChild(fs);
+  var stars=function(n){ var h=''; for(var i=0;i<5;i++) h+='<i class="'+(i<n?'on':'')+'">★</i>'; return '<span class="n-stars">'+h+'</span>'; };
+  S.scouts.forEach(function(sc, i){ var c=el('div','n-scc'), T={opp:'Volgende tegenstander', lg:'Scouten: '+(sc.task&&sc.task.lg?lgName(sc.task.lg):''), yth:'Talenten zoeken'};
+    c.innerHTML='<div class="h">'+avatar({id:sc.id, n:sc.n}, 54)+'<div><small>Scout #'+(i+1)+'</small><b class="fit">'+esc18(sc.n)+'</b></div></div><div class="st"><span>Potentieel beoordelen</span>'+stars(sc.pot)+'<span>Jeugdspelers</span>'+stars(sc.yth)+'<span>Ervaring</span>'+stars(sc.exp)+'</div>'+
+      '<div class="tk'+(sc.task?' on':'')+'">'+(sc.task?'<small>Huidige opdracht</small><b>'+esc18(T[sc.task.type]||'')+'</b>'+(sc.task.left?'<span>Klaar over '+sc.task.left+' week'+(sc.task.left===1?'':'en')+'</span>':''):'<b>Scout beschikbaar</b>')+'</div>';
+    var row=el('div','bt'); if(sc.task){ var an=el('button','n-obtn','Annuleren'); an.type='button'; an.addEventListener('click', function(){ if(sc.task.type==='opp') S.oppScout=null; sc.task=null; save(); render(); }); row.appendChild(an); } else { var tw=el('button','n-gbtn sm','Opdracht geven'); tw.type='button'; tw.addEventListener('click', function(){ assignScout(sc); }); row.appendChild(tw); }
+    var rp=el('button','n-obtn','Laatste rapport'); rp.type='button'; rp.addEventListener('click', function(){ var d=el('div',''); d.style.display='contents'; d.appendChild(el('h2','','RAPPORT')); d.appendChild(el('p','',sc.rep)); var ok=el('button','btnb sm','OK'); ok.type='button'; ok.addEventListener('click', closeBox); d.appendChild(ok); openBox(d); }); row.appendChild(rp);
+    var of=el('button','n-obtn x','Ontslaan'); of.type='button'; of.addEventListener('click', function(){ confirmBox('ONTSLAAN?','Wil je '+sc.n+' ontslaan? Je kunt daarna een nieuwe scout aannemen voor '+eur(hire)+'.', function(){ S.scouts.splice(i,1); save(); render(); }); }); row.appendChild(of); c.appendChild(row); w.appendChild(c); });
+  if(S.scouts.length<3){ var nb=el('button','n-gbtn n-ngo','Nieuwe scout aannemen · '+eur(hire)); nb.type='button'; nb.addEventListener('click', function(){ if(S.money<hire){ toast('Te weinig geld'); return; } S.money-=hire; S.scouts.push(newScout()); save(); render(); }); w.appendChild(nb); }
+  var tmp=el('div',''); try{ old(tmp); }catch(e){} Array.prototype.forEach.call(tmp.querySelectorAll('.panel'), function(p){ var h=p.querySelector('h3'); if(h && /rapport|parel|gevonden|talent/i.test(h.textContent)) w.appendChild(p); });
+  v.appendChild(w); }; })(rScouts);
+/* ---- nieuws als kaarten ---- */
+function newsIc(t){ return /bod|biedt|wil |transfer|verkocht|binnen|tekent|huur/i.test(t)?'transfer':(/blessure|geblesseerd/i.test(t)?'alert':(/beker|kampioen|prijs|finale/i.test(t)?'cup':(/scout|talent|jeugd/i.test(t)?'scout':(/bouw|klaar|stadion|complex/i.test(t)?'club':(/interland|opgeroepen|land/i.test(t)?'globe':'news'))))); }
+rInbox=(function(old){ return function(v){ old(v); if(!NARROW()) return; var pn=v.querySelector('.panel'); if(!pn) return; var kids=Array.prototype.slice.call(pn.children), out=el('div','n-news'), cur=null;
+  kids.forEach(function(k){ if(k.tagName==='B'){ cur=el('div','n-nw'); var t=k.textContent; cur.innerHTML='<span class="ic">'+ico(newsIc(t),22)+'</span>'; var bx=el('div','tx'); bx.appendChild(el('b','',esc18(t))); cur.appendChild(bx); out.appendChild(cur); } else if(cur){ cur.lastChild.appendChild(k); } else out.appendChild(k); });
+  pn.innerHTML=''; pn.className='n-newsw'; pn.appendChild(out); }; })(rInbox);
+/* ---- zijlade Meer ---- */
+openDrawer=(function(old){ return function(){ old(); var d=$('drawer'); if(!d || !S || !CL[S.club]) return; d.classList.add('n-drw'); var me=CL[S.club], h=el('div','n-drh'); h.innerHTML=nCrest(me,40)+'<div><b class="fit">'+esc18(me.n)+'</b><small>'+seasonLbl()+' · '+eur(S.money)+'</small></div>'; var x=d.querySelector('.x'); d.insertBefore(h, x?x.nextSibling:d.firstChild); fitText(d); }; })(openDrawer);
 
 /* ================= KOPPELING ================= */
 $('mPlay').addEventListener('click', renderSlots);
