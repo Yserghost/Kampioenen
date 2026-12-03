@@ -18,8 +18,8 @@ async def run(w, h):
         for v in SCREENS:
             await pg.evaluate(f"window.__K.go('{v}')")
         r['slot'] = await pg.evaluate("""()=>{ const K=window.__K, me=K.CL[K.S.club]; K.go('team'); const btn=document.querySelector('.flock'); me.form='5-4-1'; K.S.formLock=false; btn.click(); const locked=K.S.formLock; K.applyBestXI(); const kept=me.form==='5-4-1'; K.S.formLock=false; K.applyBestXI();
-            K.go('club'); K.openFacBox('train'); const box=!!document.querySelector('#mBody .faccmp'); document.getElementById('mBox').classList.add('hidden'); K.go('train');
-            return locked && kept && box && document.querySelectorAll('.trc').length>10; }""")
+            K.go('club'); K.openFacBox('train'); const box=!!document.querySelector('#mBody .faccmp') || !!document.querySelector('.n-sheet .n-fxr'); document.getElementById('mBox').classList.add('hidden'); K.sheetClose(); K.go('train');
+            return locked && kept && box && document.querySelectorAll('.trc, .n-trr').length>10; }""")
         r['tactiek'] = await pg.evaluate("""()=>{ const K=window.__K; K.go('tactic'); const n=document.querySelectorAll('.tacst').length; document.querySelectorAll('.tacst')[3].click(); const ok1=K.S.tac.st==='cnt'; K.openFormPick(); const groups=document.querySelectorAll('#mBody .fgh').length, forms=document.querySelectorAll('#mBody .fgrid .btnb').length; document.getElementById('mBox').classList.add('hidden'); K.go('dash'); K.go('team'); return n===8 && ok1 && groups===3 && forms>=23; }""")
         r['nt'] = await pg.evaluate("""()=>{ const K=window.__K; K._dbg.nosave(true); K.takeNT('BEL'); let n=0, intl=0; while(n<40){ const f=K.myFixture(); if(!f) break; if(f.intl) intl++; K.simOne(); n++; } K._dbg.nosave(false); return {weeks:n, intl:intl, job:K.S.job}; }""")
         for v in ['dash','squad','team','intl','rank','profile','inbox']:
@@ -145,6 +145,53 @@ async def run_v14(w, h):
         ok = ok and r['contract'] and r['waarde'] and r['team'] and r['tactiek'] and r['kaart'] and r['verslag'] and r['ronde'] and r['live']
         await b.close()
         return ok, r, errs
+async def run_v15(w, h):
+    """Versie 15 rechtop: hoofdmenu, nieuw spel, Trainen, Jeugd, Club, Stand en de rest, ook open bladen en lades. Geen afgekapte tekst, niets onder 14 px, geen fouten."""
+    async with async_playwright() as p:
+        b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': w, 'height': h})
+        errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        await pg.goto(URL); await pg.wait_for_timeout(400); A = []; r = {}
+        async def audit(name):
+            await pg.wait_for_timeout(250); A.append(await pg.evaluate(AUDIT, name))
+        async def ev(js): return await pg.evaluate("()=>{"+js+"}")
+        await ev("const K=window.__K; K.newGame('BEL0','2026'); const id=Object.keys(K.CL).find(k=>K.CL[k].n==='Club Brugge'); K.newGame(id,'2026'); for(let i=0;i<3;i++) K.simOne(); K._dbg.save(); document.getElementById('sGame').classList.add('hidden'); document.getElementById('sMenu').classList.remove('hidden'); K.menu19();")
+        await audit('menu'); r['menu'] = await ev("return !!document.querySelector('.n-cont svg.fcard') && !!document.querySelector('.n-mlv') && /Versie \\d+/.test(document.querySelector('.n-menu .ttl').textContent);")
+        await pg.click('.n-mnew'); await audit('tijdperk'); r['stap1'] = await ev("return document.querySelectorAll('.n-tline button').length===4 && document.querySelectorAll('.n-era svg.fcard').length===3;")
+        await pg.click('.n-ngo'); await audit('land'); r['stap2'] = await ev("return document.querySelectorAll('.n-ct .n-flag').length>5;")
+        await pg.click('.n-ct:not(.locked) >> nth=0'); await audit('club'); r['stap3'] = await ev("return document.querySelectorAll('.n-clr').length>0 && !!document.querySelector('.n-nxu') && document.querySelectorAll('.n-clr .ok').length===document.querySelectorAll('.n-clr').length;")
+        await pg.click('.n-clr >> nth=0'); await audit('bevestigen'); r['stap4'] = await ev("return document.querySelectorAll('.n-opt').length>=2 && !!document.querySelector('.n-ngstart');")
+        await pg.click('.n-ngstart'); await pg.wait_for_timeout(600); await audit('persconferentie'); r['pers'] = await ev("return !!document.querySelector('.n-pc');")
+        await pg.click('.n-ngov'); await pg.wait_for_timeout(400); await audit('bestuursdoelen'); r['doelen'] = await ev("return !!document.querySelector('.n-bd');")
+        await pg.click('.n-ngov'); await pg.wait_for_timeout(400)
+        await ev("const K=window.__K; K._dbg.nosave(true); for(let i=0;i<12;i++) K.simOne(); K.go('train');")
+        await audit('trainen'); await ev("document.querySelectorAll('.n-trr .t')[0].click();"); await audit('trainen_open')
+        r['trainen'] = await ev("return document.querySelectorAll('.n-trlv button').length===5 && document.querySelectorAll('.n-trr .n-ring svg').length>10;")
+        await ev("document.querySelector('.n-link.r').click();"); await audit('grafiek'); r['grafiek'] = await ev("return !!document.querySelector('.n-trch polyline, .n-trch circle') && document.querySelectorAll('.n-trb .r').length>=5;")
+        await ev("window.__K.sheetClose(); [...document.querySelectorAll('.n-half button')][1].click();"); await audit('groei'); r['groei'] = await ev("return document.querySelectorAll('.n-gbars').length===2;")
+        await ev("const K=window.__K; const y=K.S.youthPool[0]; y.pot=93; y.ovr=63; K.S.youthNew=1; K.go('youth');"); await pg.wait_for_timeout(700); await audit('jeugd_toptalent')
+        r['jeugd'] = await ev("const ok=!!document.querySelector('.n-flip') && !!document.querySelector('.n-gstrip') && document.querySelectorAll('.n-ytr .b button').length>=3; document.querySelectorAll('.n-ngov').forEach(x=>x.click()); return ok;")
+        await pg.wait_for_timeout(300); await audit('jeugd')
+        await ev("window.__K.go('club');"); await audit('club_fac'); r['club'] = await ev("return document.querySelectorAll('.n-cmap .b').length===5 && document.querySelectorAll('.n-fcd').length===5;")
+        await ev("window.__K.S.money=9e7; window.__K.clubSheet('youth');"); await audit('club_blad'); r['blad'] = await ev("return document.querySelectorAll('.n-fxr').length>=2 && !!document.querySelector('.n-fxr .add');")
+        await ev("document.querySelector('.n-sheet .n-gbtn').click();"); await pg.wait_for_timeout(300); r['kraan'] = await ev("window.__K.go('club'); return !!document.querySelector('.n-cmap .crane') && !!document.querySelector('.n-fcd.run');")
+        await ev("const K=window.__K; K.go('dash');"); r['bouwtegel'] = await ev("return /Bouw: nog \\d+/.test(document.querySelector('.n-tiles').textContent);")
+        await ev("window.__K.go('club'); [...document.querySelectorAll('.n-half button')][1].click();"); await audit('financien'); r['fin'] = await ev("return document.querySelectorAll('.n-finb').length===2;")
+        await ev("window.__K.go('table');"); await audit('stand'); r['stand'] = await ev("return document.querySelectorAll('.n-stbl .r .fm').length>10 && !!document.querySelector('.n-leg');")
+        for i, n in [(1, 'beker'), (2, 'europa'), (3, 'prijzenkast')]:
+            await ev(f"[...document.querySelectorAll('.n-sttabs button')][{i}].click();"); await audit(n)
+        r['kast'] = await ev("return !!document.querySelector('.n-cab');")
+        await ev("const K=window.__K; K.champShow({club:K.CL[K.S.club],lg:'Jupiler Pro League',best:K.CL[K.S.club].pl.slice(0,3)},20);"); await audit('kampioen')
+        await ev("document.querySelector('.n-champ').click();"); await pg.wait_for_timeout(300); await audit('kampioen_spelers'); r['kampioen'] = await ev("const n=document.querySelectorAll('.n-champ svg.fcard').length; document.querySelector('.n-champ').click(); return n===3;")
+        await pg.wait_for_timeout(300)
+        for s_ in ['scouts', 'stats', 'inbox', 'intl', 'rank']:
+            await ev(f"window.__K.go('{s_}');"); await audit(s_)
+        await ev("window.__K.go('dash'); document.getElementById('gMenu').click();"); await audit('lade'); r['lade'] = await ev("return !!document.querySelector('.drawer.n-drw .n-drh');")
+        await ev("document.getElementById('drawer').classList.add('hidden'); document.getElementById('scrim').classList.add('hidden'); document.getElementById('sGame').classList.add('hidden'); document.getElementById('sMenu').classList.remove('hidden'); document.getElementById('mSet').click();"); await audit('instellingen')
+        bad = {a['name']: {'klein': a['small'][:3], 'afgekapt': a['cut'][:3]} for a in A if a['small'] or a['cut']}
+        r['tekst'] = bad or 'ok'
+        ok = not bad and all(v for k, v in r.items() if k != 'tekst')
+        await b.close()
+        return ok, r, errs
 async def main():
     ok = True
     for (w, h) in [(412, 915), (393, 873), (915, 412)]:
@@ -153,6 +200,8 @@ async def main():
         if w < 500:
             vok, vr, verrs = await run_v14(w, h)
             print(f'{w}x{h} nieuwe stijl:', json.dumps(vr, ensure_ascii=False), 'fouten:', verrs[:3]); ok = ok and vok and not verrs
+            wok, wr, werrs = await run_v15(w, h)
+            print(f'{w}x{h} versie 15:', json.dumps(wr, ensure_ascii=False), 'fouten:', werrs[:3]); ok = ok and wok and not werrs
         if (w, h) == (393, 873): continue
         r, errs = await run(w, h)
         print(f'{w}x{h}:', json.dumps(r), 'fouten:', errs[:3]); ok = ok and not errs and r['matches'] > 30 and r['nt']['intl'] > 0 and r['slot'] and r['tactiek']

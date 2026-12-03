@@ -626,3 +626,5 @@ body.n18 .btnb.grey{ background:#151d22 !important; color:#f6f1e3 !important; bo
 body.n18 .panel{ background:linear-gradient(180deg,#1b242a,#12181c) !important; border:1px solid #2c3840 !important; border-radius:6px !important; }
 body.n18 .panel h3{ font:italic 800 19px var(--n-hc) !important; color:#f3d27a !important; letter-spacing:.01em; }
 body.n18 .ttabs:not(.n-pills) button{ border-radius:999px !important; }
+/* oude tabellen: nooit afkappen, liever op twee regels */
+body.n18 .tbl .nm, body.n18 .itbl .nm{ white-space:normal !important; overflow:visible !important; text-overflow:clip !important; overflow-wrap:anywhere; line-height:1.15; }

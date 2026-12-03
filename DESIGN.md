@@ -140,7 +140,19 @@ Gebaseerd op `docs/ontwerp/prototype.html` en de keuzes in `docs/ontwerp/ontwerp
 | Team | ![](docs/design/v14_voor_team.jpg) | ![](docs/design/v14_na_team.jpg) |
 | Uitslag | ![](docs/design/v14_voor_uitslag.jpg) | ![](docs/design/v14_na_uitslag.jpg) |
 
-## 8. Wat nog beter kan
+## 8. Versie 15: de rest van het spel
+
+Zelfde bouwstenen als Versie 14. Code: `menu19.js`, `train19.js`, `club19.js`, `stand19.js`, `rest19.js` en onderaan `src/style18.css`. Rechtop is de hoofdzaak; liggend houden Trainen, Jeugd, Club, Stand en Scouts de oude schermen in het nieuwe palet. Hoofdmenu en nieuw spel zijn in beide richtingen nieuw.
+
+- **Hoofdmenu:** titel KAMPIOENEN met stadionsfeer en het versienummer, "Verder spelen" als kaart met clublogo, seizoen, plaats, speelronde en de kaart van je beste speler (gegevens staan in de lijst van carrières, `slotList`), Nieuw spel, Carrières, Trainersprofiel, Instellingen, Museum, Over het spel en je trainersniveau met een balk.
+- **Nieuw spel in 4 stappen** (bolletjes en terugknop): tijdperk op een tijdlijn met één zin en drie sterren van toen als kaart; land als raster van vlaggen per werelddeel (op slot gedempt, Bondscoach worden blijft onderaan); club: per divisie alleen de vrije clubs, je niveau, de kaart "Volgende ontgrendeling" (`nextUnlock`) en "nog N clubs op slot"; bevestigen met keuzeknoppen voor moeilijkheid (strengheid van het bestuur, `NEW_STRICT`), verrassingen (`NEW_SURP`) en echte toekomstige spelers (`NEW_RF`, alleen 1997/98, 2005/06 en 2014/15), het doel van het bestuur en START CARRIÈRE. Daarna een persconferentie, de bestuursdoelen en Home.
+- **Trainen:** tabbladen Training en Groei, strook met het trainingscomplex, knoppen voor iedereen (of een groep) in één keer, per speler één regel met een groeiring rond het gezichtje (`p.gp`), zijn niveau als gekleurd label en de verwachte groei. Tik en de rij klapt open: 5 knoppen, energie per week, blessurerisico en "Grafiek en uitleg" (blad met score per seizoen, potentieel als stippellijn, groei sinds aankomst en dit seizoen, en de opbouw van de groei uit de formules van `mgmt.js`). Groei: balken voor dit seizoen (`p.ovrS`) en sinds aankomst.
+- **Jeugd:** strook met het jeugdcomplex, talenten met ring, TALENT, "klaar voor A-kern", sterren uit `potRange`, en knoppen A-kern, Uitlenen (promotie + bestaande `loanOut`, alleen in een transferperiode) en ✕. Nieuwe lichting: groene strook en bolletje; alleen bij een toptalent draait zijn paarse kaart om.
+- **Club:** getekend clubterrein waarin stadion, trainingsveld, jeugdacademie, medisch centrum en scoutingtoren meegroeien met hun niveau, met een kraan bij een bouwproject. Kaarten per faciliteit en een upgradeblad met balken (grijs nu, groen wat erbij komt), prijs, bouwtijd, onderhoud en Bouwen/Later. Groene strook als een bouw klaar is, "Bouw: nog N w." op de tegel Club. Financiën: budget en resultaat dit seizoen, inkomsten en uitgaven als balken, ticketprijs en bestuur.
+- **Stand en bekers:** pillen Competitie, Beker, Europa, Prijzenkast. Stand met vormbolletjes, gekleurd randje per zone (Kampioenenbeker, Europa, promotie, degradatie) en legende, topschutters met gezichtje. Beker als schema vanaf de kwartfinale (daarvoor je route), Europa in dezelfde tabelstijl, Prijzenkast met bekers op houten planken en een lijst per seizoen. Kampioen: gouden scherm met beker, confetti en trainerspunten, daarna je 3 beste spelers als kaarten.
+- **De rest:** Scouts als kaarten, Nieuws als kaarten met een icoon, zijlade Meer met je club bovenaan, Instellingen, Carrières, meldingen en vensters in het donkere palet; oude tabellen kappen niets meer af.
+
+## 9. Wat nog beter kan
 
 - Het live verslag kan nog een eigen veldje met de positie van de bal krijgen.
-- Nog te ontwerpen in de nieuwe stijl: Stand en bekers, Jeugd en training, Nieuw spel, Club, Scouts, Statistieken, Nieuws, de zijlade Meer en de liggende weergave.
+- De liggende weergave heeft nog geen eigen ontwerp: ze gebruikt de oude schermen in het nieuwe palet.
