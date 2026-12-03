@@ -1,6 +1,6 @@
 /* Kampioenen service worker. CACHE wordt bij elke build vervangen (build.py), zodat een nieuwe versie altijd herkend wordt.
    Opgeslagen carrières en het trainersprofiel staan in IndexedDB/localStorage en worden hier nooit aangeraakt. */
-var CACHE='kampioenen-8f13fb0641';
+var CACHE='kampioenen-198c851c78';
 var CORE=['./','./index.html','./manifest.json','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-512-maskable.png','./icons/apple-touch-icon.png','./icons/icon.svg'];
 var FONTS='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@500;600;700&family=Roboto+Condensed:wght@400;500;700;800&display=swap';
 self.addEventListener('install', function(e){ e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(CORE.map(function(u){ return new Request(u, {cache:'reload'}); })).then(function(){ return fetch(FONTS, {mode:'cors'}).then(function(r){ return fontCss(c, r); }).catch(function(){}); }); })); });
