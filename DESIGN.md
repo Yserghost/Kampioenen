@@ -152,7 +152,17 @@ Zelfde bouwstenen als Versie 14. Code: `menu19.js`, `train19.js`, `club19.js`, `
 - **Stand en bekers:** pillen Competitie, Beker, Europa, Prijzenkast. Stand met vormbolletjes, gekleurd randje per zone (Kampioenenbeker, Europa, promotie, degradatie) en legende, topschutters met gezichtje. Beker als schema vanaf de kwartfinale (daarvoor je route), Europa in dezelfde tabelstijl, Prijzenkast met bekers op houten planken en een lijst per seizoen. Kampioen: gouden scherm met beker, confetti en trainerspunten, daarna je 3 beste spelers als kaarten.
 - **De rest:** Scouts als kaarten, Nieuws als kaarten met een icoon, zijlade Meer met je club bovenaan, Instellingen, Carrières, meldingen en vensters in het donkere palet; oude tabellen kappen niets meer af.
 
-## 9. Wat nog beter kan
+## 9. Versie 16: zoeken, meteen bieden, wapens, vlaggen en "Wil komen"
+
+Code: `trf20.js` (zoeken, bieden, Wil komen), `flags20.js` (vlaggen en wapens) en onderaan `src/style18.css`.
+
+- **Kopen op één regel:** boven de lijst staan alleen de tabbladen, de regel met venster en budget, het zoekveld met "Filters · N", een schuivende rij chips (alleen als er filters aan staan) en een kleine teller "N spelers · M willen komen". Alles anders zit in een filterblad dat van onderen schuift: opgeslagen zoekopdrachten (Versterkingen, Talenten, Koopjes, Alles en ★ Opslaan), posities, de schakelaar "Alleen wie wil komen", sorteren, potentieel, leeftijd, score, prijs, competitie, nationaliteit, contract en voet, met Wissen en een gouden "Toon N spelers". De eerste rij staat op 207 px (412x915 en 393x873). Vrije spelers en Huren werken hetzelfde.
+- **Meteen bieden:** een bod krijgt meteen antwoord met dezelfde kans als op de schuif (`bidChance`). Ja geeft de contractviering. Nee geeft een bericht in het blad; in ongeveer de helft van de weigeringen komt er een tegenbod rond de vraagprijs (hoger voor een sleutelspeler, nooit onder je bod) met Aanvaarden en Nee. Na een geweigerd tegenbod ligt het volgende 5% hoger. Per speler en per transferperiode maximaal 3 biedingen ("Bod N van 3"), daarna praat de club niet meer. Verstuurd toont alleen wat je deze periode deed. Huren en vrije spelers gaan ook meteen. Oude saves: wachtende biedingen worden bij het laden beslist, aanvaarde houden hun knop Tekenen tot ze verlopen. Gegevens: `S.neg = {k: periode, p: {pid: {n, co, rej}}}`.
+- **Eigen clubwapens:** nooit echte logo's. Vorm (klassiek schild, rond, modern, kroon) en patroon (verticale strepen, horizontale band, helften, diagonaal, effen) liggen per club vast via een getal uit de clubnaam, in de twee clubkleuren, met een witte of donkere rand en een lichte glans, zonder symbool of tekst. Landenploegen krijgen hun vlag in een schild. Eén functie `crest20` met een geheugen; niets in de save.
+- **Vlaggen:** alle 132 nationaliteiten uit de gegevens zijn getekend (een onbekende code wordt een grijze vlag met de code). Ze staan op de spelerskaart, in spelersrijen (20x14) naast club en leeftijd, in het spelersblad met de landnaam, bij Interlands en op de Wereldranglijst.
+- **Wil komen:** komt als zijn score ≤ sterkte van je club + 4 (31 jaar of ouder +4, vrije speler +2, uit een duidelijk sterkere competitie −2). Een basisspeler van een club die minstens 5 sterker is, komt alleen als hij 31 of ouder is. Dezelfde regel voor de teller, de schakelaar, het blad (✓ of ✗ met de reden) en het bieden.
+
+## 10. Wat nog beter kan
 
 - Het live verslag kan nog een eigen veldje met de positie van de bal krijgen.
 - De liggende weergave heeft nog geen eigen ontwerp: ze gebruikt de oude schermen in het nieuwe palet.

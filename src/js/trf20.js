@@ -77,3 +77,20 @@ function trfCounterNo(p){ var N=negOf(p.id), C=CL[p.club]; if(!N.co) return; trf
 migrate=(function(old){ return function(){ old(); if(!S.neg) S.neg={k:'', p:{}}; (S.sent||[]).forEach(function(b){ if(b.st==='w') try{ trfDecide(b); }catch(e){ b.st='n'; } }); }; })(migrate);
 trfWeek=(function(old){ return function(){ var L=S.sent||[]; S.sent=L.filter(function(b){ return !b.k; }); try{ old(); } finally{ S.sent=(S.sent||[]).concat(L.filter(function(b){ return b.k; })); } }; })(trfWeek);
 trfCount=function(){ return bidList().length+(S.sent||[]).filter(function(b){ return b.st==='y' && !b.k; }).length+folDots(); };
+/* ================= Versie 16, deel 5: "Wil komen" realistischer =================
+   Basis: score <= sterkte van je club + 4 (31+: +4, vrije speler: +2, uit een duidelijk sterkere competitie: -2).
+   Basisspeler bij een club die minstens 5 sterker is: komt alleen als hij 31+ is. Alles per week in een geheugen, niets in de save. */
+var WJ={k:'', ts:{}, lu:{}, lm:{}}, WJ_BASE=4, WJ_OLD=4, WJ_FREE=2, WJ_LG=2, WJ_LGR=1.25, WJ_STRONG=5;
+function wjMemo(){ var k=S.season+'|'+S.week+'|'+S.club+'|'+(S.money>0); if(WJ.k!==k) WJ={k:k, ts:{}, lu:{}, lm:{}}; return WJ; }
+function wjStr(id){ var M=wjMemo(); if(M.ts[id]===undefined) M.ts[id]=Math.round(teamStr(id)); return M.ts[id]; }
+function wjLm(lg){ var M=wjMemo(); if(M.lm[lg]===undefined){ var L=S.lg[lg]; M.lm[lg]=L&&L.clubs.length?lgMult(L.clubs.reduce(function(a,id){ return a+(CL[id]?CL[id].rep:0); },0)/L.clubs.length):1; } return M.lm[lg]; }
+function wjStarter(p){ var M=wjMemo(); if(!M.lu[p.club]){ var o={}; (lineupOf(p.club)||[]).forEach(function(x){ o[x]=1; }); M.lu[p.club]=o; } return !!M.lu[p.club][p.id]; }
+function joinInfo(p){ var me=CL[S.club]; if(!me || p.club===S.club) return {ok:true, why:''};
+  var C=CL[p.club]; if(C && C.nt) C=null; var my=wjStr(S.club), lim=my+WJ_BASE, strongLg=false;
+  if(p.age>=31) lim+=WJ_OLD; if(!C) lim+=WJ_FREE;
+  if(C && C.lg && me.lg && C.lg!==me.lg && wjLm(C.lg)>=wjLm(me.lg)*WJ_LGR){ lim-=WJ_LG; strongLg=true; }
+  if(C && p.age<31 && wjStr(p.club)>=my+WJ_STRONG && wjStarter(p)) return {ok:false, why:'basisspeler bij een sterkere club'};
+  if(p.ovr>lim) return {ok:false, why:strongLg?'te goed voor je club en speelt in een sterkere competitie':'te goed voor je club'};
+  return {ok:true, why:''}; }
+willJoin=function(p){ return joinInfo(p).ok; };
+function wjSet(o){ if(o.b!==undefined) WJ_BASE=o.b; if(o.o!==undefined) WJ_OLD=o.o; if(o.f!==undefined) WJ_FREE=o.f; if(o.l!==undefined) WJ_LG=o.l; if(o.r!==undefined) WJ_LGR=o.r; if(o.s!==undefined) WJ_STRONG=o.s; WJ.k=''; }

@@ -1,4 +1,4 @@
-# Kampioenen: visuele ontwerpkeuzes (stand 3 december 2026)
+# Kampioenen: visuele ontwerpkeuzes (stand 4 december 2026)
 
 Gekozen door Jordy in een reeks prototypes (stijl B tot B6, Transfers T1 tot T3, Team T1, Wedstrijd W1, Jeugd en training J1-J2, Faciliteiten F1, Stand S1, Nieuw spel N1), telkens met een cijfer op 10. Het werkende prototype staat in `prototype.html` in deze map (open het in een browser op 412 px breed; knoppen bovenaan wisselen tussen Nieuw spel, Startscherm, Wedstrijd, Team, Transfers, Trainen, Jeugd, Club en Stand, en tussen normale en lange namen). **Bij een verschil tussen het prototype en dit document wint dit document.**
 
@@ -42,14 +42,17 @@ Gekozen door Jordy in een reeks prototypes (stijl B tot B6, Transfers T1 tot T3,
 ## Transfers (9/10)
 - Tabbladen als pillen: Kopen, Verkopen, Huren, Vrije spelers, Biedingen (met teller).
 - Transfervenster en budget op één regel.
-- Kopen: zoekveld met sorteerknop, opgeslagen zoekopdrachten als gouden knoppen (+ Nieuw), filters die bovenaan openklappen ("Meer filters": leeftijd, score, prijs, potentieel, competitie, nationaliteit, contract, voet, met Wissen en ★ Opslaan). Actieve filters als chips met kruisje. Positie-chips voor alle 9 posities. Schakelaar "Alleen wie wil komen" standaard aan, met telling.
+- Kopen (Versie 16): boven de lijst alleen tabbladen, venster en budget, het zoekveld met "Filters · N", een rij chips als er filters aan staan en de teller "N spelers · M willen komen"; alle andere keuzes in een **filterblad van onderen** (opgeslagen zoekopdrachten, posities, Alleen wie wil komen, sorteren, alle filters, Wissen en een gouden "Toon N spelers"). Eerste rij boven 230 px. Vroeger: zoekveld met sorteerknop, opgeslagen zoekopdrachten als gouden knoppen (+ Nieuw), filters die bovenaan openklappen ("Meer filters": leeftijd, score, prijs, potentieel, competitie, nationaliteit, contract, voet, met Wissen en ★ Opslaan). Actieve filters als chips met kruisje. Positie-chips voor alle 9 posities. Schakelaar "Alleen wie wil komen" standaard aan, met telling.
 - Lijst: compacte rijen met positie, rond halfrealistisch gezichtje, naam, club en leeftijd, score met groeipijl en prijs. Ongeveer 10 spelers per scherm.
 - Tik op een speler: blad schuift van onderen met grote kaart, info, statistieken en het bod.
 - In dat spelersblad ook: vergelijken met de eigen speler op die positie (per statistiek groen beter, rood slechter), scoutrapport met potentieel als sterren (grijze sterren = nog niet gescout, ruwe schatting), klein grafiekje van het waardeverloop over de laatste seizoenen, en een ster om de speler te volgen.
 - Volglijst: gevolgde spelers met een stipje als de prijs zakt of de speler vrij komt.
 - Bod: schuifbalk van 50% tot 160% van de waarde, met de kans op ja die meekleurt (rood, goud, groen). Boven het budget kan je niet versturen.
+- Bieden gaat **meteen** (Versie 16): ja of nee op de plek, soms een tegenbod met Aanvaarden en Nee, maximaal 3 biedingen per speler per transferperiode. Wie niet wil komen, kan je niet bieden; het blad zegt waarom.
+- Clubwapens: **eigen ontwerp, nooit echte logo's**: vaste vorm en patroon per club in de clubkleuren, rand en lichte glans, geen symbool of tekst. Landenploegen: vlag in een schild.
+- Vlaggen bij elke speler: op de kaart, in rijen (20x14) naast club en leeftijd, in het blad met de landnaam.
 - Verkopen: lijst van de eigen selectie met per speler een schakelaar "te koop". Vraagprijs met drie knoppen: laag (snel verkocht), marktwaarde, hoog (minder biedingen).
-- Biedingen: twee lijsten, Ontvangen (op jouw spelers) en Verstuurd (jouw biedingen), met statuslabels (wacht, ja, afgewezen).
+- Biedingen: twee lijsten, Ontvangen (op jouw spelers) en Verstuurd (wat je deze transferperiode bood), met statuslabels (aanvaard, geweigerd, tegenbod aanvaard, tegenbod geweigerd).
 - Contract met de speler: helemaal automatisch. Vrije spelers en huur zonder transfersom.
 - Viering bij elke geslaagde transfer (ook huur en vrije spelers): contract-tekenen (papier met handtekening die zichzelf schrijft, fotografenflitsen, daarna de kaart van de nieuwe speler; tik om meteen verder te gaan).
 

@@ -196,6 +196,57 @@ async def run_v15(w, h):
         ok = not bad and all(v for k, v in r.items() if k != 'tekst')
         await b.close()
         return ok, r, errs
+async def run_v16(w, h):
+    """Versie 16: meteen bieden (100%-bod, tegenbod, max. 3 biedingen, 5% hoger), oude biedingen in een save, eigen wapens en vlaggen overal getekend,
+    realistischer "Wil komen" (Club Brugge, Beveren, Manchester City) en de bladen zonder afgekapte of te kleine tekst."""
+    async with async_playwright() as p:
+        b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': w, 'height': h})
+        errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        await pg.goto(URL); await pg.wait_for_timeout(400); A = []; r = {}
+        async def audit(name):
+            await pg.wait_for_timeout(250); A.append(await pg.evaluate(AUDIT, name))
+        async def ev(js): return await pg.evaluate("()=>{"+js+"}")
+        await ev("""const K=window.__K; K.newGame('BEL0','2026'); const id=Object.keys(K.CL).find(k=>K.CL[k].n==='Club Brugge'); K.newGame(id,'2026'); K._dbg.nosave(true);
+            document.getElementById('sMenu').classList.add('hidden'); document.getElementById('sGame').classList.remove('hidden'); K.S.money=5e8; K.go('trf');""")
+        await audit('kopen'); await pg.click('.kfil'); await audit('filterblad')
+        r['filterblad'] = await ev("return !!document.querySelector('.n-sheet .n-fpos') && !!document.querySelector('.n-sheet .kwill') && !!document.querySelector('.n-sheet .kshow');")
+        await ev("window.__K.sheetClose(true);")
+        r['bieden'] = await ev(r"""const K=window.__K, R=Math.random, n0=K.CL[K.S.club].pl.length, o={}, rnd=x=>Math.round(x/10000)*10000;
+            const pool=Object.values(K.PL).filter(p=>p.club && p.club!==K.S.club && !p.nto && p.ovr>=70 && p.ovr<76 && K.willJoin(p) && !K.CL[p.club].nt);
+            let p=pool[0]; K.trfSheet(p.id,'buy'); K.trfBid(p, rnd(K.dealPrice(p)*1.01)); o.vol=p.club===K.S.club && K.bidChance(p, rnd(K.dealPrice(p)*1.01))>=1;
+            p=pool[1]; K.trfSheet(p.id,'buy'); let seq=[0.999,0.1]; Math.random=()=>seq.length?seq.shift():R(); K.trfBid(p, rnd(p.val*0.5)); Math.random=R;
+            o.tegenbod=K.negOf(p.id).co>=rnd(p.val*0.5) && !!document.querySelector('.n-sheet .cq'); K.trfCounterYes(p); o.tegenbodGetekend=p.club===K.S.club;
+            p=pool[2]; K.trfSheet(p.id,'buy'); Math.random=()=>0.999; for(let i=0;i<4;i++) K.trfBid(p, rnd(p.val*0.5)); Math.random=R;
+            o.drie=K.negOf(p.id).n===3 && p.club!==K.S.club && /praat niet meer/.test(document.querySelector('.n-sheet').textContent);
+            p=pool[3]; K.trfSheet(p.id,'buy'); seq=[0.999,0.1,0.5]; Math.random=()=>seq.length?seq.shift():0.5; K.trfBid(p, rnd(p.val*0.5)); const c1=K.negOf(p.id).co; K.trfCounterNo(p);
+            seq=[0.999,0.1,0.5]; K.trfBid(p, rnd(p.val*0.5)); o.hoger=K.negOf(p.id).co>c1; Math.random=R;
+            const nw=Object.values(K.PL).find(x=>x.club && x.club!==K.S.club && !x.nto && !K.CL[x.club].nt && x.ovr>=86 && x.age<31 && K.CL[x.club].rep>=86 && !K.willJoin(x));
+            K.trfSheet(nw.id,'buy'); o.wilNiet=/Wil niet komen/.test(document.querySelector('.n-sheet').textContent); K.trfBid(nw, 9e7); o.geenBod=nw.club!==K.S.club && K.negOf(nw.id).n===0;
+            o.nieuw=K.CL[K.S.club].pl.length-n0===2; return o;""")
+        await ev("const K=window.__K; const p=Object.values(K.PL).filter(x=>x.club && x.club!==K.S.club && !x.nto && x.ovr>=70 && x.ovr<76 && K.willJoin(x) && !K.CL[x.club].nt)[9]; K.trfSheet(p.id,'buy'); Math.random=(s=>()=>s.length?s.shift():0.5)([0.999,0.1]); K.trfBid(p, Math.round(p.val*0.5/10000)*10000);")
+        await audit('tegenbod'); await ev("window.__K.sheetClose(true); window.__K.go('trf'); [...document.querySelectorAll('.n-trtabs button')].find(b=>b.textContent.startsWith('Biedingen')).click();"); await audit('verstuurd')
+        r['verstuurd'] = await ev("return document.querySelectorAll('.n-orow.sent').length>=4;")
+        r['oudeBod'] = await ev(r"""const K=window.__K, S=K.S; K._dbg.nosave(false); const ps=Object.values(K.PL).filter(x=>x.club && x.club!==S.club && !x.nto && x.ovr<70 && !K.CL[x.club].nt);
+            S.sent.push({pid:ps[0].id, amt:ps[0].val*3, st:'w', c:ps[0].club, w:S.week, t:0}, {pid:ps[1].id, amt:ps[1].val, st:'y', c:ps[1].club, w:S.week, t:1, dt:0});
+            K._dbg.save(); K.load(S.slot); const a=K.S.sent.find(b=>b.pid===ps[0].id), y=K.S.sent.find(b=>b.pid===ps[1].id); K._dbg.nosave(true);
+            return a && a.st!=='w' && y && y.st==='y';""")
+        r['wapensVlaggen'] = await ev(r"""const K=window.__K; const cs=Object.keys(K.CL).map(id=>K.crest20(id,40)); const codes=[...new Set(Object.values(K.PL).map(p=>p.nat).filter(Boolean))];
+            const fl=codes.map(c=>K.flagSvg(c)); return cs.every(s=>/<path|<rect|<circle/.test(s)) && !cs.some(s=>/<text/.test(s)) && fl.every(s=>/<(rect|path|circle|polygon)/.test(s) && !/#5b6a74/.test(s)) && codes.length>=100;""")
+        await ev("window.__K.go('table');"); await audit('stand'); r['standWapens'] = await ev("return document.querySelectorAll('.n-stbl .r svg').length>10;")
+        r['rijVlag'] = await ev("window.__K.go('selectie'); return document.querySelectorAll('.n-flag').length>10;")
+        r['wilKomen'] = await ev(r"""const K=window.__K, top=['ENG','ESP','GER','ITA','FRA'], o={}; const pick=n=>{ K.newGame('BEL0','2026'); const id=Object.keys(K.CL).find(k=>K.CL[k].n===n); K.newGame(id,'2026'); };
+            const all=()=>Object.values(K.PL).filter(p=>p.club && p.club!==K.S.club && !p.nto && !K.CL[p.club].nt), lgOf=p=>K.S.lg[K.CL[p.club].lg]||{};
+            pick('Club Brugge'); let L=all(); const ster=L.filter(p=>p.ovr>=85 && K.lineupOf(p.club).includes(p.id) && p.age<31 && K.teamStr(p.club)>=K.teamStr(K.S.club)+5);
+            o.brugge=L.filter(K.willJoin).length/L.length>=0.66 && ster.length>20 && ster.filter(K.willJoin).length===0;
+            pick('SK Beveren'); L=all(); const low=L.filter(p=>(lgOf(p).cty==='BEL'||lgOf(p).cty==='NED') && (lgOf(p).tier||1)>=2), t5=L.filter(p=>top.includes(lgOf(p).cty) && (lgOf(p).tier||1)===1);
+            o.beveren=low.filter(K.willJoin).length/low.length>0.9 && (()=>{ const st=t5.filter(p=>K.lineupOf(p.club).includes(p.id)), sw=st.filter(K.willJoin); const my=K.teamStr(K.S.club); return sw.length/st.length<0.1 && sw.every(p=>p.age>=31 || K.teamStr(p.club)<my+5); })() && t5.filter(K.willJoin).length/t5.length<0.35;
+            pick('Manchester City'); L=all(); o.city=L.filter(K.willJoin).length/L.length>0.99;
+            const r=K.kList('buy',null,true); o.teller=r.will===r.list.filter(p=>p._ok).length; return o;""")
+        bad = {a['name']: {'klein': a['small'][:3], 'afgekapt': a['cut'][:3]} for a in A if a['small'] or a['cut']}
+        r['tekst'] = bad or 'ok'
+        ok = not bad and all((all(v.values()) if isinstance(v, dict) else v) for k, v in r.items() if k != 'tekst')
+        await b.close()
+        return ok, r, errs
 async def main():
     ok = True
     for (w, h) in [(412, 915), (393, 873), (915, 412)]:
@@ -206,6 +257,8 @@ async def main():
             print(f'{w}x{h} nieuwe stijl:', json.dumps(vr, ensure_ascii=False), 'fouten:', verrs[:3]); ok = ok and vok and not verrs
             wok, wr, werrs = await run_v15(w, h)
             print(f'{w}x{h} versie 15:', json.dumps(wr, ensure_ascii=False), 'fouten:', werrs[:3]); ok = ok and wok and not werrs
+            xok, xr, xerrs = await run_v16(w, h)
+            print(f'{w}x{h} versie 16:', json.dumps(xr, ensure_ascii=False), 'fouten:', xerrs[:3]); ok = ok and xok and not xerrs
         if (w, h) == (393, 873): continue
         r, errs = await run(w, h)
         print(f'{w}x{h}:', json.dumps(r), 'fouten:', errs[:3]); ok = ok and not errs and r['matches'] > 30 and r['nt']['intl'] > 0 and r['slot'] and r['tactiek']
