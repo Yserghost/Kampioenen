@@ -3,7 +3,7 @@ var BENCH_OPEN=false, SELF_LINE='all';
 NAVGRP.selectie='team'; NAVGRP.tactic='team'; HTITLE.selectie='Team';
 teamTabs=(function(old){ return function(cur){ if(!NARROW()) return old(cur); return nPills([['team','Opstelling'],[isNT()?'squad':'selectie','Selectie'],['tactic','Tactiek'],['roles','Rollen']], cur, function(k){ if(k!==cur){ BENCH_OPEN=false; go(k); } }, 'ttabs n-ttabs'); }; })(teamTabs);
 function benchClose(){ var d=document.querySelector('.n-drawer'); if(d) d.remove(); }
-render=(function(old){ return function(){ benchClose(); old(); }; })(render);
+render=(function(old){ return function(){ benchClose(); old(); var gb=$('gBack'); if(gb){ var nw=NARROW(); if(nw && !gb.dataset.n){ gb.dataset.n='1'; gb.innerHTML='<span class="bk" aria-hidden="true">\u2039</span>'; gb.setAttribute('aria-label','Terug'); } else if(!nw && gb.dataset.n){ delete gb.dataset.n; gb.innerHTML='TERUG &#9664;'; gb.removeAttribute('aria-label'); } } }; })(render);
 function tmCard(p, w, pos, sel, extra){ var f=fitOf(p), bad=p.inj?'<i class="bad inj" aria-label="Geblesseerd">✚</i>':(f<70?'<i class="bad tired" aria-label="Vermoeid">!</i>':'');
   return (extra||'')+bad+'<span class="cw">'+fcard(p, w, pos?{pos:pos}:null)+'</span><span class="en"><em style="width:'+clamp(f,0,100)+'%;background:'+enCol(f)+'"></em></span>'; }
 function tmBench(me, lu){ var rest=benchOrder(me, lu), d=el('div','n-drawer'), hd=el('div','hd'); hd.innerHTML='<b>Bank</b><span>'+rest.length+' speler'+(rest.length===1?'':'s')+' · tik of sleep om te wisselen</span>'; var x=el('button','n-x'); x.type='button'; x.setAttribute('aria-label','Bank sluiten'); x.textContent='✕'; x.addEventListener('click', function(){ BENCH_OPEN=false; SEL=null; render(); }); hd.appendChild(x); d.appendChild(hd);

@@ -25,14 +25,15 @@ Screenshots van elk scherm rechtop (390x844 en 412x915) en liggend (915x412). Pe
 
 ## 2. Designsysteem
 
-**Kleuren** (CSS-variabelen in `src/head.html`)
-- Basis: `--d-bg #0A0F33`, kaarten `--d-card #1B2259` en `--d-card2 #252D72`, randen `--d-line` (wit, 9%).
-- Tekst: `--d-ink #FFFFFF`, tweede regel `--d-ink2 #C9CEF2`, gedempt `--d-mute #A3AAD8`.
-- Status: positief `--pos #2BD46B`, negatief `--neg #FF5A4E`, waarschuwing `--warn #FFB020`, goud `--gold #FFC93C`.
-- Accent: de clubkleur (`--acc`, gezet per club in de kopbalk en het spel).
+**Kleuren** (sinds Versie 14, zie hoofdstuk 8; CSS-variabelen `--n-*` in `src/style18.css`, de oude `--d-*` en `--gold` wijzen nu naar dit palet)
+- Basis: achtergrond `#0e1418` met een zachte gloed `#24313a`, kaarten van `#1b242a` naar `#12181c`, randen `#2c3840`.
+- Goud: `#f3d27a` (licht), `#c9a24a` (midden), `#8d7639` (donker, randen).
+- Tekst: `#f6f1e3`, gedempt `#a9b4ba`.
+- Status: groen `#2bd46b`, rood `#ff5a4e` en `#ff8a7a`, oranje `#ffb020`, blauw `#4fb3ff` (alleen in balken).
+- De clubkleur staat alleen nog in het logo.
 
 **Typografie**
-- Titels, cijfers en knoppen: Barlow Condensed (reserve: Roboto Condensed, Arial Narrow).
+- Titels, cijfers en knoppen: Barlow Condensed, vaak schuin (italic 800) voor koppen (reserve: Roboto Condensed, Arial Narrow).
 - Tekst: Barlow (reserve: Roboto Condensed, Arial).
 - Minimaal 14 px, nergens kleiner. Alle kleinere groottes in CSS en code zijn op 14 px gezet.
 
@@ -105,6 +106,41 @@ Compact: de transferperiode staat op één regel in de kopbalk naast het budget,
 |---|---|---|---|
 | ![](docs/design/kopen_voor.jpg) | ![](docs/design/kopen_na.jpg) | ![](docs/design/kopen_filterblad.jpg) | ![](docs/design/buitenkansjes_na.jpg) |
 
-## 7. Wat nog beter kan
+## 7. Versie 14: nieuwe stijl (Home, Transfers, Team, Wedstrijd)
+
+Gebaseerd op `docs/ontwerp/prototype.html` en de keuzes in `docs/ontwerp/ontwerpkeuzes.md` (bij verschil winnen de keuzes). Code: `src/style18.css` (alle CSS), `src/js/style18.js` (bouwstenen), `home18.js`, `trf18.js`, `team18.js` en `match18.js`. Rechtop is de hoofdzaak; liggend houden Team, Tactiek en Wedstrijd de oude schermen in het nieuwe palet.
+
+**Bouwstenen** (`style18.js`)
+- Schuine vormen met `clip-path`, paneel met gouden rand (`nEdge`), pillen (`nPills`), chips met kruisje (`nChipX`), schakelaar (`nSwitch`), kop met onderschrift (`nHead`), blad van onderen (`nSheet`, `nSheetRedo`, `nSheetClose`; sluit ook met het terug-gebaar) en een lade (banklade in Team).
+- **Spelerskaart** `fcard(p, breedte, {pos})`: een SVG-kaart (niet te verwarren met de oude `pcard`). Brons onder 70, zilver 70 tot 79, goud vanaf 80, paars voor een toptalent (21 of jonger, potentieel 82+, score onder 80), wit-goud voor een legende (32+ en 86+). Alleen kaarten van 80+ glanzen. Zes cijfers: SNE, DRI, SCH, PAS, VER, FYS. Gebufferd in het geheugen.
+- **Gezichtje** `avatar(p, grootte)`: halfrealistisch, uit een seed per speler (huidskleur, haar, baard), gebufferd in het geheugen, niets wordt opgeslagen. `face()` geeft nu ook dit gezichtje.
+- **Tekst die past** (`fitText`, klasse `fit`): eerst kleiner tot 14 px, dan een korte naam uit de tabel `SHORT` of de voorvoegsel-regel (`data-short`), anders op twee regels. Nooit puntjes.
+- **Kopbalk:** schermtitel in hoofdletters, clublogo, geld als gouden pil, terugknop rechtop als pijl, altijd op één regel. **Onderbalk:** iconen van 26 px, gouden gloeilijn bij het actieve tabblad, teller op Transfers (biedingen + akkoorden om te tekenen + volglijst met nieuws).
+
+**Home** (`home18.js`): stadionsilhouet, donkere wedstrijdbanner met gouden rand en de kaart van de speler in vorm die eruit steekt (tik = voorbeschouwing), gouden schuine DOORGAAN-knop, biedingsstroken met minikaart en Aanvaarden/Weigeren (max. 3, daarna Alle biedingen), Stand, Punten en Vorm als grote cijfers, Bestuur, Fans en Energie als balken, opstelling met knop Beste opstelling, 9 tegels (kaart op Team en Jeugd, glanzend SVG-voorwerp op de rest) met bolletjes, de andere schermen als pillen, mini-stand en nieuws. De zwevende DOORGAAN-knop is op Home verborgen.
+
+**Transfers** (`trf18.js`)
+- Pillen: Kopen, Verkopen, Biedingen (teller), Huren, Vrije spelers, Volglijst (teller). Transfervenster en budget op één regel.
+- Kopen: zoekveld, knop Filters (klapt bovenaan open: leeftijd, score, prijs, potentieel, competitie, nationaliteit, met Wissen en ★ Opslaan), sorteren, gouden knoppen voor Versterkingen/Talenten/Koopjes/Alles en tot 6 opgeslagen zoekopdrachten (`localStorage` `kampioenen_zoek`, kruisje om te wissen), positiechips, schakelaar Alleen wie wil komen met telling, actieve filters als chips. Rijen van 54 px met gezichtje; eerste rij boven 330 px.
+- Spelersblad: grote kaart, scoutsterren (grijs tot gescout, uit `potRange`), vergelijking met je beste speler op die positie (groen beter, rood slechter, wit streepje = jouw speler), waardeverloop, bod met schuif van 50% tot 160% van de waarde. De kans komt uit `bidChance`, dezelfde formule waarmee de club beslist: vanaf de vraagprijs (`dealPrice`) 100%, daaronder `c^(((1−x)/0,15)^1,5)` met c = 0,85 (aflopend contract), 0,75 (krap bij kas), 0,4 (gewoon), 0,1 (sleutelspeler). Boven je budget kan je niet versturen. Knoppen Volgen, Voorcontract (aflopend contract, vanaf de winter) en Volledige spelerskaart.
+- Verstuurde biedingen (`S.sent`): de club antwoordt na de volgende speelronde (op deadlinedag meteen). Bij ja tik je op "ja! tekenen" (binnen 2 weken), anders vervalt het akkoord.
+- Contract tekenen: bij elke geslaagde transfer die je zelf doet (ook huur en vrije spelers) papier met een handtekening die zichzelf schrijft, flitsen en de nieuwe kaart; één tik slaat over.
+- Verkopen: je selectie met een schakelaar "te koop" en drie vraagprijzen: laag (meer en snellere biedingen, ×0,85), marktwaarde, hoog (minder biedingen, ×1,15), plus Snel verkopen.
+- Volglijst (`S.follow`): een stip als de prijs zakt of de speler transfervrij wordt.
+- Waardeverloop (`S.vh`): elk seizoen de waarde van alle spelers met score 65+ bij een club, de laatste 4 seizoenen (met de huidige waarde 5 punten in de grafiek), één teken per speler per seizoen op een log-schaal. Opslag na 6 seizoenen +3,9%.
+
+**Team** (`team18.js`, rechtop): pillen Opstelling, Selectie, Tactiek, Rollen. Formatieknop, gouden Beste opstelling, slotje. Sterkte, energie en tactiek op één regel. Veld met minikaarten (op de kaart de positie van het vak; de echte positie in rood erboven als hij er niet hoort), energiebalkje, oranje ! onder 70%, rood kruis bij blessure. Wisselen met twee tikken of slepen, ook tussen bankspelers. De bank is een lade over het onderste deel van het veld ("Bank (N)"), met Wissels en Reserves. Selectie: per linie met gezichtje, rol (basis/bank/reserve/geblesseerd), energie en score. Tactiek: 8 stijlen als snelle keuze, daaronder knoppen voor mentaliteit, tempo en speelstijl en het effect in cijfers.
+
+**Wedstrijd** (`match18.js`, rechtop): het live verslag (toppers, derby's, finales) als tekst met gouden scorebord en klok, drukbalk (goud = jij, paars = tegenstander), Start/Pauze, 1×, 2×, 4× en Naar einde, momenten die binnenschuiven, goals in goud, geen banner. Na een gewone wedstrijd een korte uitslagkaart (score, doelpuntenmakers, man van de match, plaats in de stand, biedingen en groei); tik en je bent op Home. Scherm Wedstrijd (`XSCR.match`, ook via "Laatste wedstrijd" op Home): Live, Verslag (tijdlijn per ploeg, statistieken als balken, man van de match met kaart en cijfer, alle cijfers met bolletjes: groen 8+, goud 6,5+, rood lager) en Speelronde (alle uitslagen en de stand met pijltjes).
+
+| Scherm | Voor (Versie 13) | Na (Versie 14) |
+|---|---|---|
+| Home | ![](docs/design/v14_voor_home.jpg) | ![](docs/design/v14_na_home.jpg) |
+| Transfers | ![](docs/design/v14_voor_trf.jpg) | ![](docs/design/v14_na_trf.jpg) |
+| Team | ![](docs/design/v14_voor_team.jpg) | ![](docs/design/v14_na_team.jpg) |
+| Uitslag | ![](docs/design/v14_voor_uitslag.jpg) | ![](docs/design/v14_na_uitslag.jpg) |
+
+## 8. Wat nog beter kan
 
 - Het live verslag kan nog een eigen veldje met de positie van de bal krijgen.
+- Nog te ontwerpen in de nieuwe stijl: Stand en bekers, Jeugd en training, Nieuw spel, Club, Scouts, Statistieken, Nieuws, de zijlade Meer en de liggende weergave.

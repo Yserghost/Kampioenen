@@ -30,10 +30,17 @@ function trfSend(p, amt){ var L=trfSent().filter(function(b){ return b.pid!==p.i
   save(); nSheetClose(); render(); }
 function trfSignSent(b){ var p=PL[b.pid]; if(!p || p.club!==b.c){ toast('Dit akkoord geldt niet meer'); return; } if(S.money<b.amt){ toast('Te weinig geld: je hebt '+eur(S.money)); return; } var I=buyInfo(p);
   S.sent=trfSent().filter(function(x){ return x!==b; }); buyPlayer(b.pid, b.amt, I.wage, 3); render(); }
-/* ---- waardegeschiedenis: per seizoen, alleen score 65+, hoogstens 5 seizoenen (in eenheden van 100k) ---- */
-function vhRecord(){ var V=S.vh||(S.vh={}); Object.keys(V).forEach(function(k){ if(!PL[k]) delete V[k]; }); Object.keys(PL).forEach(function(k){ var p=PL[k]; if(p.ovr<65 || !p.club){ return; } var a=V[k]||(V[k]=[]); a.push(Math.max(1, Math.round(p.val/1e5))); if(a.length>5) a.splice(0, a.length-5); }); }
+/* ---- waardegeschiedenis: per seizoen, alleen score 65+, hoogstens 5 seizoenen; één teken per seizoen (log-schaal, stappen van ±13%) ---- */
+var VH_A='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
+function vhEnc(v){ return VH_A.charAt(clamp(Math.round(Math.log(Math.max(1e5,v)/1e5)*8),0,63)); }
+function vhDec(c){ var i=VH_A.indexOf(c); return i<0?0:Math.round(1e5*Math.exp(i/8)/10000)*10000; }
+/* S.vh.s = de laatste 4 seizoenen (met de huidige waarde erbij 5 punten in de grafiek), elk één tekenreeks met op plaats n de waarde van speler 'p'+n ('.' = niet bewaard) */
+function vhRecord(){ var V=S.vh; if(!V || !Array.isArray(V.s)) V=S.vh={s:[]}; var n=S.nextId||0, arr=new Array(n+1); for(var i=0;i<=n;i++) arr[i]='.';
+  Object.keys(PL).forEach(function(k){ var p=PL[k], m=/^p(\d+)$/.exec(k); if(!m || p.ovr<65 || !p.club) return; var j=+m[1]; if(j<=n) arr[j]=vhEnc(p.val); });
+  V.s.push(arr.join('').replace(/\.+$/,'')); if(V.s.length>4) V.s.splice(0, V.s.length-4); }
+function vhList(pid){ var V=S.vh, m=/^p(\d+)$/.exec(pid); if(!V || !Array.isArray(V.s) || !m) return []; var j=+m[1]; return V.s.map(function(str){ return str.charAt(j)||'.'; }).filter(function(c){ return c!=='.'; }).map(vhDec); }
 endSeason=(function(old){ return function(){ try{ if(!noClub()) vhRecord(); }catch(e){} old(); }; })(endSeason);
-migrate=(function(old){ return function(){ old(); if(!S.sent) S.sent=[]; if(!S.follow) S.follow={}; if(!S.vh) S.vh={}; }; })(migrate);
+migrate=(function(old){ return function(){ old(); if(!S.sent) S.sent=[]; if(!S.follow) S.follow={}; if(!S.vh || !Array.isArray(S.vh.s)) S.vh={s:[]}; }; })(migrate);
 /* ---- contract tekenen: papier, handtekening, flitsen, nieuwe kaart ---- */
 function trfCel(p, kind){ if(!p || document.querySelector('.n-cel')) return; var me=CL[S.club], seas=kind==='loan'?'huur tot het einde van het seizoen':(p.ct||3)+' seizoen'+((p.ct||3)===1?'':'en')+(kind==='free'?' · vrije transfer':'');
   var h=hashS(p.n), d='M8 46', x=8; for(var i=0;i<9;i++){ x+=18+((h>>i)&7); d+=' Q'+(x-9)+' '+(i%2?54:14+((h>>(i+3))&15))+' '+x+' '+(34+((h>>(i*2))&11)); }
@@ -63,11 +70,11 @@ function trfSel(lbl, opts, val, fn){ var g=el('label','n-fsel'), s=el('select','
 kScreen=function(v, mode){ var open=trOpen(), act=kActive(BF, mode);
   var bar=el('div','n-srch'), lab=el('label','n-q'); lab.innerHTML=ico('search',20); var inp=el('input','kq'); inp.type='search'; inp.placeholder='Zoek speler of club'; inp.value=BF.q; inp.setAttribute('aria-label','Zoek speler of club'); var tmo=null;
   inp.addEventListener('input', function(){ clearTimeout(tmo); tmo=setTimeout(function(){ BF.q=inp.value; BF.n=30; render(); var ni=document.querySelector('.kq'); if(ni){ ni.focus(); ni.setSelectionRange(ni.value.length, ni.value.length); } }, 450); }); lab.appendChild(inp); bar.appendChild(lab);
-  var so=el('select','ksort'); so.setAttribute('aria-label','Sorteren'); KSORT.forEach(function(s,i){ var o=el('option','','↕ '+s); o.value=i; if(BF.sort===i) o.selected=true; so.appendChild(o); }); so.addEventListener('change', function(){ BF.sort=+so.value; BF.n=30; render(); }); bar.appendChild(so); v.appendChild(bar);
+  var so=el('select','ksort'); so.setAttribute('aria-label','Sorteren'); KSORT.forEach(function(s,i){ var o=el('option','','↕ '+s); o.value=i; if(BF.sort===i) o.selected=true; so.appendChild(o); }); so.addEventListener('change', function(){ BF.sort=+so.value; BF.n=30; render(); }); bar.appendChild(so); v.appendChild(bar); var fbHolder=bar;
   if(mode==='buy'){ var sv=el('div','n-saved'); [['need','Versterkingen'],['young','Talenten'],['cheap','Koopjes'],['all','Alles']].forEach(function(x){ var b=el('button','n-sv kchip'+(BUYF===x[0]?' on':''),x[1]); b.type='button'; b.addEventListener('click', function(){ BUYF=x[0]; BF.n=30; render(); }); sv.appendChild(b); });
     var cur=JSON.stringify(trfCur()); trfSaved().forEach(function(s, i){ var on=JSON.stringify(s.f)===cur && s.b===BUYF, b=el('button','n-sv star'+(on?' on':'')); b.type='button'; b.innerHTML='★ '+esc18(s.n)+'<span class="x" role="button" aria-label="Verwijder '+esc18(s.n)+'">✕</span>';
       b.addEventListener('click', function(e){ if(e.target.classList.contains('x')){ var a=trfSaved(); a.splice(i,1); trfSaveList(a); render(); return; } for(var k in s.f) BF[k]=Array.isArray(s.f[k])?s.f[k].slice():s.f[k]; BUYF=s.b||'all'; BF.n=30; render(); }); sv.appendChild(b); }); v.appendChild(sv); }
-  var fb=el('button','kfil n-mf'+(KF_OPEN?' open':'')+(act.length?' on':'')); fb.type='button'; fb.setAttribute('aria-expanded', KF_OPEN?'true':'false'); fb.innerHTML='<span>'+(KF_OPEN?'Minder filters':'Meer filters')+(act.length?' · '+act.length:'')+'</span><i aria-hidden="true">'+(KF_OPEN?'▴':'▾')+'</i>'; fb.addEventListener('click', function(){ KF_OPEN=!KF_OPEN; render(); }); v.appendChild(fb);
+  var fb=el('button','kfil n-mf'+(KF_OPEN?' open':'')+(act.length?' on':'')); fb.type='button'; fb.setAttribute('aria-expanded', KF_OPEN?'true':'false'); fb.innerHTML='<span>Filters'+(act.length?' · '+act.length:'')+'</span><i aria-hidden="true">'+(KF_OPEN?'▴':'▾')+'</i>'; fb.setAttribute('aria-label', (KF_OPEN?'Minder filters':'Meer filters')+(act.length?', '+act.length+' actief':'')); fb.addEventListener('click', function(){ KF_OPEN=!KF_OPEN; render(); }); fbHolder.insertBefore(fb, so);
   if(KF_OPEN){ var fp=el('div','n-filt'), set=function(k, num){ return function(x){ BF[k]=num?+x:x; BF.n=30; render(); }; };
     fp.appendChild(trfSel('Leeftijd', BF_AGE.map(function(a,i){ return [a[0],i]; }), BF.age, set('age',1)));
     fp.appendChild(trfSel('Score', BF_RAT.map(function(a,i){ return [a[0],i]; }), BF.rat, set('rat',1)));
@@ -131,7 +138,7 @@ rTrf=function(v){ if(TRF18.indexOf(TRTAB)<0) TRTAB='buy'; var nb=bidList().lengt
 function trfOwnAt(p){ var me=CL[S.club].pl.map(function(k){ return PL[k]; }).filter(Boolean), s=me.filter(function(q){ return q.det===p.det; }); if(!s.length) s=me.filter(function(q){ return q.pos===p.pos; }); return s.sort(function(a,b){ return b.ovr-a.ovr; })[0]||null; }
 function trfStars(p){ var known=p.club===S.club || !!S.scouted[p.id] || S.fac.scout>=4, r=String(potRange(p)).split(' - '), mid=r.length>1?(+r[0]+ +r[1])/2:+r[0]||p.pot, n=mid>=88?5:mid>=82?4:mid>=75?3:mid>=68?2:1, h='';
   for(var i=0;i<5;i++) h+='<i class="'+(known&&i<n?'on':'')+'">★</i>'; return {h:h, known:known, txt:known?'potentieel '+potRange(p):'nog niet gescout'}; }
-function trfValChart(p){ var a=((S.vh||{})[p.id]||[]).map(function(x){ return x*1e5; }).concat([p.val]); if(a.length<2) return '<p class="n-vnone">Waarde '+eur(p.val)+' · nog geen eerdere seizoenen</p>';
+function trfValChart(p){ var a=vhList(p.id).concat([p.val]); if(a.length<2) return '<p class="n-vnone">Waarde '+eur(p.val)+' · nog geen eerdere seizoenen</p>';
   var mx=Math.max.apply(null,a), mn=Math.min.apply(null,a), W=300, H=64, pts=a.map(function(v,i){ return [Math.round(12+i*(W-24)/(a.length-1)), Math.round(H-10-(mx===mn?0.5:(v-mn)/(mx-mn))*(H-22))]; }), up=a[a.length-1]>=a[0];
   return '<svg viewBox="0 0 '+W+' '+H+'" class="n-vch" role="img" aria-label="Waardeverloop"><polyline points="'+pts.map(function(q){ return q.join(','); }).join(' ')+'" fill="none" stroke="'+(up?'#2bd46b':'#ff8a7a')+'" stroke-width="3" stroke-linejoin="round"/>'+pts.map(function(q,i){ return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(i===pts.length-1?5:3.5)+'" fill="'+(i===pts.length-1?'#f3d27a':'#a9b4ba')+'"/>'; }).join('')+'</svg><div class="n-vlb"><span>'+(S.season-a.length+1)+': '+eur(a[0])+'</span><span>nu: '+eur(p.val)+'</span></div>'; }
 function trfSheet(pid, mode){ var p=PL[pid]; if(!p) return; if(p.club===S.club){ OLD_OPEN(pid); return; } if(trfFol()[pid]) folSeen(pid); var pct=null;
