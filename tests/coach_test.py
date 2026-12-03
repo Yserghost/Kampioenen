@@ -21,13 +21,15 @@ async def main():
         r['jobs'] = await pg.evaluate(r"""()=>{ const K=window.__K; K.profZero(); K.newGame('BEL30','2026'); K.S.crep=95; let above=0, n=0; for(let i=0;i<20;i++){ K.jobOffers(true,true).forEach(o=>{ if(o.k==='club'){ n++; if(!K.clubUnlocked(o.id)) above++; } }); } return {offers:n, boven_niveau:above, level:K.profLevel()}; }""")
         ok = ok and r['jobs']['boven_niveau'] > 0
         await pg.goto(URL); await pg.wait_for_timeout(400)
-        await pg.click('button:has-text("SPEEL")'); await pg.wait_for_timeout(300)
-        await pg.click('button:has-text("Nieuwe")'); await pg.wait_for_timeout(300)
-        await pg.click('#stBody button:has-text("2026")'); await pg.wait_for_timeout(300)
-        r['lvtekst'] = await pg.evaluate("()=>document.querySelector('#stBody .stlv').textContent")
-        await pg.click('button:has-text("BONDSCOACH")'); await pg.wait_for_timeout(300)
+        await pg.click('.n-mnew'); await pg.wait_for_timeout(300)
+        await pg.click('.n-tline button:has-text("2026")'); await pg.wait_for_timeout(200)
+        await pg.click('.n-ngo'); await pg.wait_for_timeout(300)
+        await pg.click('.n-ct:not(.locked) >> nth=0'); await pg.wait_for_timeout(300)
+        r['lvtekst'] = await pg.evaluate("()=>document.querySelector('#stBody .n-nglv').textContent")
+        await pg.click('.n-ngh .n-bk'); await pg.wait_for_timeout(300)
+        await pg.click('.n-ntb'); await pg.wait_for_timeout(300)
         r['landen'] = await pg.evaluate("()=>({knoppen:document.querySelectorAll('#stBody .pick button').length})")
-        ok = ok and r['landen']['knoppen'] >= 50 and 'Niveau 1' in r['lvtekst']
+        ok = ok and r['landen']['knoppen'] >= 50 and '½ ★' in r['lvtekst']
         await b.close()
     print(json.dumps(r, ensure_ascii=False), 'fouten:', errs[:3]); ok = ok and not errs
     print('GESLAAGD' if ok else 'MISLUKT'); raise SystemExit(0 if ok else 1)
