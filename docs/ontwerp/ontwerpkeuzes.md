@@ -85,5 +85,13 @@ Gekozen door Jordy in een reeks prototypes (stijl B tot B6, Transfers T1 tot T3,
 - Klaar: groene strook bovenaan Club ("Jeugdcomplex klaar: nu niveau 7 …") en een bericht in Nieuws.
 - Financiën: budget en resultaat dit seizoen als grote cijfers, inkomsten (groen) en uitgaven (rood) als balken.
 
+## Stand en bekers (9/10)
+- Tegel/onderbalk Stand, tabbladen als pillen: Competitie, Beker, Europa, Prijzenkast.
+- Competitie: keuze van de competitie bovenaan. Volledige stand: #, clublogo, naam, gespeeld, laatste 5 uitslagen als bolletjes (groen W, grijs G, rood V), punten. Eigen club in goud. Gekleurd randje links per zone (groen Kampioenenbeker, blauw Europa, paars play-off, rood degradatie) met legende. Daaronder topschutters met gezichtje.
+- Beker: schema als boom (kwartfinale → halve finale → finale met de beker getekend), winnaars in wit, verliezers gedempt, jouw duel met gouden rand. Daaronder "Volgende bekerduel".
+- Europa: ligafase of groepen in dezelfde tabelstijl met de zones (1-8 naar de 1/8 finale, 9-24 play-off), plus de volgende Europese wedstrijd.
+- Prijzenkast: kast met houten planken, per soort prijs een getekende beker (goud, zilver, brons-kleur) met het aantal. Daaronder per seizoen wat je won.
+- Kampioen worden: gouden scherm "KAMPIOEN!" met de beker die in beeld springt, confetti en de trainerspunten; daarna je 3 beste spelers van het seizoen als kaarten. Tik om verder te gaan.
+
 ## Nog te ontwerpen
-Stand en bekers, Nieuw spel / carrière, Club, Scouts, Statistieken, Nieuws, zijlade Meer, liggende weergave.
+Nieuw spel / carrière, Club, Scouts, Statistieken, Nieuws, zijlade Meer, liggende weergave.
