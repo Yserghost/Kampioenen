@@ -1,0 +1,71 @@
+# Kampioenen: visuele ontwerpkeuzes (stand 3 december 2026)
+
+Gekozen door Jordy in een reeks prototypes (stijl B tot B6, Transfers T1 tot T3, Team T1, Wedstrijd W1), telkens met een cijfer op 10. Het werkende prototype staat in `prototype.html` in deze map (open het in een browser op 412 px breed; knoppen bovenaan wisselen tussen Wedstrijd, Team, Transfers en Startscherm, en tussen normale en lange namen). **Bij een verschil tussen het prototype en dit document wint dit document.**
+
+## Waar het prototype afwijkt van de keuzes
+- Team: in het prototype staat de bank in twee rijen; gekozen is een **lade** die openklapt (zie Team).
+- Team, Tactiek: in het prototype staan schuifbalken; gekozen zijn **knoppen** (zie Team).
+- Wedstrijd: in het prototype komt er een gouden GOAL!-banner; gekozen is **geen viering** (zie Wedstrijd).
+- Wedstrijd: na een gewone speeldag toont het prototype geen uitslagkaart; gekozen is een **korte uitslagkaart** (zie Wedstrijd).
+- Transfers: vergelijken, scoutsterren, waardeverloop, volglijst en de drie knoppen voor de vraagprijs staan niet in het prototype maar zijn wel gekozen.
+- Minimale lettergrootte: het prototype krimpt tot 13 px; in het spel geldt de bestaande regel van **14 px**.
+
+## Algemene stijl (startscherm 8/10)
+- Vaste kleuren, nooit clubkleuren: donkere teal/antraciet achtergrond (#0e1418, radiale gloed #24313a bovenaan), kaarten en vlakken #1b242a → #12181c, randen #2c3840, goud #f3d27a als accent (donker goud #c9a24a voor randen, #8d7639 voor lijnen), wit (#f6f1e3) voor tekst, gedempt #a9b4ba. Status: groen #2bd46b, rood #ff5a4e / #ff8a7a, oranje #ffb020, blauw #4fb3ff (alleen in balken). Clubkleur alleen in het logo.
+- Lettertype: Barlow Condensed (cursief 800 voor titels in game-stijl, 800 voor cijfers) en Barlow voor gewone tekst.
+- Game-gevoel: **schuine vormen** (afgesneden hoeken via clip-path, diagonale randen) en **dingen die overlappen** (kaart steekt uit een banner of strook).
+- Glans en beweging: weinig. Alleen kaarten van 80 of meer krijgen een glansstreep.
+- Stadionsilhouet met lichtmasten zacht op de achtergrond, achter de bovenkant van het startscherm; kopbalk en banner licht doorzichtig.
+- Onderbalk: grote iconen (26 px), gouden streep met gloed boven de actieve knop, teller op Transfers.
+- Tekst past altijd in zijn vak: krimpen tot minimaal 14 px, anders een korte naam of twee regels, **nooit afkappen met puntjes**.
+- Korte namen (Gladbach, Wolves, PSG, Kvara) alleen waar de volle naam niet past (kopbalk, kaarten, tegels, smalle kolommen). In lijsten en de stand de volle naam als die past.
+
+## Spelerskaarten
+- FC-achtige kaartvorm (SVG) met schuine schouders, diagonaal patroon in het metaal, binnenrand, vlag, clublogo, score, positie, naam en zes statistieken.
+- Soorten: brons (< 70), zilver (70-79), goud (80+), paarse kaart voor toptalent en witgouden voor legendes.
+- Avatars: halfrealistisch getekend (zachte schaduw en licht op het gezicht, glans op het haar, plooi in het shirt), geen foto's. Kapsel, baard en huidskleur volgen uit een vaste seed per speler (geen poging tot gelijkenis).
+
+## Startscherm (8/10)
+- Dunne, strakke kopbalk: klein logo, clubnaam, geld en nachtknop.
+- Wedstrijdbanner: donker met gouden rand, schuine linkeronderhoek, kaart van de speler in vorm steekt erbovenuit met label IN VORM.
+- DOORGAAN-knop onder de banner (schuin, goud).
+- Bod op een speler: strook met mini-kaart die uitsteekt, positie, score, potentieel, leeftijd, waarde, bedrag en de knoppen Aanvaarden en Weigeren.
+- Stand, punten en vorm als drie grote cijfers. Bestuur, fans en energie als balken.
+- 9 tegels in 3 kolommen (Team, Transfers, Jeugd, Trainen, Bekers, Club, Scouts, Statistieken, Nieuws) met schuin afgesneden hoek. Beeld rechtsboven, naam linksonder. Mix: spelerskaart bij Team (beste speler) en Jeugd (grootste talent), glanzend voorwerp bij de rest (contract, fluitje, beker, stadion, verrekijker, grafiek, krant).
+- Niets weghalen: scrollen is oké.
+
+## Transfers (9/10)
+- Tabbladen als pillen: Kopen, Verkopen, Huren, Vrije spelers, Biedingen (met teller).
+- Transfervenster en budget op één regel.
+- Kopen: zoekveld met sorteerknop, opgeslagen zoekopdrachten als gouden knoppen (+ Nieuw), filters die bovenaan openklappen ("Meer filters": leeftijd, score, prijs, potentieel, competitie, nationaliteit, contract, voet, met Wissen en ★ Opslaan). Actieve filters als chips met kruisje. Positie-chips voor alle 9 posities. Schakelaar "Alleen wie wil komen" standaard aan, met telling.
+- Lijst: compacte rijen met positie, rond halfrealistisch gezichtje, naam, club en leeftijd, score met groeipijl en prijs. Ongeveer 10 spelers per scherm.
+- Tik op een speler: blad schuift van onderen met grote kaart, info, statistieken en het bod.
+- In dat spelersblad ook: vergelijken met de eigen speler op die positie (per statistiek groen beter, rood slechter), scoutrapport met potentieel als sterren (grijze sterren = nog niet gescout, ruwe schatting), klein grafiekje van het waardeverloop over de laatste seizoenen, en een ster om de speler te volgen.
+- Volglijst: gevolgde spelers met een stipje als de prijs zakt of de speler vrij komt.
+- Bod: schuifbalk van 50% tot 160% van de waarde, met de kans op ja die meekleurt (rood, goud, groen). Boven het budget kan je niet versturen.
+- Verkopen: lijst van de eigen selectie met per speler een schakelaar "te koop". Vraagprijs met drie knoppen: laag (snel verkocht), marktwaarde, hoog (minder biedingen).
+- Biedingen: twee lijsten, Ontvangen (op jouw spelers) en Verstuurd (jouw biedingen), met statuslabels (wacht, ja, afgewezen).
+- Contract met de speler: helemaal automatisch. Vrije spelers en huur zonder transfersom.
+- Viering bij elke geslaagde transfer (ook huur en vrije spelers): contract-tekenen (papier met handtekening die zichzelf schrijft, fotografenflitsen, daarna de kaart van de nieuwe speler; tik om meteen verder te gaan).
+
+## Team (9/10)
+- Tabbladen: Opstelling, Selectie, Tactiek.
+- Opstelling: formatieknop, gouden knop "Beste opstelling" (geblesseerden blijven eruit) en een slotje om de opstelling vast te zetten (dan is de knop uitgeschakeld). Daaronder sterkte, energie en gekozen tactiek.
+- Veld met mini-kaarten (score, positie, naam, avatar). Speler buiten zijn positie: zijn echte positie in rood boven de kaart.
+- Wisselen: tik op een speler (licht goud op), tik op een tweede. Werkt tussen veld en bank én tussen bankspelers. Slepen blijft ook werken.
+- Energie: balkje onder elke kaart (groen, goud, rood), oranje ! bij vermoeid, rood kruis bij blessure.
+- Bank: lade die openklapt over het veld met een knop "Bank (7)"; het veld blijft groot.
+- Selectie: lijst van alle spelers gegroepeerd per linie, met positie, gezichtje, naam, leeftijd, basis/bank/blessure, energiebalk en score.
+- Tactiek: bovenaan de stijlen als snelle keuze die de rijen invullen. Daaronder drie rijen eenvoudige knoppen, geen schuifbalken: mentaliteit (verdedigend / normaal / aanvallend), tempo (rustig / normaal / snel), speelstijl of pressing. Het effect op de simulatie in cijfers eronder.
+
+## Wedstrijd (9/10)
+- Tabbladen: Live, Verslag, Speelronde.
+- Live (bij toppers, derby's en finales) als tekstverslag: scorebord met gouden rand en klok, drukbalk (goud = jij, paars = tegenstander), knoppen Start/Pauze, 1×, 2×, 4× en Naar einde, momenten schuiven binnen. Goals in goud in de lijst; geen banner of andere viering bij een goal.
+- Na een gewone gesimuleerde speeldag: korte uitslagkaart over het scherm met score, doelpuntenmakers en man van de match. Tik en je bent terug op Home.
+- Verslag: tijdlijn met goals, kaarten en wissels per ploeg, statistieken als balken, man van de match met kaart en cijfer.
+- Cijfers: lijst van hoog naar laag met gekleurde bolletjes (groen 8+, goud 6,5+, rood lager), met goals, assists en kaarten erbij.
+- Speelronde: alle uitslagen en de stand met pijltjes omhoog en omlaag.
+- DOORGAAN op Home gaat naar de wedstrijd (live bij een topper, anders de uitslagkaart), DOORGAAN na de wedstrijd gaat terug naar Home.
+
+## Nog te ontwerpen
+Stand en bekers, Jeugd en training, Nieuw spel / carrière, Club, Scouts, Statistieken, Nieuws, zijlade Meer, liggende weergave.
