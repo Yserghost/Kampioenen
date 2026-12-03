@@ -58,3 +58,22 @@ trLoans18=(function(old){ return function(v){ if(trOpen()) kScreen(v, 'loan'); e
   var me=CL[S.club], inn=me.pl.filter(function(pid){ return PL[pid].loanFrom; }), out=Object.keys(PL).filter(function(k){ return PL[k].loanFrom===S.club && PL[k].club!==S.club; });
   if(inn.length){ v.appendChild(nHead('Gehuurd', inn.length+' speler'+(inn.length>1?'s':''))); inn.forEach(function(pid){ var p=PL[pid]; v.appendChild(trfRowEl(p, 'van '+CL[p.loanFrom].n, String(p.ovr), p.optPrice?'optie '+eur(p.optPrice):'tot einde seizoen', function(){ OLD_OPEN(pid); })); }); }
   if(out.length){ v.appendChild(nHead('Uitgeleend', out.length+' speler'+(out.length>1?'s':''))); out.forEach(function(pid){ var p=PL[pid]; v.appendChild(trfRowEl(p, 'bij '+CL[p.club].n, p.ovr+upMark(p), 'terug na het seizoen', function(){ OLD_OPEN(pid); })); }); } }; })(trLoans18);
+/* ================= Versie 16, deel 2: transfers meteen afronden ================= */
+/* onderhandelingen per transferperiode: S.neg = {k: sleutel van de periode, p: {pid: {n: aantal biedingen, co: tegenbod of 0, rej: geweigerde tegenbiedingen}}} */
+var TRF_MSG={};
+function negOf(pid){ var W=winInfo(), k=W.open?W.key:(S.neg&&S.neg.k); if(!S.neg || (W.open && S.neg.k!==W.key)){ S.neg={k:W.key||'', p:{}}; TRF_MSG={}; S.sent=(S.sent||[]).filter(function(b){ return !b.k; }); } return S.neg.p[pid]||(S.neg.p[pid]={n:0, co:0, rej:0}); }
+function trfHist(){ var k=S.neg&&S.neg.k; return (S.sent||[]).filter(function(b){ return b.k ? b.k===k : (b.st==='y'||b.st==='w'); }); }
+function trfLog(p, amt, st){ negOf(p.id); (S.sent||(S.sent=[])).push({pid:p.id, amt:amt, st:st, c:p.club, k:S.neg.k, w:S.week}); }
+function trfCounterAmt(p, amt, rej){ var key=clubSit(p).k==='key', base=dealPrice(p)*(0.97+Math.random()*0.08)*(key?1.1:1)*Math.pow(1.05, rej||0); return Math.round(Math.max(amt*1.02, base)/10000)*10000; }
+function trfDone(p, amt, st){ var I=buyInfo(p), C=CL[p.club]; trfLog(p, amt, st); delete TRF_MSG[p.id]; nSheetClose(true); buyPlayer(p.id, amt, I.wage, 3); try{ if(C) S.inbox.unshift({t:p.n+' komt over van '+C.n, d:'Transfersom '+eur(amt)+'.', w:S.week}); }catch(e){} render(); }
+function trfBid(p, amt){ var N=negOf(p.id), C=CL[p.club]; if(!trOpen() || !willJoin(p) || amt>S.money) return; if(N.n>=3){ nSheetRedo(); return; } N.n++;
+  if(Math.random()<bidChance(p, amt)){ trfDone(p, amt, 'ok'); return; }
+  if(Math.random()<0.5){ N.co=trfCounterAmt(p, amt, N.rej); TRF_MSG[p.id]=null; }
+  else { trfLog(p, amt, 'n'); TRF_MSG[p.id]={t:N.n>=3?C.n+' weigert en praat niet meer over deze speler':C.n+' weigert je bod van '+eur(amt), k:'no'}; }
+  save(); nSheetRedo(); }
+function trfCounterYes(p){ var N=negOf(p.id); if(!N.co || S.money<N.co) return; var a=N.co; N.co=0; trfDone(p, a, 'cy'); }
+function trfCounterNo(p){ var N=negOf(p.id), C=CL[p.club]; if(!N.co) return; trfLog(p, N.co, 'cr'); N.rej++; N.co=0; TRF_MSG[p.id]={t:N.n>=3?C.n+' praat niet meer over deze speler':'Je weigert het tegenbod. Een volgend tegenbod ligt hoger.', k:'no'}; save(); }
+/* oude carrières: een wachtend bod wordt bij het laden meteen beslist; een aanvaard bod houdt zijn knop Tekenen tot het verloopt */
+migrate=(function(old){ return function(){ old(); if(!S.neg) S.neg={k:'', p:{}}; (S.sent||[]).forEach(function(b){ if(b.st==='w') try{ trfDecide(b); }catch(e){ b.st='n'; } }); }; })(migrate);
+trfWeek=(function(old){ return function(){ var L=S.sent||[]; S.sent=L.filter(function(b){ return !b.k; }); try{ old(); } finally{ S.sent=(S.sent||[]).concat(L.filter(function(b){ return b.k; })); } }; })(trfWeek);
+trfCount=function(){ return bidList().length+(S.sent||[]).filter(function(b){ return b.st==='y' && !b.k; }).length+folDots(); };
