@@ -76,5 +76,14 @@ Gekozen door Jordy in een reeks prototypes (stijl B tot B6, Transfers T1 tot T3,
 - Jeugd: strook met het jeugdcomplex (niveau, talenten per seizoen). Talenten als lijst: positie, ring met gezichtje, naam met TALENT-label (toptalent) en een groen label "klaar voor A-kern", leeftijd, score → potentieel, sterren (grijs zolang niet gescout), en drie knoppen: A-kern, Uitlenen (één seizoen, groeit ×1,3) en ✕ (laten gaan).
 - Nieuwe jeugdlichting: een strook "6 nieuwe talenten in je academie" en een bolletje op Jeugd. Alleen als er een toptalent bij zit, draait zijn paarse kaart om in beeld ("TOPTALENT!"), tik om verder te gaan.
 
+## Faciliteiten / Club (9/10)
+- Tegel Club op Home, tabbladen Faciliteiten en Financiën.
+- Bovenaan een getekend clubterrein (SVG): stadion, trainingsveld, jeugdacademie, medisch centrum, scoutingkantoor. Gebouwen worden groter met hun niveau. Tik op een gebouw opent het upgrade-blad.
+- Daaronder een kaart per faciliteit (2 kolommen, stadion over de volle breedte): icoon, naam, niveau (bv. 8/20), gouden balk, belangrijkste effect.
+- Upgrade-blad: per effect een balk; grijs = nu, groen stuk = wat de upgrade erbij brengt, met de waarden "nu → na" (echte formules: trainBase, youthCount en startscore/potentieel, matchInjChance en fitRecover, potRange, homeAtt/ticketInc). Prijs, bouwtijd, onderhoud, knoppen Bouwen en Later.
+- In aanbouw: een kraan op het gebouw in het terrein en op de kaart "In aanbouw: nog 5 van 8 weken" met een balk; gestreept stuk op de niveaubalk.
+- Klaar: groene strook bovenaan Club ("Jeugdcomplex klaar: nu niveau 7 …") en een bericht in Nieuws.
+- Financiën: budget en resultaat dit seizoen als grote cijfers, inkomsten (groen) en uitgaven (rood) als balken.
+
 ## Nog te ontwerpen
-Faciliteiten (Club), Stand en bekers, Nieuw spel / carrière, Club, Scouts, Statistieken, Nieuws, zijlade Meer, liggende weergave.
+Stand en bekers, Nieuw spel / carrière, Club, Scouts, Statistieken, Nieuws, zijlade Meer, liggende weergave.
