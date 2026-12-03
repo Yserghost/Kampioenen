@@ -67,5 +67,14 @@ Gekozen door Jordy in een reeks prototypes (stijl B tot B6, Transfers T1 tot T3,
 - Speelronde: alle uitslagen en de stand met pijltjes omhoog en omlaag.
 - DOORGAAN op Home gaat naar de wedstrijd (live bij een topper, anders de uitslagkaart), DOORGAAN na de wedstrijd gaat terug naar Home.
 
+## Jeugd en training (8/10)
+- Trainen en Jeugd blijven twee aparte tegels/schermen.
+- Trainen: tabbladen Training en Groei. Bovenaan een strook met het trainingscomplex (niveau en basisgroei per week, link naar Club). Knoppen "Iedereen: Rust / Licht / Normaal / Intensief / Zwaar".
+- Elke speler één regel: positie, groene ring rond het gezichtje (loopt vol naar het volgende punt, p.gp), naam, leeftijd, score → potentieel, een gekleurd label met zijn trainingsniveau, en rechts groot de verwachte groei dit seizoen (+4,6). Tik op de rij en ze klapt open: 5 knoppen Rust (blauw), Licht, Normaal (goud), Intensief (oranje), Zwaar (rood), energie per week en blessurerisico, en een link "Grafiek en uitleg".
+- Grafiek en uitleg (blad van onderen): kaart, score per seizoen als lijn met het potentieel als stippellijn, groei sinds aankomst en dit seizoen, en de opbouw van zijn groei: trainingscomplex (basis %/week), leeftijd ×, trainingsniveau ×, speeltijd × en het verwachte totaal voor de rest van het seizoen (echte formules uit mgmt.js).
+- Groei-tab: balken met wie het meest groeide dit seizoen en sinds aankomst.
+- Jeugd: strook met het jeugdcomplex (niveau, talenten per seizoen). Talenten als lijst: positie, ring met gezichtje, naam met TALENT-label (toptalent) en een groen label "klaar voor A-kern", leeftijd, score → potentieel, sterren (grijs zolang niet gescout), en drie knoppen: A-kern, Uitlenen (één seizoen, groeit ×1,3) en ✕ (laten gaan).
+- Nieuwe jeugdlichting: een strook "6 nieuwe talenten in je academie" en een bolletje op Jeugd. Alleen als er een toptalent bij zit, draait zijn paarse kaart om in beeld ("TOPTALENT!"), tik om verder te gaan.
+
 ## Nog te ontwerpen
-Stand en bekers, Jeugd en training, Nieuw spel / carrière, Club, Scouts, Statistieken, Nieuws, zijlade Meer, liggende weergave.
+Faciliteiten (Club), Stand en bekers, Nieuw spel / carrière, Club, Scouts, Statistieken, Nieuws, zijlade Meer, liggende weergave.
