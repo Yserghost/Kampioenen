@@ -4,7 +4,7 @@ import os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = ['db.js', 'dbw.js', 'dbx.js', 'dbe.js', 'db97.js', 'dbw97.js', 'dbe97.js', 'db05.js', 'dbw05.js', 'dbx05.js', 'dbe05.js', 'db14.js', 'dbw14.js', 'dbx14.js', 'dbe14.js', 'db26.js']
 JS = ['mgmt.js', 'store.js', 'kv.js', 'seed.js', 'names2.js', 'comps2.js', 'scouts.js', 'ui3.js', 'ui4.js', 'ui5.js',
-      'ui6.js', 'ui7.js', 'ui8.js', 'ui9.js', 'ui10.js', 'ui11.js', 'intl.js', 'ui12.js', 'comps3.js', 'match2.js', 'club2.js', 'world5.js', 'light.js', 'prof.js', 'europe.js', 'ui13.js', 'bids.js', 'coach5.js', 'surp6.js', 'tac7.js', 'era26.js', 'app9.js', 'pos15.js', 'fut16.js', 'coach17.js', 'style18.js', 'home18.js', 'trf18.js', 'team18.js', 'match18.js', 'tail3.js']
+      'ui6.js', 'ui7.js', 'ui8.js', 'ui9.js', 'ui10.js', 'ui11.js', 'intl.js', 'ui12.js', 'comps3.js', 'match2.js', 'club2.js', 'world5.js', 'light.js', 'prof.js', 'europe.js', 'ui13.js', 'bids.js', 'coach5.js', 'surp6.js', 'tac7.js', 'era26.js', 'app9.js', 'pos15.js', 'fut16.js', 'coach17.js', 'style18.js', 'home18.js', 'trf18.js', 'team18.js', 'match18.js', 'menu19.js', 'train19.js', 'club19.js', 'stand19.js', 'rest19.js', 'tail3.js']
 def rd(*p):
     with open(os.path.join(ROOT, *p), encoding='utf-8') as f:
         return f.read()
