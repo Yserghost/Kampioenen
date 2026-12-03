@@ -1,6 +1,6 @@
 # Kampioenen: visuele ontwerpkeuzes (stand 3 december 2026)
 
-Gekozen door Jordy in een reeks prototypes (stijl B tot B6, Transfers T1 tot T3, Team T1, Wedstrijd W1), telkens met een cijfer op 10. Het werkende prototype staat in `prototype.html` in deze map (open het in een browser op 412 px breed; knoppen bovenaan wisselen tussen Wedstrijd, Team, Transfers en Startscherm, en tussen normale en lange namen). **Bij een verschil tussen het prototype en dit document wint dit document.**
+Gekozen door Jordy in een reeks prototypes (stijl B tot B6, Transfers T1 tot T3, Team T1, Wedstrijd W1, Jeugd en training J1-J2, Faciliteiten F1, Stand S1, Nieuw spel N1), telkens met een cijfer op 10. Het werkende prototype staat in `prototype.html` in deze map (open het in een browser op 412 px breed; knoppen bovenaan wisselen tussen Nieuw spel, Startscherm, Wedstrijd, Team, Transfers, Trainen, Jeugd, Club en Stand, en tussen normale en lange namen). **Bij een verschil tussen het prototype en dit document wint dit document.**
 
 ## Waar het prototype afwijkt van de keuzes
 - Team: in het prototype staat de bank in twee rijen; gekozen is een **lade** die openklapt (zie Team).
@@ -8,6 +8,11 @@ Gekozen door Jordy in een reeks prototypes (stijl B tot B6, Transfers T1 tot T3,
 - Wedstrijd: in het prototype komt er een gouden GOAL!-banner; gekozen is **geen viering** (zie Wedstrijd).
 - Wedstrijd: na een gewone speeldag toont het prototype geen uitslagkaart; gekozen is een **korte uitslagkaart** (zie Wedstrijd).
 - Transfers: vergelijken, scoutsterren, waardeverloop, volglijst en de drie knoppen voor de vraagprijs staan niet in het prototype maar zijn wel gekozen.
+- Stand: kampioen worden toont in het prototype alleen het gouden scherm; gekozen is **daarna ook de 3 beste spelers** als kaarten.
+- Hoofdmenu: in het prototype staan stadion en knoppen; gekozen is **"Verder spelen" als grote kaart** (zie Nieuw spel).
+- Tijdperk: in het prototype kaarten onder elkaar; gekozen is een **tijdlijn** (zie Nieuw spel).
+- Club kiezen: in het prototype staan vergrendelde clubs gedempt; gekozen is **alleen vrije clubs tonen** (zie Nieuw spel).
+- Carrière starten: in het prototype alleen de persconferentie; gekozen is **persconferentie én bestuursdoelen**.
 - Minimale lettergrootte: het prototype krimpt tot 13 px; in het spel geldt de bestaande regel van **14 px**.
 
 ## Algemene stijl (startscherm 8/10)
@@ -67,5 +72,40 @@ Gekozen door Jordy in een reeks prototypes (stijl B tot B6, Transfers T1 tot T3,
 - Speelronde: alle uitslagen en de stand met pijltjes omhoog en omlaag.
 - DOORGAAN op Home gaat naar de wedstrijd (live bij een topper, anders de uitslagkaart), DOORGAAN na de wedstrijd gaat terug naar Home.
 
+## Jeugd en training (8/10)
+- Trainen en Jeugd blijven twee aparte tegels/schermen.
+- Trainen: tabbladen Training en Groei. Bovenaan een strook met het trainingscomplex (niveau en basisgroei per week, link naar Club). Knoppen "Iedereen: Rust / Licht / Normaal / Intensief / Zwaar".
+- Elke speler één regel: positie, groene ring rond het gezichtje (loopt vol naar het volgende punt, p.gp), naam, leeftijd, score → potentieel, een gekleurd label met zijn trainingsniveau, en rechts groot de verwachte groei dit seizoen (+4,6). Tik op de rij en ze klapt open: 5 knoppen Rust (blauw), Licht, Normaal (goud), Intensief (oranje), Zwaar (rood), energie per week en blessurerisico, en een link "Grafiek en uitleg".
+- Grafiek en uitleg (blad van onderen): kaart, score per seizoen als lijn met het potentieel als stippellijn, groei sinds aankomst en dit seizoen, en de opbouw van zijn groei: trainingscomplex (basis %/week), leeftijd ×, trainingsniveau ×, speeltijd × en het verwachte totaal voor de rest van het seizoen (echte formules uit mgmt.js).
+- Groei-tab: balken met wie het meest groeide dit seizoen en sinds aankomst.
+- Jeugd: strook met het jeugdcomplex (niveau, talenten per seizoen). Talenten als lijst: positie, ring met gezichtje, naam met TALENT-label (toptalent) en een groen label "klaar voor A-kern", leeftijd, score → potentieel, sterren (grijs zolang niet gescout), en drie knoppen: A-kern, Uitlenen (één seizoen, groeit ×1,3) en ✕ (laten gaan).
+- Nieuwe jeugdlichting: een strook "6 nieuwe talenten in je academie" en een bolletje op Jeugd. Alleen als er een toptalent bij zit, draait zijn paarse kaart om in beeld ("TOPTALENT!"), tik om verder te gaan.
+
+## Faciliteiten / Club (9/10)
+- Tegel Club op Home, tabbladen Faciliteiten en Financiën.
+- Bovenaan een getekend clubterrein (SVG): stadion, trainingsveld, jeugdacademie, medisch centrum, scoutingkantoor. Gebouwen worden groter met hun niveau. Tik op een gebouw opent het upgrade-blad.
+- Daaronder een kaart per faciliteit (2 kolommen, stadion over de volle breedte): icoon, naam, niveau (bv. 8/20), gouden balk, belangrijkste effect.
+- Upgrade-blad: per effect een balk; grijs = nu, groen stuk = wat de upgrade erbij brengt, met de waarden "nu → na" (echte formules: trainBase, youthCount en startscore/potentieel, matchInjChance en fitRecover, potRange, homeAtt/ticketInc). Prijs, bouwtijd, onderhoud, knoppen Bouwen en Later.
+- In aanbouw: een kraan op het gebouw in het terrein en op de kaart "In aanbouw: nog 5 van 8 weken" met een balk; gestreept stuk op de niveaubalk.
+- Klaar: groene strook bovenaan Club ("Jeugdcomplex klaar: nu niveau 7 …") en een bericht in Nieuws.
+- Financiën: budget en resultaat dit seizoen als grote cijfers, inkomsten (groen) en uitgaven (rood) als balken.
+
+## Stand en bekers (9/10)
+- Tegel/onderbalk Stand, tabbladen als pillen: Competitie, Beker, Europa, Prijzenkast.
+- Competitie: keuze van de competitie bovenaan. Volledige stand: #, clublogo, naam, gespeeld, laatste 5 uitslagen als bolletjes (groen W, grijs G, rood V), punten. Eigen club in goud. Gekleurd randje links per zone (groen Kampioenenbeker, blauw Europa, paars play-off, rood degradatie) met legende. Daaronder topschutters met gezichtje.
+- Beker: schema als boom (kwartfinale → halve finale → finale met de beker getekend), winnaars in wit, verliezers gedempt, jouw duel met gouden rand. Daaronder "Volgende bekerduel".
+- Europa: ligafase of groepen in dezelfde tabelstijl met de zones (1-8 naar de 1/8 finale, 9-24 play-off), plus de volgende Europese wedstrijd.
+- Prijzenkast: kast met houten planken, per soort prijs een getekende beker (goud, zilver, brons-kleur) met het aantal. Daaronder per seizoen wat je won.
+- Kampioen worden: gouden scherm "KAMPIOEN!" met de beker die in beeld springt, confetti en de trainerspunten; daarna je 3 beste spelers van het seizoen als kaarten. Tik om verder te gaan.
+
+## Hoofdmenu en nieuw spel (9/10)
+- Hoofdmenu: titel KAMPIOENEN in cursief goud met stadionsfeer. Bovenaan groot "Verder spelen": je laatste carrière als kaart met gouden rand (clublogo, clubnaam, seizoen, plaats, speelronde en de kaart van je beste speler) en een gouden knop SPEEL. Daaronder kleiner: Nieuw spel (goud), Carrières (aantal opgeslagen), Trainersprofiel (niveau in sterren), Instellingen. Onderaan je trainersniveau met een balk naar het volgende niveau en "nog X punten". Versienummer blijft zichtbaar.
+- Nieuw spel in 4 stappen met bolletjes bovenaan en een terugknop: tijdperk, land, club, bevestigen.
+- Tijdperk: een tijdlijn van 1997 tot nu met vier punten (1997/98, 2005/06, 2014/15, 2026/27). Tik een jaar: eronder verschijnt één zin en drie kaarten van sterren uit die tijd, met een knop Kiezen.
+- Land: raster van vlaggen met naam en aantal divisies, filter per werelddeel.
+- Club: per divisie alleen de clubs die vrij zijn (sterkte erbij). Bovenaan je niveau en punten, en een kaart "Volgende ontgrendeling: … · nog X punten". Onderaan "nog N clubs op slot".
+- Bevestigen: je club groot (logo, competitie, sterkte, tijdperk, budget), keuzeknoppen voor moeilijkheid, verrassingen (Uit/Normaal/Veel) en echte toekomstige spelers (Uit/Aan, alleen bij 1997/98, 2005/06 en 2014/15), het doel van het bestuur en een gouden START CARRIÈRE.
+- Start: eerst een korte persconferentie ("Nieuwe trainer voor …", microfoons, flitsen, één zin), daarna een scherm met de bestuursdoelen voor het seizoen, dan Home. Tik om door te gaan.
+
 ## Nog te ontwerpen
-Stand en bekers, Jeugd en training, Nieuw spel / carrière, Club, Scouts, Statistieken, Nieuws, zijlade Meer, liggende weergave.
+Scouts, Statistieken, Nieuws, Interlands/bondscoach, zijlade Meer, Instellingen, liggende weergave: zelfde stijl toepassen (kaarten, schuine vormen, goud, tekst past), geen aparte keuzes.

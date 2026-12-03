@@ -83,7 +83,7 @@ h1{font:800 clamp(32px,6vw,48px)/1.02 'Barlow Condensed',sans-serif;margin:26px 
 .nav a.on{color:#f3d27a}
 .ph{position:relative}
 .bgst{position:absolute;left:0;right:0;top:0;height:300px;z-index:0;pointer-events:none}
-.ph>*:not(.bgst):not(.shade):not(.sheet):not(.cel){position:relative;z-index:1}
+.ph>*:not(.bgst):not(.shade):not(.sheet):not(.cel):not(.rev):not(.gb):not(.champ):not(.prs){position:relative;z-index:1}
 .scr>.bgst{position:absolute}
 .tb{background:rgba(18,26,31,.55)}
 .nav2{display:grid;grid-template-columns:repeat(5,1fr);margin-top:14px;background:linear-gradient(180deg,#121a1f,#070a0c);border-top:1px solid #2c3840;height:62px}
@@ -143,7 +143,8 @@ h1{font:800 clamp(32px,6vw,48px)/1.02 'Barlow Condensed',sans-serif;margin:26px 
 .shade{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:4}
 .shade.open{opacity:1;pointer-events:auto}
 .sheet{position:absolute;left:0;right:0;bottom:62px;max-height:calc(100% - 110px);overflow-y:auto;transform:translateY(115%);transition:transform .25s cubic-bezier(.2,.8,.2,1);background:linear-gradient(180deg,#1d2830,#10171b);border-top:2px solid #c9a24a;border-radius:18px 18px 0 0;padding:8px 16px 16px;z-index:5}
-.sheet.open{transform:none}
+.sheet.open{transform:none;visibility:visible;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.sheet:not(.open){visibility:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}
 .sheet .grab{width:44px;height:5px;border-radius:3px;background:#3a4a54;margin:0 auto 10px}
 .sheet .x{position:absolute;right:10px;top:8px;width:36px;height:36px;border-radius:50%;border:1px solid #3a4a54;background:#151d22;color:#f6f1e3;cursor:pointer;display:grid;place-items:center}
 .shd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
@@ -304,6 +305,220 @@ h1{font:800 clamp(32px,6vw,48px)/1.02 'Barlow Condensed',sans-serif;margin:26px 
 .mv div.me{background:rgba(243,210,122,.14);color:#f3d27a}
 .mv .up{color:#2bd46b;font-weight:800}.mv .dn{color:#ff8a7a;font-weight:800}
 .dgo{display:flex;align-items:center;justify-content:center;gap:6px;margin:16px 14px 0;height:52px;border:0;width:calc(100% - 28px);font:italic 800 24px 'Barlow Condensed';color:#2b1e05;background:linear-gradient(180deg,#f9e08f,#d6a538);clip-path:polygon(3% 0,100% 0,97% 100%,0 100%);cursor:pointer}
+.fac{margin:12px 14px 0;display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(18,26,31,.85);border-left:3px solid #f3d27a;font:600 14px Barlow}
+.fac b{color:#f3d27a;font:800 16px 'Barlow Condensed'}
+.fac .lk{margin-left:auto;color:#f3d27a;font:700 13px Barlow;white-space:nowrap;cursor:pointer}
+.all{display:flex;gap:4px;padding:10px 14px 0;align-items:center}
+.all span{font:700 13px Barlow;color:#a9b4ba;margin-right:4px;white-space:nowrap}
+.all button{flex:1;min-height:40px;border-radius:8px;border:1px solid #3a4a54;background:#1b242a;color:#f6f1e3;font:800 14px 'Barlow Condensed';cursor:pointer;padding:0 2px}
+.trw{margin:8px 14px 0;padding:8px 10px 10px 8px;background:linear-gradient(95deg,#1b242a,#12181c);clip-path:polygon(0 0,100% 0,100% 100%,1.8% 100%)}
+.rg{position:relative;display:block;flex:none}.rg svg{position:absolute;inset:0;width:100%;height:100%}.rg .rf{position:absolute;inset:5px;border-radius:50%;overflow:hidden;background:#26343d}.rg .rf svg{position:static;display:block;width:100%;height:100%}
+.trw .t1{display:grid;grid-template-columns:32px 44px minmax(0,1fr) auto;gap:8px;align-items:center;cursor:pointer}
+.trw .ps{font:800 14px 'Barlow Condensed';color:#2b1e05;background:#f3d27a;border-radius:6px;text-align:center;padding:2px 0}
+.trw .av{width:38px;height:38px;border-radius:50%;overflow:hidden;background:#26343d}
+.trw .av svg{display:block;width:100%;height:100%}
+.trw .nm b{display:block;font:800 17px/1.1 'Barlow Condensed'}
+.trw .nm small{display:block;font:600 13px Barlow;color:#a9b4ba;white-space:nowrap}
+.trw .nm small em{font-style:normal;color:#f3d27a}
+.trw .gp{height:5px;border-radius:3px;background:#24313a;margin-top:4px;overflow:hidden}
+.trw .gp i{display:block;height:100%;background:#f3d27a}
+.trw .ex{text-align:right;font:800 22px/1 'Barlow Condensed';color:#2bd46b}
+.trw .ex small{display:block;font:600 12px Barlow;color:#a9b4ba}
+.lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}
+.lv button{min-height:36px;border-radius:7px;border:1px solid #33424b;background:#151d22;color:#a9b4ba;font:700 13px Barlow;cursor:pointer;padding:0}
+.lv button.on{color:#10161a;font-weight:800;border-color:transparent}
+.lvr{display:flex;justify-content:space-between;margin-top:5px;font:600 12px Barlow;color:#a9b4ba}
+.lvr .rk{color:#ff8a7a}
+.gch{width:100%;height:150px;display:block;margin-top:10px}
+.fx{display:grid;gap:4px;margin-top:10px;font:600 14px Barlow}
+.fx div{display:flex;justify-content:space-between;padding:5px 8px;background:#121a1f}
+.fx b{font:800 16px 'Barlow Condensed';color:#f3d27a}
+.fx .tot{background:#1d3a2a;border:1px solid #2bd46b}.fx .tot b{color:#2bd46b}
+.gbar{display:grid;grid-template-columns:minmax(0,96px) minmax(0,1fr) 40px;gap:8px;align-items:center;padding:4px 16px;font:700 14px Barlow}
+.gbar i{height:14px;border-radius:3px;background:linear-gradient(90deg,#2bd46b,#7ff0a8)}
+.gbar b{font:800 17px 'Barlow Condensed';color:#2bd46b;text-align:right}
+.ygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 14px 0;justify-items:center}
+.yrw{display:grid;grid-template-columns:32px 42px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 10px 6px 6px;background:linear-gradient(95deg,#1b242a,#12181c);clip-path:polygon(0 0,100% 0,100% 100%,2.5% 100%);min-height:60px}
+.yrw .ps{font:800 14px 'Barlow Condensed';color:#2b1e05;background:#f3d27a;border-radius:6px;text-align:center;padding:2px 0}
+.yrw .nm b{display:block;font:800 17px/1.1 'Barlow Condensed'}.yrw .nm small{display:block;font:600 13px Barlow;color:#a9b4ba}.yrw .nm small em{font-style:normal;color:#f3d27a}
+.yrw .st{font-size:14px;letter-spacing:1px;color:#f3d27a}.yrw .st.g{color:#5b6a74}
+.yrw .yb{display:flex;gap:4px}.yrw .yb button{min-height:40px;border-radius:8px;font:800 14px Barlow;cursor:pointer;padding:0 10px}.yrw .yb .p{border:0;background:linear-gradient(180deg,#f9e08f,#d6a538);color:#2b1e05}.yrw .yb .x{border:1px solid #3a4a54;background:#151d22;color:#a9b4ba}
+.yrw.done{opacity:.45}
+.tt2{font:800 11px Barlow;background:#6e4df0;color:#fff;border-radius:5px;padding:1px 5px;vertical-align:2px}
+.toast{margin:10px 14px 0;padding:9px 10px;border-radius:10px;background:linear-gradient(95deg,#2a1f4a,#12181c);border:1px solid #6e4df0;font:700 14px Barlow;display:flex;gap:8px;align-items:center}
+.yc{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
+.yc .st{font-size:15px;letter-spacing:1px;color:#f3d27a;line-height:1}
+.yc .st.g{color:#5b6a74}
+.yc .yb{display:flex;gap:4px;width:100%}
+.yc .yb button{flex:1;min-height:34px;border-radius:7px;font:800 13px Barlow;cursor:pointer;padding:0}
+.yc .yb .p{border:0;background:linear-gradient(180deg,#f9e08f,#d6a538);color:#2b1e05}
+.yc .yb .x{border:1px solid #3a4a54;background:#151d22;color:#a9b4ba}
+.yc.done{opacity:.4}
+.rev{position:absolute;inset:0;z-index:9;background:radial-gradient(70% 55% at 50% 45%,rgba(58,38,130,.96),rgba(4,6,8,.98));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;opacity:0;pointer-events:none;transition:opacity .25s;cursor:pointer}
+.rev.open{opacity:1;pointer-events:auto}
+.rev h2{margin:0;font:italic 800 32px/1 'Barlow Condensed';color:#c9b6ff;letter-spacing:.04em}
+.rev .rc{display:flex;gap:8px}
+.rev .rc>div{opacity:0;transform:rotateY(90deg)}
+.rev.open .rc>div{animation:flip .5s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes flip{to{opacity:1;transform:none}}
+.rev small{font:600 13px Barlow;color:#a9b4ba}
+@media(prefers-reduced-motion:reduce){.rev.open .rc>div{animation:none;opacity:1;transform:none}}
+.illw{position:relative;margin:10px 14px 0;border-radius:12px;overflow:hidden;background:radial-gradient(90% 80% at 50% 30%,#1d2a31,#0b1013);border:1px solid #2c3840}
+.illo{display:block;width:100%;height:auto}
+.ilh{position:absolute;right:10px;top:8px;font:700 12px Barlow;color:#a9b4ba}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 14px 0}
+.fcd{padding:10px;background:linear-gradient(155deg,#26343d,#121a1f);border:1px solid #33424b;clip-path:polygon(0 0,100% 0,100% 82%,90% 100%,0 100%);cursor:pointer}
+.fcd.sel{border-color:#f3d27a}
+.fcd:last-child{grid-column:1/-1}
+.fh{display:flex;align-items:center;gap:6px}
+.fh .ms{color:#f3d27a;font-size:22px}
+.fh b{flex:1;font:800 16px/1.1 'Barlow Condensed'}
+.fl{margin-top:3px;font:800 13px Barlow;color:#f3d27a;white-space:nowrap}
+.fbar{position:relative;height:7px;border-radius:4px;background:#24313a;margin-top:8px;overflow:hidden}
+.fbar i{position:absolute;left:0;top:0;bottom:0;background:#f3d27a}
+.fbar em{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,#f3d27a 0 3px,transparent 3px 6px)}
+.fe{margin-top:6px;font:600 13px/1.3 Barlow;color:#c7d0d5}
+.fbd{margin-top:6px;font:700 12px Barlow;color:#f3d27a;display:grid;grid-template-columns:auto 1fr;gap:4px;align-items:center}
+.fbd i{grid-column:1/-1;height:5px;border-radius:3px;background:#24313a;overflow:hidden}.fbd i em{display:block;height:100%;background:#f3d27a}
+.cmp{display:grid;gap:5px;margin-top:12px}
+.cmp>div{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:6px;align-items:center;padding:7px 8px;background:#121a1f;font:600 14px/1.3 Barlow}
+.cmp>div b{color:#2bd46b;font-weight:700}
+.cmp .hd{background:none;padding:0 8px;font:700 12px Barlow;color:#a9b4ba}
+.plain{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:10px;border-radius:10px;background:rgba(43,212,107,.08);border:1px solid rgba(43,212,107,.4);font:600 14px/1.4 Barlow}
+.fin{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px 0}
+.fin .big{padding:10px;background:linear-gradient(180deg,#1b242a,#12181c);border:1px solid #2c3840}
+.fin small{display:block;font:600 13px Barlow;color:#a9b4ba}.fin b{font:800 28px/1 'Barlow Condensed';color:#f3d27a}
+.trw .t1 .lvp{display:inline-block;margin-top:3px;padding:1px 8px;border-radius:999px;font:800 12px Barlow;color:#10161a}
+.trw .more2{display:block;margin-top:8px;text-align:right;font:700 13px Barlow;color:#f3d27a;cursor:pointer}
+.trw.open{border:1px solid #c9a24a}
+.yrw{grid-template-columns:32px 42px minmax(0,1fr)!important}
+.yrw .yb{grid-column:1/-1;display:grid!important;grid-template-columns:1fr 1fr 44px;gap:6px}
+.yrw .yb .u{border:1px solid #4fb3ff;background:#151d22;color:#4fb3ff}
+.ready{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:5px;background:rgba(43,212,107,.16);border:1px solid #2bd46b;color:#2bd46b;font:800 11px Barlow;vertical-align:2px}
+.lsel{display:flex;gap:6px;padding:10px 14px 0}
+.lsel span{flex:1;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:10px;background:#1b242a;border:1px solid #3a4a54;font:700 15px Barlow;min-height:42px}
+.stbl{margin:10px 14px 0}
+.sth,.str{display:grid;grid-template-columns:22px 24px minmax(0,1fr) 22px 44px 34px;gap:6px;align-items:center;padding:0 8px}
+.sth{font:700 12px Barlow;color:#a9b4ba;padding-bottom:4px}
+.sth span:nth-child(n+4),.str span:nth-child(n+4){text-align:right}
+.str{min-height:40px;background:linear-gradient(95deg,#1b242a,#12181c);margin-top:3px;font:600 14px Barlow;border-left:4px solid transparent}
+.str b{font:800 16px 'Barlow Condensed'}
+.str .pt{font:800 18px 'Barlow Condensed';color:#f6f1e3}
+.str.me{background:linear-gradient(95deg,#3a3221,#161a1c);color:#f3d27a}
+.str.me .pt{color:#f3d27a}
+.str .fm{display:flex;gap:2px;justify-content:flex-end}
+.str .fm i{width:7px;height:7px;border-radius:50%}
+.zone{display:flex;gap:10px;flex-wrap:wrap;padding:8px 16px 0;font:600 12px Barlow;color:#a9b4ba}
+.zone i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.tsc{display:grid;gap:4px;padding:6px 14px 0}
+.tsc div{display:grid;grid-template-columns:22px 32px minmax(0,1fr) 30px;gap:8px;align-items:center;padding:4px 8px;background:#1b242a;font:600 14px Barlow}
+.tsc .av{width:32px;height:32px;border-radius:50%;overflow:hidden;background:#26343d}.tsc .av svg{display:block;width:100%;height:100%}
+.tsc b{text-align:right;font:800 18px 'Barlow Condensed';color:#f3d27a}
+.brk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 14px 0;align-items:center}
+.brk .col{display:grid;gap:8px}
+.brk .rd{font:italic 800 13px 'Barlow Condensed';color:#f3d27a;text-align:center;margin-bottom:-2px}
+.mt{background:linear-gradient(95deg,#1b242a,#12181c);border:1px solid #2c3840;font:600 13px Barlow}
+.mt div{display:flex;justify-content:space-between;gap:4px;padding:4px 6px}
+.mt div+div{border-top:1px solid #24313a}
+.mt .w{color:#f6f1e3;font-weight:800}.mt .l{color:#7d8a92}
+.mt.me{border-color:#c9a24a}
+.mt span:first-child{white-space:nowrap;overflow:hidden}
+.nxt{margin:12px 14px 0;padding:10px 12px;background:linear-gradient(95deg,#3a3221,#161a1c);border:1px solid #8d7639;font:700 14px Barlow}
+.nxt b{display:block;font:italic 800 16px 'Barlow Condensed';color:#f3d27a}
+.shelf{position:relative;margin:12px 14px 0;padding:14px 8px 0;border-radius:10px;background:linear-gradient(180deg,#1d2830,#121a1f);border:1px solid #2c3840}
+.shelf .row{display:flex;justify-content:space-around;align-items:flex-end;padding:0 4px;min-height:96px;border-bottom:8px solid #5a3f22;box-shadow:0 6px 0 #3a2914;margin-bottom:22px}
+.tro{display:flex;flex-direction:column;align-items:center;gap:2px;font:700 12px Barlow;color:#c7d0d5;text-align:center;cursor:pointer}
+.tro b{font:800 15px 'Barlow Condensed';color:#f3d27a}
+.hst{display:grid;gap:4px;padding:6px 14px 0}
+.hst div{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:8px;padding:6px 8px;background:#1b242a;font:600 14px Barlow;align-items:center}
+.hst b{font:800 15px 'Barlow Condensed';color:#a9b4ba}
+.hst span:last-child{color:#f3d27a;font:800 14px Barlow;white-space:nowrap}
+.champ{position:absolute;inset:0;z-index:9;background:radial-gradient(70% 55% at 50% 42%,rgba(120,90,20,.96),rgba(4,6,8,.98));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .25s;cursor:pointer;overflow:hidden}
+.champ.open{opacity:1;pointer-events:auto}
+.champ h2{margin:0;font:italic 800 46px/1 'Barlow Condensed';color:#f3d27a;letter-spacing:.04em;text-shadow:0 0 24px rgba(243,210,122,.7)}
+.champ .cup{transform:scale(.4);opacity:0}
+.champ.open .cup{animation:cup .7s .2s cubic-bezier(.2,.9,.3,1.3) forwards}
+@keyframes cup{to{transform:none;opacity:1}}
+.champ .cf{position:absolute;top:-20px;width:8px;height:14px;opacity:.9}
+.champ.open .cf{animation:fall 2.6s linear infinite}
+@keyframes fall{to{transform:translateY(900px) rotate(540deg)}}
+.champ small{font:600 14px Barlow;color:#e6ecef}
+@media(prefers-reduced-motion:reduce){.champ.open .cup{animation:none;transform:none;opacity:1}.champ.open .cf{animation:none;display:none}}
+.fbars{display:grid;gap:12px;margin-top:14px}
+.fbl{display:flex;justify-content:space-between;gap:8px;font:600 14px Barlow}
+.fbl b{font:800 15px 'Barlow Condensed';white-space:nowrap}.fbl em{font-style:normal;color:#2bd46b}
+.fbb{display:flex;height:12px;border-radius:6px;background:#24313a;overflow:hidden;margin-top:5px}
+.fbb i{background:#7f8a94}.fbb i.g{background:#2bd46b}
+.mm{position:relative;min-height:100%;display:flex;flex-direction:column}
+.mmh{position:relative;height:300px;overflow:hidden}
+.mmh svg{position:absolute;inset:0;width:100%;height:100%}
+.mmh h1{position:absolute;left:0;right:0;bottom:22px;margin:0;text-align:center;font:italic 800 48px/1 'Barlow Condensed';letter-spacing:.06em;color:#f3d27a;text-shadow:0 0 24px rgba(243,210,122,.45),0 3px 0 #6b4f12}
+.mmh small{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:600 12px Barlow;color:#a9b4ba}
+.cont{margin:0 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;background:linear-gradient(105deg,rgba(31,43,51,.95),rgba(16,23,27,.95));clip-path:polygon(0 0,100% 0,100% 100%,4% 100%);box-shadow:inset 0 0 0 2px #c9a24a;cursor:pointer}
+.cont b{display:block;font:800 20px/1.1 'Barlow Condensed'}
+.cont small{display:block;font:600 13px Barlow;color:#c7d0d5}
+.cont .go2{padding:10px 14px;font:italic 800 18px 'Barlow Condensed';color:#2b1e05;background:linear-gradient(180deg,#f9e08f,#d6a538);clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);white-space:nowrap}
+.mbt{display:grid;gap:8px;padding:12px 14px 0}
+.mbt button{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 14px;border:1px solid #33424b;background:linear-gradient(155deg,#26343d,#121a1f);color:#f6f1e3;font:italic 800 20px 'Barlow Condensed';cursor:pointer;clip-path:polygon(0 0,100% 0,100% 72%,95% 100%,0 100%);text-align:left}
+.mbt button .ms{color:#f3d27a;font-size:26px}
+.mbt button small{margin-left:auto;font:600 13px Barlow;font-style:normal;color:#a9b4ba}
+.mbt button.pri{background:linear-gradient(180deg,#f9e08f,#d6a538);color:#2b1e05;border:0}.mbt button.pri .ms{color:#2b1e05}
+.prof{margin:12px 14px 0;padding:10px 12px;background:#121a1f;border:1px solid #2c3840;font:600 13px Barlow;display:grid;gap:5px}
+.prof .r{display:flex;justify-content:space-between;align-items:center}
+.prof b{font:800 16px 'Barlow Condensed'}
+.prof .stars{color:#f3d27a;font-size:16px;letter-spacing:1px}
+.prof i{display:block;height:6px;border-radius:3px;background:#24313a;overflow:hidden}.prof i em{display:block;height:100%;background:#f3d27a}
+.ver{text-align:center;padding:10px 0 14px;font:600 12px Barlow;color:#5b6a74}
+.stp{display:flex;align-items:center;gap:6px;padding:10px 14px 0}
+.stp .bk{width:40px;height:40px;border-radius:50%;border:1px solid #3a4a54;background:#151d22;color:#f6f1e3;display:grid;place-items:center;cursor:pointer;flex:none}
+.stp .dots{flex:1;display:flex;gap:5px}
+.stp .dots i{flex:1;height:5px;border-radius:3px;background:#24313a}.stp .dots i.on{background:#f3d27a}
+.stt2{padding:12px 16px 0;font:italic 800 28px/1 'Barlow Condensed'}
+.stt2 small{display:block;margin-top:4px;font:600 14px Barlow;font-style:normal;color:#a9b4ba}
+.era{position:relative;margin:10px 14px 0;height:112px;overflow:hidden;cursor:pointer;clip-path:polygon(0 0,100% 0,100% 78%,94% 100%,0 100%);border:1px solid #33424b}
+.era .bgp{position:absolute;inset:0}
+.era .yr{position:absolute;left:14px;top:10px;font:italic 800 42px/1 'Barlow Condensed';color:#fff;text-shadow:0 2px 8px #000}
+.era .ds{position:absolute;left:14px;bottom:10px;right:150px;font:600 13px/1.35 Barlow;color:#e6ecef;text-shadow:0 1px 4px #000}
+.era .cds{position:absolute;right:6px;top:8px;display:flex}
+.era .cds>*{margin-left:-14px}
+.era .nw{position:absolute;right:10px;bottom:8px;font:800 11px Barlow;background:#2bd46b;color:#04220f;padding:1px 6px;border-radius:5px}
+.ctg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 14px 0}
+.ct{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;background:linear-gradient(155deg,#26343d,#121a1f);border:1px solid #33424b;cursor:pointer;font:700 13px Barlow;text-align:center}
+.ct.on{border-color:#f3d27a}
+.ct svg{width:46px;height:30px;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.ct small{font:600 12px Barlow;color:#a9b4ba}
+.lvs{margin:10px 14px 0;padding:8px 12px;background:#121a1f;border-left:3px solid #f3d27a;font:600 13px Barlow;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.lvs b{color:#f3d27a;font:800 15px 'Barlow Condensed'}
+.clr{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 14px 0;padding:8px 10px;background:linear-gradient(95deg,#1b242a,#12181c);clip-path:polygon(0 0,100% 0,100% 100%,2% 100%);min-height:54px;cursor:pointer}
+.clr b{display:block;font:800 17px/1.1 'Barlow Condensed'}
+.clr small{display:block;font:600 13px Barlow;color:#a9b4ba}
+.clr .ok3{font:800 13px Barlow;color:#2bd46b;white-space:nowrap}
+.clr .lk2{text-align:right;font:700 12px/1.3 Barlow;color:#a9b4ba;white-space:nowrap}
+.clr .lk2 .stars{color:#f3d27a;font-size:13px}
+.clr.locked{opacity:.55}
+.clr.sel{box-shadow:inset 0 0 0 2px #f3d27a}
+.dv{padding:12px 16px 2px;font:italic 800 16px 'Barlow Condensed';color:#f3d27a}
+.cfm{margin:12px 14px 0;padding:14px;display:flex;gap:14px;align-items:center;background:linear-gradient(105deg,rgba(31,43,51,.95),rgba(16,23,27,.95));box-shadow:inset 0 0 0 2px #c9a24a;clip-path:polygon(0 0,100% 0,100% 100%,4% 100%)}
+.cfm b{display:block;font:800 26px/1 'Barlow Condensed'}
+.cfm small{display:block;font:600 13px/1.5 Barlow;color:#c7d0d5}
+.opt3{padding:12px 16px 0}
+.opt3 label{display:block;font:700 14px Barlow;margin-bottom:6px}
+.opt3 label small{font:500 12px Barlow;color:#a9b4ba;margin-left:6px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.seg button{min-height:42px;border-radius:9px;border:1px solid #3a4a54;background:#1b242a;color:#f6f1e3;font:800 15px 'Barlow Condensed';cursor:pointer}
+.seg button.on{background:#f3d27a;color:#2b1e05;border-color:#f3d27a}
+.goals{margin:12px 14px 0;padding:10px 12px;background:#121a1f;border:1px solid #2c3840;font:600 14px/1.6 Barlow}
+.goals b{display:block;font:italic 800 15px 'Barlow Condensed';color:#f3d27a}
+.prs{position:absolute;inset:0;z-index:9;background:radial-gradient(70% 55% at 50% 40%,rgba(31,43,51,.97),rgba(4,6,8,.99));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;opacity:0;pointer-events:none;transition:opacity .25s;cursor:pointer;overflow:hidden}
+.prs.open{opacity:1;pointer-events:auto}
+.prs h2{margin:0;font:italic 800 30px/1.05 'Barlow Condensed';color:#f3d27a;text-align:center}
+.prs .desk{width:250px;height:16px;border-radius:4px;background:#3a4a54;box-shadow:0 6px 0 #1b242a}
+.prs .mics{display:flex;gap:30px;margin-bottom:-12px}
+.prs .mics i{width:6px;height:30px;background:#5b6a74;border-radius:3px;position:relative}
+.prs .mics i::before{content:'';position:absolute;left:-5px;top:-12px;width:16px;height:16px;border-radius:50%;background:#2c3840;border:2px solid #7f8a94}
+.prs .fl2{position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;opacity:0;box-shadow:0 0 30px 14px rgba(255,255,255,.7)}
+.prs.open .fl2{animation:flash 1.8s ease-out infinite}
+.prs small{font:600 14px Barlow;color:#e6ecef;text-align:center;max-width:280px}
 /* questions */
 .q{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
 .qh{display:flex;gap:12px;align-items:baseline}
@@ -340,17 +555,17 @@ h1{font:800 clamp(32px,6vw,48px)/1.02 'Barlow Condensed',sans-serif;margin:26px 
 <body>
 <div class="wrap">
 <h1>Kampioenen ontwerp: prototype</h1>
-<p class="lead">Werkend prototype van de nieuwe stijl: Wedstrijd, Team, Transfers en Startscherm (knoppen bovenaan). Bij een verschil met <b>ontwerpkeuzes.md</b> wint dat document. Alle namen en cijfers zijn voorbeelden.</p></p>
+<p class="lead">Werkend prototype van de nieuwe stijl voor alle schermen (knoppen bovenaan). Bij een verschil met <b>ontwerpkeuzes.md</b> wint dat document. Alle namen en cijfers zijn voorbeelden.</p>
 <div class="top">
-<div><div class="tgl" id="tgl"><button type="button" data-v="3" aria-pressed="true">Wedstrijd</button><button type="button" data-v="2" aria-pressed="false">Team</button><button type="button" data-v="1" aria-pressed="false">Transfers</button><button type="button" data-v="0" aria-pressed="false">Startscherm</button><button type="button" data-l="0" aria-pressed="true">Normale namen</button><button type="button" data-l="1" aria-pressed="false">Lange namen</button></div><div class="ph" id="phone"></div></div>
+<div><div class="tgl" id="tgl"><button type="button" data-v="8" aria-pressed="true">Nieuw spel</button><button type="button" data-v="0" aria-pressed="false">Startscherm</button><button type="button" data-v="3" aria-pressed="false">Wedstrijd</button><button type="button" data-v="2" aria-pressed="false">Team</button><button type="button" data-v="1" aria-pressed="false">Transfers</button><button type="button" data-v="4" aria-pressed="false">Trainen</button><button type="button" data-v="5" aria-pressed="false">Jeugd</button><button type="button" data-v="6" aria-pressed="false">Club</button><button type="button" data-v="7" aria-pressed="false">Stand</button><button type="button" data-l="0" aria-pressed="true">Normale namen</button><button type="button" data-l="1" aria-pressed="false">Lange namen</button></div><div class="ph" id="phone"></div></div>
 <div class="notes">
 <h3>Probeer dit in het scherm</h3><ol>
-<li><b>Live:</b> tik op Start. De klok loopt, momenten schuiven binnen en bij een goal komt er een gouden GOAL!-banner. Kies 1×, 2× of 4×, of spring naar het einde.</li>
-<li><b>Drukbalk:</b> onder het scorebord toont een balk wie op dat moment druk zet (goud = jij, paars = tegenstander).</li>
-<li><b>Verslag:</b> tijdlijn met goals, kaarten en wissels links en rechts, statistieken als balken, man van de match met zijn kaart en de cijfers van al je spelers.</li>
-<li><b>Speelronde:</b> alle uitslagen van de ronde en de stand met pijltjes omhoog en omlaag.</li>
-<li><b>DOORGAAN</b> brengt je terug naar Home. Op Home brengt DOORGAAN je naar de wedstrijd.</li>
-<li><b>Tactiek</b> (Team) heeft nu je keuze: stijlen bovenaan plus eenvoudige knoppen. Dat zit in het ontwerpdocument.</ol></div>
+<li><b>Hoofdmenu:</b> stadion bij nacht, "Verder spelen" met je laatste carrière, knoppen, en je trainersniveau met een balk naar het volgende niveau.</li>
+<li><b>Nieuw spel:</b> 4 stappen met bolletjes bovenaan en een terugknop.</li>
+<li><b>1. Tijdperk:</b> vier kaarten met het jaartal, één zin en sterren van die tijd.</li>
+<li><b>2. Land:</b> vlaggen met het aantal divisies.</li>
+<li><b>3. Club:</b> per divisie. Vrije clubs met ✓, vergrendelde gedempt met slotje, niveau in sterren en "nog X punten". Tik op een vergrendelde: hij schudt nee.</li>
+<li><b>4. Bevestigen:</b> je club, moeilijkheid, verrassingen, echte toekomstige spelers (bij de oude tijdperken), het doel van het bestuur en START CARRIÈRE.</ol></div>
 </div>
 </div>
 <main class="wrap" id="qs"></main>
@@ -416,7 +631,7 @@ const fitAll=(root)=>{root.querySelectorAll('.fit').forEach(e=>{e.style.fontSize
 const NAMES=[{club:'CLUB BRUGGE',s:'CLB',opp:'Anderlecht',os:'RSC',pl:'TZOLIS',buyer:'Atalanta',tm:'VANAKEN',tal:'DIAKHON'},{club:'GLADBACH',s:'BMG',opp:'Wolves',os:'WOL',pl:'KVARA',buyer:'PSG',tm:'SCHWEINI',tal:'OXLADE'}];
 const tile=(lbl,im,bd)=>`<div class="tl" role="button" tabindex="0">${bd?`<span class="bd">${bd}</span>`:''}<div class="im">${im}</div><div class="lb fit">${lbl}</div></div>`;
 const cardTile=o=>`<div style="position:absolute;right:6px;top:0">${card(Object.assign({w:44},o))}</div>`;
-let LONG=0,VIEW=3;
+let LONG=0,VIEW=8;
 const STAD=`<svg class="bgst" viewBox="0 0 400 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><linearGradient id="bgf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1418" stop-opacity="0"/><stop offset="1" stop-color="#0e1418"/></linearGradient></defs><path d="M-20 150 Q200 70 420 150 L420 300 L-20 300Z" fill="#223440"/><path d="M-20 150 Q200 70 420 150 Q200 110 -20 150Z" fill="#3a5464"/>${Array.from({length:60},(_,i)=>`<circle cx="${(i*7.3)%400}" cy="${150-Math.sin(((i*7.3)%400)/400*Math.PI)*58+8+(i%3)*5}" r="2.4" fill="#3d5868"/>`).join('')}${[34,366].map(x=>`<rect x="${x-2}" y="20" width="4" height="110" fill="#2e4452"/><rect x="${x-14}" y="14" width="28" height="10" rx="2" fill="#e8e2c8"/><circle cx="${x}" cy="18" r="46" fill="#f3d27a" opacity=".12"/>`).join('')}<rect width="400" height="300" fill="url(#bgf)"/></svg>`;
 const nav2=(on)=>`<nav class="nav2">${[['home','Home'],['groups','Team'],['swap_horiz','Transfers'],['leaderboard','Stand'],['menu','Meer']].map((x,i)=>`<a href="#" class="${i===on?'on':''}"><span class="ms">${x[0]}</span>${x[1]}${i===2&&on!==2?'<i>2</i>':''}</a>`).join('')}</nav>`;
 function homeHTML(L){const N=NAMES[L];return `${STAD}<div class="sb"><span>21:04</span><span>5G 82%</span></div>
@@ -536,10 +751,174 @@ function wedBody(N){
 function wedHTML(L){const N=NAMES[L];return `<div class="sb"><span>21:30</span><span>5G 79%</span></div>
 <div class="tb">${crest(22,'#0a5bd6',N.s)}<div class="nm fit">WEDSTRIJD</div><span class="pill"><span class="ms" style="font-size:16px">payments</span>€23 mln</span><span class="rb"><span class="ms" style="font-size:18px">dark_mode</span></span></div>
 <div class="tt">${['Live','Verslag','Speelronde'].map((x,i)=>`<span data-wt="${i}" class="${WT===i?'on':''}">${x}</span>`).join('')}</div>${wedBody(N)}<div style="height:16px"></div>`;}
+let JT=0,TRS=-1,COMPLEX=8,YCX=6;
+const TRL=[['Rust',.3,8,0,'#4fb3ff'],['Licht',.65,4,0,'#7fd8c0'],['Normaal',1,0,0,'#f3d27a'],['Intensief',1.45,-4,1.2,'#ffb020'],['Zwaar',1.9,-9,3,'#ff5a4e']];
+const POT=[77,79,75,80,80,79,81,78,86,79,82,74,82,78,79,80,88,85];
+const GP=[.2,.6,.1,.45,.8,.05,.5,.3,.7,.35,.55,.25,.9,.4,.6,.2,.75,.65];
+const GROWN=[0,2,0,1,3,0,2,1,3,1,2,0,4,2,3,1,6,4];
+const HIST=[[78,77,76,76],[68,70,71,73],[75,75,74,74],[70,72,73,75],[64,67,69,72],[80,80,79,79],[72,74,76,77],[71,72,73,74],[74,77,79,82],[72,74,75,76],[69,71,73,75],[67,68,68,68],[0,0,62,71],[0,64,66,69],[0,0,66,70],[71,74,76,77],[0,0,0,68],[0,0,62,71]];
+const LVL=SQ.map((s,i)=>s[5]==='blessure'?0:AGE[i]<=21?3:AGE[i]>=31?1:2);
+const PLAYS=i=>ORD.indexOf(i)<11;
+function ageMult(a){return a<=23?1.6:a<=28?1:0.4;}
+function wkRate(i){const b=0.05+0.006*COMPLEX,r=b*ageMult(AGE[i])*TRL[LVL[i]][1]*(PLAYS(i)?1.2:0.85);return Math.min(.95,r);}
+const WEEKS=20;
+function expG(i){if(SQ[i][2]>=POT[i])return 0;return Math.min(POT[i]-SQ[i][2],Math.round((wkRate(i)*WEEKS+GP[i])*10)/10);}
+const fmt1=x=>String(Math.round(x*10)/10).replace('.',',');
+function ring(v,g,sz){sz=sz||44;const r=sz/2-3,c=2*Math.PI*r;return `<span class="rg" style="width:${sz}px;height:${sz}px" title="${Math.round(g*100)}% naar het volgende punt"><svg viewBox="0 0 ${sz} ${sz}"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="#24313a" stroke-width="4"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="#2bd46b" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(c*g).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})"/></svg><span class="rf">${head(v)}</span></span>`;}
+const TOPEN={};function trRow(i){const s=SQ[i],L=LVL[i],e=expG(i),risk=TRL[L][3],inj=s[5]==='blessure',op=TOPEN[i];
+ return `<div class="trw${op?' open':''}"><div class="t1" data-to="${i}" role="button" tabindex="0" aria-expanded="${op?'true':'false'}"><span class="ps">${s[1]}</span>${ring(s[4],GP[i])}<div class="nm"><b class="fit">${s[0]}${inj?' <span style="color:#ff8a7a">✚</span>':''}</b><small>${AGE[i]} jaar · <em>${s[2]}</em> → pot. ${POT[i]-2}-${POT[i]+1}</small>${op?'':`<span class="lvp" style="background:${TRL[L][4]}">${TRL[L][0]}</span>`}</div><div class="ex">+${fmt1(e)}<small>dit seizoen</small></div></div>${op?`
+ <div class="lv">${TRL.map((t,k)=>`<button type="button" data-lv="${i}:${k}" class="${k===L?'on':''}" style="${k===L?`background:${t[4]}`:''}" aria-pressed="${k===L}">${t[0]}</button>`).join('')}</div>
+ <div class="lvr"><span>Energie ${s[3]}% ${TRL[L][2]>0?'+':''}${TRL[L][2]?TRL[L][2]+'/week':''}</span><span class="${risk?'rk':''}">${inj?'Geblesseerd: alleen Rust':risk?`Blessurerisico ${String(risk).replace('.',',')}% per week`:'Geen blessurerisico'}</span></div><span class="more2" data-tr="${i}">Grafiek en uitleg ›</span>`:''}</div>`;}
+function trSheet(i){const s=SQ[i],H=HIST[i].filter(x=>x).concat([s[2]]),yrs=H.length,W=320,Hh=150,mn=Math.min(...H)-2,mx=Math.max(POT[i],...H)+1,X=k=>20+k*(W-50)/Math.max(1,yrs-1),Y=v=>Hh-20-(v-mn)/(mx-mn)*(Hh-40);
+ const b=0.05+0.006*COMPLEX,am=ageMult(AGE[i]),tm=TRL[LVL[i]][1],pm=PLAYS(i)?1.2:0.85,since=s[2]-H[0];
+ return `<div class="grab"></div><button class="x" type="button" id="shx" aria-label="Sluiten"><span class="ms" style="font-size:20px">close</span></button>
+ <div class="shd">${card({w:92,v:s[4],r:s[2],p:s[1],n:s[0].toUpperCase(),t:s[5]==='talent'?'talent':s[2]>=80?'gold':s[2]>=70?'silver':'bronze'})}<div><h3 class="fit">${s[0]}</h3><div class="meta">${AGE[i]} jaar · ${s[1]}<br>Nu <b style="color:#f3d27a">${s[2]}</b> · potentieel ${POT[i]-2}-${POT[i]+1}<br><span class="ok2">+${since} sinds hij bij je is</span><br>+${GROWN[i]} dit seizoen</div></div></div>
+ <svg class="gch" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none"><line x1="20" x2="${W-10}" y1="${Y(POT[i])}" y2="${Y(POT[i])}" stroke="#8d7639" stroke-dasharray="4 4"/><text x="${W-12}" y="${Y(POT[i])-5}" text-anchor="end" font-family="Barlow" font-weight="700" font-size="12" fill="#c9a24a">potentieel</text><path d="${H.map((v,k)=>(k?'L':'M')+X(k)+' '+Y(v)).join(' ')}" stroke="#2bd46b" stroke-width="3" fill="none"/>${H.map((v,k)=>`<circle cx="${X(k)}" cy="${Y(v)}" r="4" fill="#2bd46b"/><text x="${X(k)}" y="${Y(v)-9}" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="14" fill="#f6f1e3">${v}</text><text x="${X(k)}" y="${Hh-4}" text-anchor="middle" font-family="Barlow" font-size="11" fill="#a9b4ba">${2026-yrs+1+k}</text>`).join('')}</svg>
+ <div class="fx"><div><span>Trainingscomplex niveau ${COMPLEX}</span><b>${fmt1(b*100)} %/week basis</b></div><div><span>Leeftijd ${AGE[i]}</span><b>×${fmt1(am)}</b></div><div><span>Training ${TRL[LVL[i]][0]}</span><b>×${fmt1(tm)}</b></div><div><span>${PLAYS(i)?'Speelt (basis)':'Speelt weinig (bank)'}</span><b>×${fmt1(pm)}</b></div><div class="tot"><span>Nog ${WEEKS} weken dit seizoen</span><b>+${fmt1(expG(i))} verwacht</b></div></div>`;}
+function trBody(){
+ if(JT===0){return `<div class="fac"><span class="ms" style="color:#f3d27a">fitness_center</span><span>Trainingscomplex <b>niveau ${COMPLEX}</b> · basis ${fmt1((0.05+0.006*COMPLEX)*100)}%/week</span><span class="lk">Verbeteren ›</span></div>
+ <div class="all"><span>Iedereen:</span>${TRL.map((t,k)=>`<button type="button" data-all="${k}">${t[0]}</button>`).join('')}</div>
+ ${SQ.map((s,i)=>i).sort((a,b)=>expG(b)-expG(a)).map(trRow).join('')}`;}
+ const g=SQ.map((s,i)=>i).sort((a,b)=>GROWN[b]-GROWN[a]),mx=Math.max(...GROWN);
+ return `<div class="bh" style="padding-top:14px">GROEI DIT SEIZOEN<span>na 14 speelrondes</span></div>${g.filter(i=>GROWN[i]>0).map(i=>`<div class="gbar"><span class="fit">${SQ[i][0]}</span><i style="width:${GROWN[i]/mx*100}%"></i><b>+${GROWN[i]}</b></div>`).join('')}
+ <div class="bh">SINDS AANKOMST<span>totaal</span></div>${SQ.map((s,i)=>[i,s[2]-HIST[i].filter(x=>x)[0]]).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>`<div class="gbar"><span class="fit">${SQ[x[0]][0]}</span><i style="width:${x[1]/12*100}%;background:linear-gradient(90deg,#c9a24a,#f3d27a)"></i><b style="color:#f3d27a">+${x[1]}</b></div>`).join('')}`;}
+const YTH=[['Diakhon','CA',68,19,3,88,2],['Vandenberghe','CV',58,17,1,79,1],['Mbuyi','LV',61,17,0,84,1],['Peeters','DM',55,16,2,76,0],['Ait Ali','AM',63,18,3,86,2],['Claes','RA',57,17,0,74,1]];
+const YDONE={};
+function stars(pot,sc){const n=Math.max(1,Math.min(5,(pot-62)/5)),full=Math.floor(n),half=n-full>=.5;return `<span class="st ${sc?'':'g'}">${'★'.repeat(full)}${half?'½':''}${'☆'.repeat(5-full-(half?1:0))}</span>`;}
+function yBody(){return `<div class="fac"><span class="ms" style="color:#f3d27a">school</span><span>Jeugdcomplex <b>niveau ${YCX}</b> · ${5+Math.floor(YCX/5)} talenten per seizoen</span><span class="lk">Verbeteren ›</span></div>
+ ${TOAST?'<div class="toast"><span class="ms" style="color:#b9a2ff">school</span>6 nieuwe talenten in je academie, waaronder 1 toptalent</div>':''}<div class="bh">ACADEMIE<span>volgende lichting: juni</span></div>
+ <div class="rows">${YTH.map((y,i)=>`<div class="yrw${YDONE[i]?' done':''}"><span class="ps">${y[1]}</span>${ring(y[4],[.6,.3,.8,.2,.5,.4][i],42)}<div class="nm"><b class="fit">${y[0]}${y[5]>=84?' <span class="tt2">TALENT</span>':''}${y[2]>=62?' <span class="ready">klaar voor A-kern</span>':''}</b><small class="fit">${y[3]} jaar · <em>${y[2]}</em> → ${y[5]-3}-${y[5]+2}</small>${stars(y[5],y[6]>0)}</div>${YDONE[i]?`<span style="grid-column:1/-1;font:800 13px Barlow;color:#2bd46b">${YDONE[i]}</span>`:`<div class="yb"><button type="button" class="p" data-yp="${i}">A-kern</button><button type="button" class="u" data-yu="${i}">Uitlenen</button><button type="button" class="x" data-yx="${i}" aria-label="Laten gaan">✕</button></div>`}</div>`).join('')}</div>
+ <button class="dgo" type="button" id="yrev" style="background:linear-gradient(180deg,#b9a2ff,#6e4df0);color:#fff"><span class="ms" style="font-size:24px">auto_awesome</span>Probeer: nieuwe lichting</button>`;}
+function jtHTML(L,mode){const N=NAMES[L];return `<div class="sb"><span>21:40</span><span>5G 78%</span></div>
+<div class="tb">${crest(22,'#0a5bd6',N.s)}<div class="nm fit">${mode?'JEUGD':'TRAINEN'}</div><span class="pill"><span class="ms" style="font-size:16px">payments</span>€23 mln</span><span class="rb"><span class="ms" style="font-size:18px">dark_mode</span></span></div>
+${mode?yBody():`<div class="tt">${['Training','Groei'].map((x,i)=>`<span data-jt="${i}" class="${JT===i?'on':''}">${x}</span>`).join('')}</div>${trBody()}`}<div style="height:16px"></div>`;}
+let TOAST=0;function reveal(){TOAST=1;phone(LONG);const r=document.getElementById('rev');
+ r.innerHTML=`<h2>TOPTALENT!</h2><div class="rc"><div style="animation-delay:.3s">${card({w:120,v:1,r:60,p:'CA',n:'LAMBERT',t:'talent',tag:'TALENT'})}</div></div><small style="font-size:14px;color:#e6ecef">Lambert · 16 jaar · potentieel 84-89</small><small>Tik om verder te gaan</small>`;r.classList.remove('open');void r.offsetWidth;r.classList.add('open');}
+const FAC=[
+ {k:'train',n:'Trainingscomplex',ic:'fitness_center',lv:8,max:20,cost:[3.2,9],eff:l=>[`${fmt1((0.05+0.006*l)*100)}% basisgroei per week`,`Jonge basisspeler: +${fmt1((0.05+0.006*l)*1.6*1.2*34)} punten per seizoen`],plain:l=>`Je jonge spelers groeien ongeveer ${fmt1(0.006*1.6*1.2*34)} punt per seizoen sneller.`},
+ {k:'youth',n:'Jeugdcomplex',ic:'school',lv:6,max:20,cost:[2.4,8],eff:l=>[`${5+Math.floor(l/5)} talenten per seizoen`,`Startscore ± ${Math.round(46+0.9*l)}, potentieel tot ${Math.round(46+0.9*l+16+l/3)}`],plain:l=>`Je talenten komen binnen met ongeveer 1 punt meer en een iets hoger potentieel.`},
+ {k:'med',n:'Medisch centrum',ic:'medical_services',lv:3,max:5,cost:[1.8,6],eff:l=>[`${fmt1(0.9*(1.2-0.1*l))}% blessurekans per wedstrijd`,`+${10+2*l}% energie per week`],plain:l=>`Ongeveer ${Math.round(100-100*(1.2-0.1*(l+1))/(1.2-0.1*l))}% minder blessures en sneller fit.`},
+ {k:'scout',n:'Scoutingnetwerk',ic:'travel_explore',lv:2,max:5,cost:[1.2,4],eff:l=>[`Potentieel ±${fmt1(12-1.5*(l-1))} zonder scouten`,`${l*2} scouts tegelijk op pad`],plain:l=>`Je ziet het potentieel van spelers 1,5 punt nauwkeuriger.`},
+ {k:'stad',n:'Stadion',ic:'stadium',lv:29,max:60,unit:'.000 plaatsen',step:4,cost:[6.5,16],eff:l=>[`${l}.000 toeschouwers`,`€${fmt1(l*0.42)} mln tickets per seizoen`],plain:l=>`4.000 plaatsen extra: ongeveer €1,7 mln meer per seizoen.`}
+];
+const FBARS={train:(l,n)=>[['Groei per week',0.05+0.006*l,0.05+0.006*n,0.17,v=>fmt1(v*100)+'%'],['Jonge speler per seizoen',(0.05+0.006*l)*1.6*1.2*34,(0.05+0.006*n)*1.6*1.2*34,11,v=>'+'+fmt1(v)]],
+ youth:(l,n)=>[['Talenten per seizoen',5+Math.floor(l/5),5+Math.floor(n/5),9,v=>v],['Startscore',46+0.9*l,46+0.9*n,64,v=>Math.round(v)],['Hoogste potentieel',62+0.9*l+l/3,62+0.9*n+n/3,87,v=>Math.round(v)]],
+ med:(l,n)=>[['Minder blessures',1.2-(1.2-0.1*l),1.2-(1.2-0.1*n),0.5,v=>Math.round(v/1.2*100)+'%'],['Herstel energie per week',10+2*l,10+2*n,20,v=>'+'+v+'%']],
+ scout:(l,n)=>[['Nauwkeurigheid potentieel',12-(12-1.5*(l-1)),12-(12-1.5*(n-1)),6,v=>'±'+fmt1(12-v)],['Scouts tegelijk',l*2,n*2,10,v=>v]],
+ stad:(l,n)=>[['Toeschouwers',l,n,60,v=>v+'.000'],['Tickets per seizoen',l*0.42,n*0.42,25,v=>'€'+fmt1(v)+' mln']]};
+let FSEL=-1,BUILD={youth:{w:5,t:8}},FTAB=0,DONEFX='';
+const lvTxt=f=>f.unit?`${f.lv}${f.unit}`:`Niveau ${f.lv}/${f.max}`;
+const nextLv=f=>f.lv+(f.step||1);
+function facIllo(){const lvl=k=>FAC.find(f=>f.k===k).lv,bd=k=>BUILD[k];
+ const crane=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="0" y="-40" width="3" height="40" fill="#f3d27a"/><rect x="-14" y="-42" width="36" height="3" fill="#f3d27a"/><path d="M18 -39 V-24" stroke="#a9b4ba"/><rect x="15" y="-24" width="7" height="5" fill="#a9b4ba"/></g>`;
+ const sel=k=>FSEL>=0&&FAC[FSEL].k===k?'filter="url(#gl)"':'';
+ return `<svg class="illo" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Clubterrein"><defs><filter id="gl"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#f3d27a"/></filter><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16402b"/><stop offset="1" stop-color="#0c2418"/></linearGradient><linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d3da"/><stop offset="1" stop-color="#7f8a94"/></linearGradient></defs>
+ <path d="M0 120 L180 60 L360 120 L180 190Z" fill="url(#gr)"/><path d="M60 140 L180 100 L300 140" stroke="#2c5a40" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+ <g data-f="4" ${sel('stad')} style="cursor:pointer"><ellipse cx="180" cy="86" rx="${70+lvl('stad')*0.4}" ry="${30+lvl('stad')*0.15}" fill="#3a4a54"/><ellipse cx="180" cy="80" rx="${70+lvl('stad')*0.4}" ry="${30+lvl('stad')*0.15}" fill="url(#rf)"/><ellipse cx="180" cy="80" rx="${52+lvl('stad')*0.3}" ry="${20+lvl('stad')*0.1}" fill="#2fa25a"/><path d="M${140} 80 H220" stroke="#e6fff0" stroke-opacity=".6"/>${[0,1,2,3].map(i=>{const a=i*Math.PI/2+.6;return `<rect x="${180+Math.cos(a)*92-1}" y="${80+Math.sin(a)*40-26}" width="2" height="26" fill="#9aa4ab"/><rect x="${180+Math.cos(a)*92-5}" y="${80+Math.sin(a)*40-30}" width="10" height="5" fill="#fffbe0"/>`;}).join('')}</g>
+ <g data-f="0" ${sel('train')} style="cursor:pointer" transform="translate(56 126)"><path d="M0 0 L40 -14 L80 0 L40 14Z" fill="#1d7a45"/><path d="M8 0 L40 -11 L72 0 L40 11Z" fill="none" stroke="#e6fff0" stroke-opacity=".5"/><rect x="58" y="-30" width="${18+lvl('train')}" height="20" fill="#26343d"/><rect x="58" y="-34" width="${18+lvl('train')}" height="5" fill="#f3d27a"/></g>
+ <g data-f="1" ${sel('youth')} style="cursor:pointer" transform="translate(238 132)"><rect x="0" y="-26" width="${30+lvl('youth')}" height="22" fill="#2b2f4a"/><path d="M-3 -26 L${15+lvl('youth')/2} -40 L${33+lvl('youth')} -26Z" fill="#6e4df0"/><path d="M8 -4 L20 -9 L40 -4 L20 1Z" fill="#1d7a45"/>${bd('youth')?crane(30,-26):''}</g>
+ <g data-f="2" ${sel('med')} style="cursor:pointer" transform="translate(118 166)"><rect x="0" y="-22" width="${26+lvl('med')*4}" height="22" fill="#e9eef2"/><rect x="${(26+lvl('med')*4)/2-6}" y="-17" width="12" height="4" fill="#e2452f"/><rect x="${(26+lvl('med')*4)/2-2}" y="-21" width="4" height="12" fill="#e2452f"/></g>
+ <g data-f="3" ${sel('scout')} style="cursor:pointer" transform="translate(206 176)"><rect x="0" y="-18" width="${26+lvl('scout')*4}" height="18" fill="#3a4a54"/><circle cx="${13+lvl('scout')*2}" cy="-26" r="7" fill="#4fb3ff" opacity=".85"/><path d="M${13+lvl('scout')*2} -19 V-18" stroke="#4fb3ff"/></g>
+ ${[[78,96,'TRAINING'],[262,92,'JEUGD'],[146,182,'MEDISCH'],[230,196,'SCOUTING'],[180,30,'STADION']].map(l=>`<text x="${l[0]}" y="${l[1]}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="12" fill="#f6f1e3" style="paint-order:stroke;stroke:#0e1418;stroke-width:3px">${l[2]}</text>`).join('')}</svg>`;}
+function facCard(f,i){const b=BUILD[f.k],pct=Math.round(f.lv/f.max*100);return `<div class="fcd${FSEL===i?' sel':''}" data-fi="${i}" role="button" tabindex="0"><div class="fh"><span class="ms">${f.ic}</span><b class="fit">${f.n}</b></div><div class="fl">${lvTxt(f)}</div><div class="fbar"><i style="width:${pct}%"></i>${b?`<em style="left:${pct}%;width:${Math.round((f.step||1)/f.max*100)}%"></em>`:''}</div><div class="fe">${f.eff(f.lv)[0]}</div>${b?`<div class="fbd"><span class="ms" style="font-size:18px">construction</span>In aanbouw: nog ${b.w} van ${b.t} weken<i><em style="width:${(1-b.w/b.t)*100}%"></em></i></div>`:''}</div>`;}
+function facSheet(i){const f=FAC[i],b=BUILD[f.k],nl=nextLv(f),now=f.eff(f.lv),nx=f.eff(nl),max=f.lv>=f.max;
+ return `<div class="grab"></div><button class="x" type="button" id="shx" aria-label="Sluiten"><span class="ms" style="font-size:20px">close</span></button>
+ <div style="display:flex;gap:10px;align-items:center"><span class="ms" style="font-size:40px;color:#f3d27a">${f.ic}</span><div><h3 style="margin:0;font:800 26px/1 'Barlow Condensed'">${f.n}</h3><div style="font:600 14px Barlow;color:#a9b4ba">${lvTxt(f)}</div></div></div>
+ <div class="fbars">${FBARS[f.k](f.lv,nl).map(x=>{const a=x[1]/x[3]*100,b=Math.max(0,(x[2]-x[1])/x[3]*100);return `<div><div class="fbl"><span>${x[0]}</span><b>${x[4](x[1])} <span class="ms" style="font-size:15px;vertical-align:-2px">arrow_forward</span> <em>${x[4](x[2])}</em></b></div><div class="fbb"><i style="width:${a}%"></i><i class="g" style="width:${b}%"></i></div></div>`;}).join('')}</div>
+ ${b?`<div class="sent" style="border-color:#f3d27a;background:rgba(243,210,122,.08)"><b style="color:#f3d27a">In aanbouw</b>Nog ${b.w} van ${b.t} weken. Daarna geldt het nieuwe niveau.</div><div class="sbt"><button class="g" type="button" id="fdone">Probeer: bouw klaar</button></div>`:max?`<div class="sent"><b>Maximaal niveau</b>Hier kan niets meer bij.</div>`:`<div class="bidb"><div class="amt"><b>€${fmt1(f.cost[0])} mln</b><span style="color:#a9b4ba">${f.cost[1]} weken bouwen</span></div><small>Budget €23 mln · onderhoud +€0,1 mln per seizoen</small></div><div class="sbt"><button class="g" type="button" id="fbuild">Bouwen</button><button class="o" type="button" id="shx2">Later</button></div>`}`;}
+function clubHTML(L){const N=NAMES[L];return `<div class="sb"><span>21:55</span><span>5G 77%</span></div>
+<div class="tb">${crest(22,'#0a5bd6',N.s)}<div class="nm fit">CLUB</div><span class="pill"><span class="ms" style="font-size:16px">payments</span>€23 mln</span><span class="rb"><span class="ms" style="font-size:18px">dark_mode</span></span></div>
+<div class="tt">${['Faciliteiten','Financiën'].map((x,i)=>`<span data-ft="${i}" class="${FTAB===i?'on':''}">${x}</span>`).join('')}</div>
+${FTAB===0?`${DONEFX?`<div class="toast" style="border-color:#2bd46b;background:linear-gradient(95deg,#1d3a2a,#12181c)"><span class="ms" style="color:#2bd46b">check_circle</span>${DONEFX}</div>`:''}<div class="illw">${facIllo()}<span class="ilh">Tik op een gebouw</span></div><div class="fgrid">${FAC.map(facCard).join('')}</div>`:
+`<div class="fin"><div class="big"><small>Budget</small><b>€23 mln</b></div><div class="big"><small>Dit seizoen</small><b style="color:#2bd46b">+€4,2 mln</b></div></div>
+ <div class="bh">INKOMSTEN<span>per seizoen</span></div>${[['Tickets',12.2],['TV-geld',9.5],['Sponsors',6.8],['Transfers',14.0],['Prijzengeld',3.1]].map(x=>`<div class="gbar"><span>${x[0]}</span><i style="width:${x[1]/14*100}%"></i><b>€${fmt1(x[1])}</b></div>`).join('')}
+ <div class="bh">UITGAVEN<span>per seizoen</span></div>${[['Lonen',27.4],['Transfers',9.0],['Onderhoud',2.6],['Bouwen',2.4]].map(x=>`<div class="gbar"><span>${x[0]}</span><i style="width:${x[1]/27.4*100}%;background:linear-gradient(90deg,#ff5a4e,#ff8a7a)"></i><b style="color:#ff8a7a">€${fmt1(x[1])}</b></div>`).join('')}`}<div style="height:16px"></div>`;}
+let STAB=0;
+const cupSVG=(w,c1,c2,big)=>`<svg viewBox="0 0 60 80" width="${w}" height="${w*4/3}" aria-hidden="true"><defs><linearGradient id="cg${c1.slice(1)}${w}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c2}"/><stop offset=".5" stop-color="${c1}"/><stop offset="1" stop-color="#5a3f10"/></linearGradient></defs>${big?'<path d="M10 22 C-2 22 -2 40 14 42 M50 22 C62 22 62 40 46 42" stroke="'+c1+'" stroke-width="4" fill="none"/>':'<path d="M14 18 C4 18 4 32 16 34 M46 18 C56 18 56 32 44 34" stroke="'+c1+'" stroke-width="3" fill="none"/>'}<path d="M14 6 H46 V26 C46 42 38 48 30 48 C22 48 14 42 14 26Z" fill="url(#cg${c1.slice(1)}${w})"/><rect x="26" y="48" width="8" height="12" fill="${c1}"/><rect x="16" y="60" width="28" height="14" rx="2" fill="#2b2016"/><rect x="20" y="64" width="20" height="5" fill="${c1}"/><path d="M19 10 Q19 30 27 40" stroke="#fff" stroke-width="2.5" fill="none" opacity=".55"/></svg>`;
+const TBL=[['Union SG','USG',14,19,31,'WWWGW'],['Club Brugge','CLB',14,17,29,'WWGWV'],['Anderlecht','RSC',14,11,27,'GVWWW'],['KRC Genk','GNK',14,8,25,'WGVWW'],['KAA Gent','GNT',14,6,23,'VWWGW'],['Antwerp','ANT',14,4,21,'GGWVW'],['Standard','STL',14,1,19,'VGWGV'],['STVV','STV',14,-2,18,'WVGVW'],['Westerlo','WES',14,-3,17,'GWVVG'],['OH Leuven','OHL',14,-5,16,'VGGWV'],['Charleroi','CHA',14,-6,15,'VVWGG'],['Mechelen','KVM',14,-8,14,'GVVWV'],['Cercle Brugge','CER',14,-9,13,'VWVGV'],['Zulte Waregem','ZWA',14,-11,12,'VVGVW'],['RAAL La Louvière','RAAL',14,-12,10,'GVVVG'],['FCV Dender','DEN',14,-14,9,'VVGVV']];
+const zcol=i=>i===0?'#2bd46b':i<=2?'#4fb3ff':i<=5?'#b9a2ff':i>=14?'#ff5a4e':'transparent';
+function standHTML(L){const N=NAMES[L];return `<div class="sb"><span>22:05</span><span>5G 76%</span></div>
+<div class="tb">${crest(22,'#0a5bd6',N.s)}<div class="nm fit">STAND</div><span class="pill"><span class="ms" style="font-size:16px">payments</span>€23 mln</span><span class="rb"><span class="ms" style="font-size:18px">dark_mode</span></span></div>
+<div class="tabs2">${['Competitie','Beker','Europa','Prijzenkast'].map((x,i)=>`<span data-st="${i}" class="${STAB===i?'on':''}">${x}</span>`).join('')}</div>${standBody(N)}<div style="height:16px"></div>`;}
+function standBody(N){
+ if(STAB===0)return `<div class="lsel"><span>Jupiler Pro League <span class="ms" style="font-size:20px">expand_more</span></span></div>
+ <div class="stbl"><div class="sth"><span>#</span><span></span><span>Club</span><span>G</span><span>Vorm</span><span>Pt</span></div>${TBL.map((r,i)=>`<div class="str${r[1]==='CLB'?' me':''}" style="border-left-color:${zcol(i)}"><b>${i+1}</b>${crest(20,r[1]==='CLB'?'#0a5bd6':['#5b2d91','#1b7a3a','#c0392b','#2c3e50','#e67e22','#7f1d1d'][i%6],r[1].slice(0,3))}<span class="fit" style="font-weight:700">${r[1]==='CLB'?N.club.replace(/^CLUB /,'Club ').replace(/^GLADBACH$/,'Gladbach'):r[0]}</span><span>${r[2]}</span><span class="fm">${r[5].split('').map(c=>`<i style="background:${c==='W'?'#2bd46b':c==='G'?'#a9b4ba':'#ff5a4e'}"></i>`).join('')}</span><span class="pt">${r[4]}</span></div>`).join('')}</div>
+ <div class="zone"><span><i style="background:#2bd46b"></i>Kampioenenbeker</span><span><i style="background:#4fb3ff"></i>Europa</span><span><i style="background:#b9a2ff"></i>Play-off II</span><span><i style="background:#ff5a4e"></i>Degradatie</span></div>
+ <div class="bh">TOPSCHUTTERS<span>competitie</span></div><div class="tsc">${[['Tzolis','CLB',14,0],['Dolberg','RSC',12,1],['Arokodare','GNK',11,2]].map((r,i)=>`<div><b style="color:#a9b4ba;text-align:left">${i+1}</b><span class="av">${head(r[3])}</span><span>${r[0]} <span style="color:#a9b4ba">· ${r[1]}</span></span><b>${r[2]}</b></div>`).join('')}</div>`;
+ if(STAB===1){const M=(a,b,s,me,w)=>`<div class="mt${me?' me':''}"><div><span class="${w===0?'w':'l'}">${a}</span><span class="${w===0?'w':'l'}">${s[0]}</span></div><div><span class="${w===1?'w':'l'}">${b}</span><span class="${w===1?'w':'l'}">${s[1]}</span></div></div>`;
+  return `<div class="lsel"><span>Croky Cup <span class="ms" style="font-size:20px">expand_more</span></span></div>
+  <div class="brk"><div class="col"><div class="rd">KWARTFINALE</div>${M('Club Brugge','Gent',[2,1],1,0)}${M('Anderlecht','Mechelen',[3,0],0,0)}${M('Union','Antwerp',[1,2],0,1)}${M('Genk','Westerlo',[2,2],0,0)}</div>
+  <div class="col"><div class="rd">HALVE FINALE</div>${M('Club Brugge','Anderlecht',['–','–'],1,-1)}<div style="height:30px"></div>${M('Antwerp','Genk',['–','–'],0,-1)}</div>
+  <div class="col" style="justify-items:center"><div class="rd">FINALE</div>${cupSVG(54,'#e2b54a','#fff2b8',1)}<div style="font:700 12px Barlow;color:#a9b4ba;text-align:center">Koning Boudewijnstadion<br>1 mei</div></div></div>
+  <div class="nxt"><b>VOLGENDE BEKERDUEL</b>Halve finale heen: Club Brugge – Anderlecht · 4 februari</div>`;}
+ if(STAB===2){const T=[['Liverpool',15],['Arsenal',13],['Barcelona',12],['Inter',12],['Bayern',11],['PSG',10],['Real Madrid',10],['Club Brugge',10],['Atlético',9],['Leverkusen',9]];
+  return `<div class="lsel"><span>Kampioenenbeker · ligafase <span class="ms" style="font-size:20px">expand_more</span></span></div>
+  <div class="stbl"><div class="sth"><span>#</span><span></span><span>Club</span><span>G</span><span>DS</span><span>Pt</span></div>${T.map((r,i)=>`<div class="str${r[0]==='Club Brugge'?' me':''}" style="border-left-color:${i<8?'#2bd46b':'#4fb3ff'}"><b>${i+1}</b>${crest(20,r[0]==='Club Brugge'?'#0a5bd6':'#3a4a54',r[0].slice(0,3).toUpperCase())}<span class="fit" style="font-weight:700">${r[0]}</span><span>6</span><span>+${Math.round(r[1]/2)}</span><span class="pt">${r[1]}</span></div>`).join('')}<div style="text-align:center;font:700 13px Barlow;color:#a9b4ba;padding:6px">… nog 26 clubs</div></div>
+  <div class="zone"><span><i style="background:#2bd46b"></i>1-8: naar de 1/8 finale</span><span><i style="background:#4fb3ff"></i>9-24: play-off</span></div>
+  <div class="nxt"><b>VOLGENDE</b>Speeldag 7: Club Brugge – Juventus · 21 januari</div>`;}
+ const C=[['Landstitel',4,'#e2b54a','#fff2b8',1],['Beker',3,'#c9d3da','#ffffff',0],['Supercup',5,'#cf9264','#f6d7bb',0],['Europabeker',1,'#c9d3da','#ffffff',1],['Promotie',1,'#cf9264','#f6d7bb',0]];
+ return `<div class="shelf"><div class="row">${C.slice(0,3).map(c=>`<div class="tro">${cupSVG(c[4]?58:46,c[2],c[3],c[4])}<b>${c[1]}×</b>${c[0]}</div>`).join('')}</div><div class="row">${C.slice(3).map(c=>`<div class="tro">${cupSVG(c[4]?58:46,c[2],c[3],c[4])}<b>${c[1]}×</b>${c[0]}</div>`).join('')}</div></div>
+ <div class="bh">PER SEIZOEN<span>jouw carrière</span></div><div class="hst">${[['2033/34','Kampioen · Beker','2 prijzen'],['2032/33','2e · Europabeker','1 prijs'],['2031/32','Kampioen','1 prijs'],['2030/31','3e · Supercup','1 prijs'],['2029/30','Promotie (Beveren)','1 prijs']].map(r=>`<div><b>${r[0]}</b><span class="fit">${r[1]}</span><span>${r[2]}</span></div>`).join('')}</div>
+ <button class="dgo" type="button" id="champ"><span class="ms" style="font-size:24px">emoji_events</span>Probeer: kampioen worden</button>`;}
+function champion(){const c=document.getElementById('chp');const cols=['#f3d27a','#fff','#2bd46b','#4fb3ff','#e2452f'];let cf='';for(let i=0;i<34;i++){cf+=`<i class="cf" style="left:${(i*29)%100}%;background:${cols[i%5]};animation-delay:${(i%9)*0.25}s;animation-duration:${2+(i%5)*0.4}s"></i>`;}
+ c.innerHTML=`${cf}<h2>KAMPIOEN!</h2><div class="cup">${cupSVG(140,'#e2b54a','#fff2b8',1)}</div><small style="font:800 20px 'Barlow Condensed';color:#fff">Club Brugge · seizoen 2033/34</small><small>+20 trainerspunten · tik om verder te gaan</small>`;c.classList.remove('open');void c.offsetWidth;c.classList.add('open');}
+let NG=0,NERA=3,NCTY=0,NCLUB=-1,NDIFF=1,NSURP=1,NRF=1;
+const ERAS2=[['1997/98','Ronaldo, Zidane en Del Piero. De Bosman-generatie.',[0,2,1],'#3b2a5a'],['2005/06','Ronaldinho, Henry en een jonge Messi.',[2,0,3],'#1f3b5a'],['2014/15','Messi, Ronaldo en Hazard op hun best.',[1,3,0],'#1f4a3a'],['2026/27','Het huidige seizoen, met alle transfers van deze zomer.',[3,1,2],'#4a3a1a']];
+const CTYS=[['België',['#000','#fae042','#ed2939'],'v','3 divisies'],['Nederland',['#ae1c28','#fff','#21468b'],'h','2 divisies'],['Engeland',['#fff','#ce1124'],'x','4 divisies'],['Duitsland',['#000','#dd0000','#ffce00'],'h','3 divisies'],['Spanje',['#aa151b','#f1bf00','#aa151b'],'h','3 divisies'],['Frankrijk',['#002654','#fff','#ce1126'],'v','3 divisies'],['Italië',['#009246','#fff','#ce2b37'],'v','3 divisies'],['Portugal',['#006600','#ff0000','#ff0000'],'v','1 divisie'],['Schotland',['#005eb8','#fff'],'s','1 divisie']];
+const flag=c=>{const [n,col,t]=c;if(t==='v')return `<svg viewBox="0 0 3 2"><rect width="1" height="2" fill="${col[0]}"/><rect x="1" width="1" height="2" fill="${col[1]}"/><rect x="2" width="1" height="2" fill="${col[2]}"/></svg>`;if(t==='h')return `<svg viewBox="0 0 3 2"><rect width="3" height=".67" fill="${col[0]}"/><rect y=".66" width="3" height=".68" fill="${col[1]}"/><rect y="1.33" width="3" height=".67" fill="${col[2]}"/></svg>`;if(t==='x')return `<svg viewBox="0 0 3 2"><rect width="3" height="2" fill="#fff"/><rect x="1.3" width=".4" height="2" fill="#ce1124"/><rect y=".8" width="3" height=".4" fill="#ce1124"/></svg>`;return `<svg viewBox="0 0 3 2"><rect width="3" height="2" fill="#005eb8"/><path d="M0 0L3 2M3 0L0 2" stroke="#fff" stroke-width=".3"/></svg>`;};
+const PRO={lv:3,tp:46,next:60};
+const CLUBS=[['Challenger Pro League',[['SK Beveren','BEV',63,1],['KV Kortrijk','KVK',64,1],['Lommel SK','LOM',62,1],['RFC Seraing','SER',60,1],['Patro Eisden','PAT',59,1]]],['Jupiler Pro League',[['FCV Dender','DEN',66,1],['STVV','STV',67,1],['Zulte Waregem','ZWA',66,1],['OH Leuven','OHL',69,4],['KV Mechelen','KVM',70,4],['Standard','STL',72,5],['KAA Gent','GNT',74,6],['Anderlecht','RSC',77,7],['Club Brugge','CLB',81,8]]]];
+const LVTP=[0,40,100,160,240,340,460,620,820,1100];
+const stz=l=>{const s=l/2;return '★'.repeat(Math.floor(s))+(s%1?'½':'');};
+function ngHead(t,sub){return `<div class="stp"><button class="bk" type="button" data-ng="${NG-1}" aria-label="Terug"><span class="ms">arrow_back</span></button><div class="dots">${[1,2,3,4].map(k=>`<i class="${k<=NG?'on':''}"></i>`).join('')}</div></div><div class="stt2">${t}<small>${sub}</small></div>`;}
+function ngHTML(L){
+ if(NG===0){let s=3,cr='';for(let i=0;i<90;i++){s=s*16807%2147483647;const x=s%400;s=s*16807%2147483647;cr+=`<circle cx="${x}" cy="${150+(s%60)}" r="${2+(s%3)}" fill="hsl(200,15%,${10+(s%14)}%)"/>`;}
+  return `<div class="mm"><div class="mmh"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="ns" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05090c"/><stop offset="1" stop-color="#14261c"/></linearGradient><linearGradient id="nb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe8" stop-opacity=".3"/><stop offset="1" stop-color="#fffbe8" stop-opacity="0"/></linearGradient></defs><rect width="400" height="300" fill="url(#ns)"/><path d="M40 40 L-30 300 L160 300Z M360 40 L240 300 L430 300Z" fill="url(#nb)"/>${[40,360].map(x=>`<rect x="${x-4}" y="36" width="8" height="120" fill="#121c18"/><rect x="${x-14}" y="30" width="28" height="10" rx="2" fill="#fffbe8"/><circle cx="${x}" cy="35" r="30" fill="#fffbe8" opacity=".25"/>`).join('')}<path d="M0 150 Q200 120 400 150 V220 H0Z" fill="#0a1510"/>${cr}<path d="M0 214 H400 V300 H0Z" fill="#1d7a45"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M${i*70-40} 300 L${120+i*30} 214 L${135+i*30} 214 L${i*70+10} 300Z" fill="#238a4c"/>`).join('')}<rect width="400" height="300" fill="url(#ns)" opacity=".2"/></svg><h1>KAMPIOENEN</h1><small>Versie 14</small></div>
+  <div class="cont" data-ng="9">${crest(40,'#0a5bd6','CLB')}<div><b>Verder spelen</b><small>Club Brugge · 2033/34 · 2e · speelronde 14</small></div><span class="go2">▶ SPEEL</span></div>
+  <div class="mbt"><button type="button" class="pri" data-ng="1"><span class="ms">add_circle</span>Nieuw spel</button><button type="button"><span class="ms">folder_open</span>Carrières<small>3 opgeslagen</small></button><button type="button"><span class="ms">military_tech</span>Trainersprofiel<small>${stz(PRO.lv)}</small></button><button type="button"><span class="ms">settings</span>Instellingen</button></div>
+  <div class="prof"><div class="r"><span>Trainer · niveau ${PRO.lv}</span><span class="stars">${stz(PRO.lv)}</span></div><i><em style="width:${(PRO.tp-LVTP[PRO.lv-1])/(LVTP[PRO.lv]-LVTP[PRO.lv-1])*100}%"></em></i><div class="r"><span>${PRO.tp} trainerspunten</span><b style="color:#a9b4ba">nog ${LVTP[PRO.lv]-PRO.tp} tot niveau ${PRO.lv+1}</b></div></div><div class="ver">Alle namen en cijfers zijn voorbeelden</div></div>`;}
+ if(NG===1)return `${ngHead('Kies je tijdperk','Vier seizoenen met de echte spelers van toen.')}${ERAS2.map((e,i)=>`<div class="era" data-era="${i}" role="button" tabindex="0"><div class="bgp" style="background:linear-gradient(110deg,${e[3]},#10171b 75%)"></div><div class="yr">${e[0]}</div><div class="ds">${e[1]}</div><div class="cds">${e[2].map((v,k)=>card({w:54,v,r:[90,88,86][k],n:'★'}).replace('display:block','display:block;transform:rotate('+(k-1)*6+'deg)')).join('')}</div>${i===3?'<span class="nw">NIEUW</span>':''}</div>`).join('')}`;
+ if(NG===2)return `${ngHead('Kies een land',ERAS2[NERA][0]+' · 61 landen')}<div class="chips" style="padding-top:10px">${['Europa','Zuid-Amerika','Noord-Amerika','Afrika'].map((x,i)=>`<span class="${i===0?'on':''}" style="font-family:Barlow;font-weight:700;white-space:nowrap">${x}</span>`).join('')}</div><div class="ctg">${CTYS.map((c,i)=>`<div class="ct${NCTY===i?' on':''}" data-cty="${i}" role="button" tabindex="0">${flag(c)}<span>${c[0]}</span><small>${c[3]}</small></div>`).join('')}</div>`;
+ if(NG===3){let idx=0;return `${ngHead('Kies je club','België · '+ERAS2[NERA][0])}<div class="lvs"><span>Jouw niveau <b>${stz(PRO.lv)}</b> · ${PRO.tp} punten</span><b>${CLUBS.flat(2).length?'5 clubs vrij':''}</b></div>
+  ${CLUBS.slice().reverse().map(d=>`<div class="dv">${d[0].toUpperCase()}</div>${d[1].map(c=>{const id=idx++,free=c[3]<=PRO.lv;return `<div class="clr${free?'':' locked'}${NCLUB===id?' sel':''}" data-cl="${id}" data-free="${free?1:0}" role="button" tabindex="0">${crest(30,c[1]==='CLB'?'#0a5bd6':['#c0392b','#1b7a3a','#5b2d91','#e67e22','#2c3e50'][id%5],c[1])}<div><b class="fit">${c[0]}</b><small>Sterkte ${c[2]}</small></div>${free?'<span class="ok3">✓ vrij</span>':`<span class="lk2"><span class="ms" style="font-size:16px;vertical-align:-3px">lock</span> niveau ${c[3]} <span class="stars">${stz(c[3])}</span><br>nog ${LVTP[c[3]-1]-PRO.tp} punten</span>`}</div>`;}).join('')}`).join('')}`;}
+ const C=CLUBS.flatMap(d=>d[1].map(c=>[...c,d[0]])).reverse()[NCLUB]||['SK Beveren','BEV',63,1,'Challenger Pro League'];
+ const segs=(lab,sub,key,opts,cur)=>`<div class="opt3"><label>${lab}<small>${sub}</small></label><div class="seg">${opts.map((o,i)=>`<button type="button" data-${key}="${i}" class="${cur===i?'on':''}">${o}</button>`).join('')}</div></div>`;
+ return `${ngHead('Klaar om te beginnen?','Kijk je keuzes nog even na.')}<div class="cfm">${crest(56,'#c0392b',C[1])}<div><b class="fit">${C[0]}</b><small>${C[4]} · sterkte ${C[2]}<br>${ERAS2[NERA][0]} · budget €2,1 mln</small></div></div>
+ ${segs('Moeilijkheid','strenger bestuur, minder geld','dif',['Makkelijk','Normaal','Moeilijk'],NDIFF)}${segs('Verrassingen','verborgen parels en tegenvallers','sur',['Uit','Normaal','Veel'],NSURP)}${NERA<3?segs('Echte toekomstige spelers','bv. een jonge Messi in 2003','rf',['Uit','Aan'],NRF).replace('repeat(3','repeat(2'):''}
+ <div class="goals"><b>DOEL VAN HET BESTUUR</b>Promotie naar de Jupiler Pro League binnen 2 seizoenen.</div>
+ <button class="dgo" type="button" id="ngo"><span class="ms" style="font-size:26px">sports_soccer</span>START CARRIÈRE</button>`;}
+function press(){const p=document.getElementById('prs');const C=CLUBS.flatMap(d=>d[1].map(c=>[...c,d[0]])).reverse()[NCLUB]||['SK Beveren'];p.innerHTML=`${[[12,14],[80,10],[88,60],[6,66]].map((x,i)=>`<i class="fl2" style="left:${x[0]}%;top:${x[1]}%;animation-delay:${i*.4}s"></i>`).join('')}<h2>NIEUWE TRAINER<br>VOOR ${C[0].toUpperCase()}</h2><div class="mics"><i></i><i></i><i></i></div><div class="desk"></div><small>"Ik wil deze club naar de eerste klasse brengen." · tik om te beginnen</small>`;p.classList.remove('open');void p.offsetWidth;p.classList.add('open');}
 function swapShort(root){root.querySelectorAll('.cl').forEach(e=>{if(e.scrollWidth>e.clientWidth+0.5){const age=e.textContent.split(' · ')[1];e.textContent=e.dataset.s+' · '+age;e.style.fontSize='';}});}
-function phone(L){const ph=document.getElementById('phone');ph.classList.add('app');const sc=document.querySelector('#phone .scr');const top=sc?sc.scrollTop:0;ph.innerHTML=`<div class="scr">${VIEW===3?wedHTML(L):VIEW===2?teamHTML(L):VIEW===1?trfHTML(L):homeHTML(L).replace(/<nav class="nav2">[\s\S]*<\/nav>$/,'')}</div>${nav2(VIEW===3?-1:VIEW===2?1:VIEW===1?2:0)}<div class="gb" id="gb"></div><div class="shade" id="shade"></div><div class="sheet" id="sheet"></div><div class="cel" id="cel" role="dialog" aria-label="Transfer gelukt"></div>`;swapShort(ph);fitAll(ph);const s2=ph.querySelector('.scr');if(s2)s2.scrollTop=top;}
+function phone(L){const ph=document.getElementById('phone');ph.classList.add('app');const sc=document.querySelector('#phone .scr');const top=sc?sc.scrollTop:0;if(VIEW===8){ph.innerHTML=`<div class="scr">${ngHTML(L)}<div style="height:16px"></div></div><div class="shade" id="shade"></div><div class="sheet" id="sheet"></div><div class="prs" id="prs" role="dialog" aria-label="Persconferentie"></div>`;fitAll(ph);const s3=ph.querySelector('.scr');if(s3)s3.scrollTop=top;return;}
+ph.innerHTML=`<div class="scr">${VIEW===7?standHTML(L):VIEW===6?clubHTML(L):VIEW===4?jtHTML(L,0):VIEW===5?jtHTML(L,1):VIEW===3?wedHTML(L):VIEW===2?teamHTML(L):VIEW===1?trfHTML(L):homeHTML(L).replace(/<nav class="nav2">[\s\S]*<\/nav>$/,'')}</div>${nav2(VIEW===7?3:VIEW>=3?-1:VIEW===2?1:VIEW===1?2:0)}<div class="gb" id="gb"></div><div class="shade" id="shade"></div><div class="sheet" id="sheet"></div><div class="cel" id="cel" role="dialog" aria-label="Transfer gelukt"></div><div class="rev" id="rev" role="dialog" aria-label="Nieuwe lichting"></div><div class="champ" id="chp" role="dialog" aria-label="Kampioen"></div>`;swapShort(ph);fitAll(ph);const s2=ph.querySelector('.scr');if(s2)s2.scrollTop=top;}
 const PH=document.getElementById('phone');
 PH.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('#prs')){document.getElementById('prs').classList.remove('open');VIEW=0;document.querySelectorAll('#tgl [data-v]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v==='0')));phone(LONG);return;}
+ if(t.closest('#ngo')){press();return;}
+ const ng=t.closest('[data-ng]');if(ng){const v=+ng.dataset.ng;if(v===9){VIEW=0;document.querySelectorAll('#tgl [data-v]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v==='0')));}else NG=Math.max(0,v);phone(LONG);PH.querySelector('.scr').scrollTop=0;return;}
+ const er=t.closest('[data-era]');if(er){NERA=+er.dataset.era;NG=2;phone(LONG);PH.querySelector('.scr').scrollTop=0;return;}
+ const ct=t.closest('[data-cty]');if(ct){NCTY=+ct.dataset.cty;NG=3;phone(LONG);PH.querySelector('.scr').scrollTop=0;return;}
+ const cl=t.closest('[data-cl]');if(cl){if(cl.dataset.free!=='1'){cl.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:250});return;}NCLUB=+cl.dataset.cl;NG=4;phone(LONG);PH.querySelector('.scr').scrollTop=0;return;}
+ const dif=t.closest('[data-dif]');if(dif){NDIFF=+dif.dataset.dif;phone(LONG);return;}
+ const su=t.closest('[data-sur]');if(su){NSURP=+su.dataset.sur;phone(LONG);return;}
+ const rf=t.closest('[data-rf]');if(rf){NRF=+rf.dataset.rf;phone(LONG);return;}
+ if(t.closest('#chp')){document.getElementById('chp').classList.remove('open');return;}
+ if(t.closest('#champ')){champion();return;}
+ const st=t.closest('[data-st]');if(st){STAB=+st.dataset.st;phone(LONG);PH.querySelector('.scr').scrollTop=0;return;}
+ const to=t.closest('[data-to]');if(to){const i=+to.dataset.to;TOPEN[i]=!TOPEN[i];phone(LONG);return;}
+ const yu=t.closest('[data-yu]');if(yu){YDONE[+yu.dataset.yu]='Uitgeleend voor een seizoen ✓ (groeit ×1,3)';phone(LONG);return;}
+ const ft=t.closest('[data-ft]');if(ft){FTAB=+ft.dataset.ft;phone(LONG);PH.querySelector('.scr').scrollTop=0;return;}
+ const fi=t.closest('[data-fi],[data-f]');if(fi){FSEL=+(fi.dataset.fi??fi.dataset.f);phone(LONG);const sh=document.getElementById('sheet');sh.innerHTML=facSheet(FSEL);sh.classList.add('open');document.getElementById('shade').classList.add('open');fitAll(sh);return;}
+ if(t.closest('#fbuild')){const f=FAC[FSEL];BUILD[f.k]={w:f.cost[1],t:f.cost[1]};DONEFX='';closeSheet();phone(LONG);return;}
+ if(t.closest('#fdone')){const f=FAC[FSEL];delete BUILD[f.k];f.lv=nextLv(f);DONEFX=`${f.n} klaar: nu ${lvTxt(f).toLowerCase()}. ${f.eff(f.lv)[0]}.`;closeSheet();phone(LONG);return;}
+ if(t.closest('#rev')){document.getElementById('rev').classList.remove('open');return;}
+ if(t.closest('#yrev')){reveal();return;}
+ const jt=t.closest('[data-jt]');if(jt){JT=+jt.dataset.jt;phone(LONG);PH.querySelector('.scr').scrollTop=0;return;}
+ const lv=t.closest('[data-lv]');if(lv){const [i,k]=lv.dataset.lv.split(':').map(Number);if(SQ[i][5]==='blessure'&&k>0)return;LVL[i]=k;phone(LONG);return;}
+ const al=t.closest('[data-all]');if(al){SQ.forEach((s,i)=>{LVL[i]=s[5]==='blessure'?0:+al.dataset.all;});phone(LONG);return;}
+ const tr=t.closest('[data-tr]');if(tr){const sh=document.getElementById('sheet');sh.innerHTML=trSheet(+tr.dataset.tr);sh.classList.add('open');document.getElementById('shade').classList.add('open');fitAll(sh);return;}
+ const yp=t.closest('[data-yp]');if(yp){YDONE[+yp.dataset.yp]='In de A-kern ✓';phone(LONG);return;}
+ const yx=t.closest('[data-yx]');if(yx){YDONE[+yx.dataset.yx]='Vertrokken';phone(LONG);return;}
  const wt=t.closest('[data-wt]');if(wt){WT=+wt.dataset.wt;if(WT!==0){clearInterval(LV.t);LV.run=0;}phone(LONG);PH.querySelector('.scr').scrollTop=0;return;}
  if(t.closest('#lgo')){if(LV.run){clearInterval(LV.t);LV.run=0;updLive(null);}else{if(LV.i>=EVS.length){liveReset();phone(LONG);}liveStart();updLive(null);}return;}
  const sp=t.closest('[data-spd]');if(sp){LV.spd=+sp.dataset.spd;PH.querySelectorAll('[data-spd]').forEach(b=>b.setAttribute('aria-pressed',String(b===sp)));if(LV.run)liveStart();return;}
@@ -563,46 +942,45 @@ PH.addEventListener('click',e=>{const t=e.target;
  if(t.closest('#send')&&!t.closest('#send').disabled){SENT=1;const sh=document.getElementById('sheet');sh.innerHTML=sheetHTML();fitAll(sh);return;}});
 PH.addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('ts-')){TS[e.target.id.slice(3)]=+e.target.value;const y=PH.querySelector('.scr').scrollTop;phone(LONG);PH.querySelector('.scr').scrollTop=y;const el=document.getElementById(e.target.id);if(el)el.focus();return;}if(e.target.id!=='rng')return;BID=+e.target.value;const r=LIST[SEL],v=PRICE(r),c=chance(BID,v),col=c<40?'#ff8a7a':c<70?'#f3d27a':'#2bd46b';document.getElementById('bamt').textContent=fmt(BID);const ch=document.getElementById('bch');ch.textContent=c+'% kans';ch.style.color=col;const s=document.getElementById('send');s.disabled=BID>23;s.textContent=BID>23?'Te weinig budget':'Bod versturen';});
 PH.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.rw')){e.preventDefault();openSheet(+e.target.closest('.rw').dataset.i);}if(e.key==='Escape'){closeSheet();document.getElementById('cel').classList.remove('open');}});
-document.getElementById('tgl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v!==undefined){VIEW=+b.dataset.v;document.querySelectorAll('#tgl [data-v]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}else{LONG=+b.dataset.l;document.querySelectorAll('#tgl [data-l]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}phone(LONG);});
+document.getElementById('tgl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v!==undefined){VIEW=+b.dataset.v;if(VIEW===8)NG=0;document.querySelectorAll('#tgl [data-v]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}else{LONG=+b.dataset.l;document.querySelectorAll('#tgl [data-l]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}phone(LONG);});
 const mini=h=>`<div style="position:absolute;inset:10px;border-radius:14px;background:radial-gradient(120% 60% at 50% 0%,#24313a,#0e1418 70%);overflow:hidden">${h}</div>`;
 const R3=PL.slice(0,3);
 const rowA=`<div class="rows" style="padding:14px 12px 0">${R3.map(r=>`<div class="rw"><span class="ps">${r[0]}</span><span class="av">${head(r[8])}</span><div class="nm"><b>${r[1]}</b><small style="white-space:nowrap;overflow:hidden">${r[3]} · ${r[4]} jaar</small></div><div class="sc"><b>${r[5]}</b><small>${r[7]}</small></div></div>`).join('')}</div>`;
 const rowB=`<div style="display:grid;gap:8px;padding:12px 12px 0">${R3.slice(0,2).map((r,i)=>`<div style="display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:4px 10px 4px 6px;background:linear-gradient(95deg,#1b242a,#12181c);clip-path:polygon(0 0,100% 0,100% 100%,2.5% 100%)">${card({w:44,v:r[8],r:r[5],p:r[0],n:r[1].toUpperCase(),t:r[5]>=75?'gold':'silver'})}<div><b style="display:block;font:800 18px/1.1 'Barlow Condensed'">${r[1]}</b><small style="font:500 13px Barlow;color:#a9b4ba">${r[3]} · ${r[4]} jaar</small></div><b style="font:800 18px 'Barlow Condensed';color:#f3d27a;white-space:nowrap">${r[7]}</b></div>`).join('')}</div>`;
 const rowC=`<div style="position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:6px">${R3.map(r=>`<div style="text-align:center">${card({w:74,v:r[8],r:r[5],p:r[0],n:r[1].toUpperCase(),t:r[5]>=75?'gold':'silver'})}<div style="font:800 14px 'Barlow Condensed';color:#f3d27a;margin-top:2px">${r[7]}</div></div>`).join('')}</div>`;
 const sheet=(inner,h)=>mini(`<div style="position:absolute;inset:0;background:rgba(0,0,0,.45)"></div><div style="position:absolute;left:0;right:0;bottom:0;height:${h}px;background:linear-gradient(180deg,#1b242a,#10171b);border-top:2px solid #c9a24a;border-radius:16px 16px 0 0;padding:10px 12px">${inner}</div>`);
-const evM=(m,txt,g)=>`<div style="display:grid;grid-template-columns:30px 1fr;gap:6px;padding:5px 8px;background:${g?'linear-gradient(95deg,#3a3221,#161a1c)':'#1b242a'};${g?'border-left:3px solid #f3d27a;':''}font:500 12px/1.35 Barlow"><b style="font:800 13px 'Barlow Condensed';color:#a9b4ba;text-align:right">${m}'</b><span>${txt}</span></div>`;
 const Q=[
- {id:'live',t:'Hoe ziet het live verslag eruit?',why:'Je wilde live tekst bij toppers, derby’s en finales. Tik hierboven op Start om het te zien. Er zijn twee andere manieren.',o:[
-  {l:'Tekstverslag',d:'Zoals hierboven: scorebord, drukbalk en een lijst met momenten die binnenschuift. Snelheid 1×, 2× of 4×.',v:mini(`<div style="position:absolute;left:10px;right:10px;top:10px;display:grid;gap:4px">${evM(51,'<b>GOAL! Nilsson</b> rondt een counter af.',1)}${evM(38,'Mignolet redt knap.')}${evM(31,'Dolberg kopt op de lat!')}${evM(23,'<b>GOAL! Tzolis</b> krult hem binnen.',1)}</div>`)},
-  {l:'Tekst + mini-veld',d:'Bovenaan een klein veld met een bolletje dat de bal volgt en pijlen bij aanvallen. Daaronder de tekst.',v:mini(`<div style="position:absolute;left:10px;right:10px;top:10px;height:78px;border-radius:6px;background:repeating-linear-gradient(90deg,#1d7a45 0 24px,#1a6e3e 24px 48px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)"><span style="position:absolute;left:50%;top:0;bottom:0;border-left:2px solid rgba(255,255,255,.3)"></span><i style="position:absolute;left:72%;top:40%;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff"></i><svg viewBox="0 0 100 40" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="M40 28 Q55 10 70 18" stroke="#f3d27a" stroke-width="1.5" fill="none" stroke-dasharray="3 2"/></svg></div><div style="position:absolute;left:10px;right:10px;top:96px;display:grid;gap:4px">${evM(51,'<b>GOAL! Nilsson</b>',1)}${evM(38,'Mignolet redt knap.')}</div>`)},
-  {l:'Alleen grote momenten',d:'Geen doorlopende tekst. Alleen goals, kaarten en grote kansen schuiven als kaartjes binnen. Rustig en snel.',v:mini(`<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px"><div style="display:flex;gap:8px;align-items:center;padding:6px 12px;background:linear-gradient(95deg,#3a3221,#161a1c);border:1px solid #8d7639;border-radius:10px">${card({w:36,v:0,r:82})}<div style="font:800 15px 'Barlow Condensed'">23' GOAL · TZOLIS<br><span style="font:600 12px Barlow;color:#c7d0d5">1 – 0</span></div></div><div style="padding:5px 12px;background:#1b242a;border-radius:10px;font:700 13px Barlow">14' 🟨 Hazard</div></div>`)}
+ {id:'menu',t:'Hoe ziet het hoofdmenu eruit?',why:'Het eerste wat je ziet als je het spel opent. Hierboven: een stadion bij nacht met KAMPIOENEN in goud, je laatste carrière om verder te spelen, grote knoppen en je trainersniveau.',o:[
+  {l:'Stadion + knoppen',d:'Zoals hierboven: stadionscène bovenaan, "Verder spelen" met je club, knoppen en je trainersniveau.',v:mini(`<div style="position:absolute;left:0;right:0;top:0;height:60px;background:linear-gradient(180deg,#05090c,#14261c);display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px"><b style="font:italic 800 22px 'Barlow Condensed';color:#f3d27a;letter-spacing:.06em">KAMPIOENEN</b></div><div style="position:absolute;left:10px;right:10px;top:68px;display:grid;gap:5px"><div style="height:24px;box-shadow:inset 0 0 0 1px #c9a24a;background:#1b242a"></div><div style="height:22px;background:linear-gradient(180deg,#f9e08f,#d6a538)"></div><div style="height:22px;background:#1b242a"></div></div>`)},
+  {l:'Verder spelen groot',d:'Je laatste carrière als grote kaart met clublogo, stand en je beste speler. Nieuw spel en de rest kleiner eronder.',v:mini(`<div style="position:absolute;left:10px;right:10px;top:12px;height:86px;padding:8px;box-shadow:inset 0 0 0 2px #c9a24a;background:linear-gradient(105deg,#1f2b33,#10171b);display:flex;gap:8px;align-items:center">${crest(40)}<div style="flex:1;font:800 16px 'Barlow Condensed'">CLUB BRUGGE<br><span style="font:600 11px Barlow;color:#a9b4ba">2033/34 · 2e</span></div>${card({w:46,v:0,r:82})}</div><div style="position:absolute;left:10px;right:10px;top:106px;display:grid;grid-template-columns:1fr 1fr;gap:5px"><div style="height:24px;background:linear-gradient(180deg,#f9e08f,#d6a538)"></div><div style="height:24px;background:#1b242a"></div></div>`)},
+  {l:'Strak en eenvoudig',d:'Geen scène: titel, en vier grote knoppen onder elkaar. Snel en rustig.',v:mini(`<div style="position:absolute;left:10px;right:10px;top:14px;text-align:center;font:italic 800 22px 'Barlow Condensed';color:#f3d27a">KAMPIOENEN</div><div style="position:absolute;left:10px;right:10px;top:48px;display:grid;gap:5px">${[0,1,2,3].map(i=>`<div style="height:20px;background:${i?'#1b242a':'linear-gradient(180deg,#f9e08f,#d6a538)'}"></div>`).join('')}</div>`)}
  ]},
- {id:'na',t:'Wat zie je na een gewone gesimuleerde speeldag?',why:'Bij de meeste wedstrijden kijk je niet live. Na DOORGAAN moet je snel verder kunnen, maar toch zien wat er gebeurde.',o:[
-  {l:'Korte uitslagkaart',d:'Een kaart over het scherm: score, doelpuntenmakers en man van de match. Tik en je bent terug op Home.',v:mini(`<div style="position:absolute;inset:0;background:rgba(0,0,0,.45)"></div><div style="position:absolute;left:20px;right:20px;top:24px;padding:10px;border-radius:12px;background:linear-gradient(180deg,#1d2830,#10171b);border:2px solid #c9a24a;text-align:center"><b style="font:800 30px 'Barlow Condensed'">2 – 1</b><div style="font:600 12px Barlow;color:#c7d0d5">Tzolis, Nilsson · Dolberg</div><div style="font:italic 800 13px 'Barlow Condensed';color:#f3d27a;margin-top:4px">MAN VAN DE MATCH · TZOLIS 8,6</div></div>`)},
-  {l:'Speelronde-scherm',d:'Het scherm "Speelronde" van hierboven: jouw uitslag, alle andere uitslagen en de stand met pijltjes.',v:mini(`<div style="position:absolute;left:10px;right:10px;top:12px;display:grid;gap:4px">${[['Club Brugge','2 – 1','Anderlecht',1],['Union','1 – 1','Genk',0],['Gent','3 – 0','Westerlo',0]].map(r=>`<div style="display:grid;grid-template-columns:1fr 40px 1fr;gap:4px;padding:5px 6px;font:600 12px Barlow;background:${r[3]?'#3a3221':'#1b242a'};color:${r[3]?'#f3d27a':'#f6f1e3'}"><span style="text-align:right;white-space:nowrap;overflow:hidden">${r[0]}</span><b style="text-align:center">${r[1]}</b><span style="white-space:nowrap;overflow:hidden">${r[2]}</span></div>`).join('')}<div style="font:700 12px Barlow;color:#2bd46b;margin-top:4px">Stand: 2e ↑1</div></div>`)},
-  {l:'Alleen op Home',d:'Geen extra scherm. De uitslag staat bovenaan Home in de banner tot de volgende speeldag. Snelst.',v:mini(`<div style="position:absolute;left:10px;right:10px;top:30px;height:62px;clip-path:polygon(0 0,100% 0,100% 100%,5% 100%);background:linear-gradient(105deg,#1f2b33,#10171b);box-shadow:inset 0 0 0 2px #c9a24a;padding:8px 12px;font:italic 800 13px 'Barlow Condensed';color:#f3d27a">VORIGE: 2 – 1 TEGEN ANDERLECHT<div style="font:800 22px/1.1 'Barlow Condensed';font-style:normal;color:#fff">VOLGENDE: GENK UIT</div></div><div style="position:absolute;left:10px;right:10px;top:104px;height:30px;background:linear-gradient(180deg,#f9e08f,#d6a538);clip-path:polygon(3% 0,100% 0,97% 100%,0 100%)"></div>`)}
+ {id:'era',t:'Hoe kies je het tijdperk?',why:'Hierboven: vier grote kaarten met het jaartal, één zin en drie kaarten van sterren uit die tijd.',o:[
+  {l:'Grote kaarten onder elkaar',d:'Zoals hierboven. Alle vier zichtbaar, tik er een.',v:mini(`<div style="position:absolute;left:10px;right:10px;top:8px;display:grid;gap:5px">${ERAS2.map(e=>`<div style="height:28px;padding:2px 8px;background:linear-gradient(110deg,${e[3]},#10171b 75%);font:italic 800 18px 'Barlow Condensed'">${e[0]}</div>`).join('')}</div>`)},
+  {l:'Tijdlijn',d:'Een lijn van 1997 tot nu met vier punten. Tik een jaar en eronder verschijnt de uitleg en de sterren.',v:mini(`<div style="position:absolute;left:14px;right:14px;top:40px;display:flex;justify-content:space-between;align-items:center">${ERAS2.map((e,i)=>`<div style="text-align:center;font:800 13px 'Barlow Condensed'"><span style="display:block;width:18px;height:18px;border-radius:50%;margin:0 auto 4px;background:${i===1?'#f3d27a':'#1b242a'};border:2px solid #f3d27a"></span>${e[0].slice(0,4)}</div>`).join('<i style="flex:1;height:3px;background:#3a4a54;margin-bottom:18px"></i>')}</div><div style="position:absolute;left:14px;right:14px;top:96px;font:600 12px Barlow;color:#c7d0d5">Ronaldinho, Henry en een jonge Messi.</div>`)},
+  {l:'Kaarten om te swipen',d:'Eén tijdperk groot in beeld met een grote scène, swipe naar het volgende.',v:mini(`<div style="position:absolute;left:24px;right:24px;top:12px;bottom:12px;background:linear-gradient(160deg,${ERAS2[1][3]},#10171b);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px"><b style="font:italic 800 32px 'Barlow Condensed'">2005/06</b><span style="font:600 11px Barlow;color:#c7d0d5">‹ swipe ›</span></div>`)}
  ]},
- {id:'cijfers',t:'Hoe zie je de cijfers van je spelers?',why:'Na elke wedstrijd krijgt elke speler een cijfer. Hierboven bij Verslag staat een lijst. Er zijn andere manieren.',o:[
-  {l:'Lijst met bolletjes',d:'Zoals bij Verslag: van hoog naar laag, groen 8+, goud 6,5+, rood lager. Met goals, assists en kaarten erbij.',v:mini(`<div style="position:absolute;left:10px;right:10px;top:12px;display:grid;gap:4px">${[['Tzolis',8.6],['Nilsson',7.9],['Vanaken',7.8],['Jutglà',6.1]].map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;background:#1b242a;font:700 13px Barlow"><span>${r[0]}</span><b style="background:${rcol(r[1])};color:#10161a;border-radius:999px;padding:0 8px;font:800 14px 'Barlow Condensed'">${String(r[1]).replace('.',',')}</b></div>`).join('')}</div>`)},
-  {l:'Op het veld',d:'De opstelling op het veld met het cijfer onder elke kaart. Je ziet meteen welke linie goed of slecht speelde.',v:mini(`<div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg,#1d7a45 0 30px,#1a6e3e 30px 60px)"></div><div style="position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:10px">${[[0,82,'TZOLIS',8.6],[2,79,'VANAKEN',7.8],[1,74,'JUTGLÀ',6.1]].map(x=>`<div style="text-align:center">${card({w:52,v:x[0],r:x[1],n:x[2]})}<b style="display:inline-block;margin-top:2px;background:${rcol(x[3])};color:#10161a;border-radius:999px;padding:0 8px;font:800 14px 'Barlow Condensed'">${String(x[3]).replace('.',',')}</b></div>`).join('')}</div>`)},
-  {l:'Alleen top 3 en slechtste',d:'De drie besten als kaarten op een podium, en de slechtste speler apart. De rest via "Alle cijfers".',v:mini(`<div style="position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end;gap:4px;padding-bottom:16px">${[[1,79,'VANAKEN',7.8,30],[0,82,'TZOLIS',8.6,50],[2,76,'NILSSON',7.9,20]].map(x=>`<div style="text-align:center">${card({w:50,v:x[0],r:x[1],n:x[2]})}<div style="height:${x[4]}px;background:linear-gradient(180deg,#3a3221,#1b1a14);border-top:2px solid #f3d27a;font:800 14px 'Barlow Condensed';color:#f3d27a">${String(x[3]).replace('.',',')}</div></div>`).join('')}<div style="margin-left:10px;text-align:center;font:700 12px Barlow;color:#ff8a7a">slechtste<br>Jutglà 6,1</div></div>`)}
+ {id:'slot',t:'Hoe zie je clubs die nog op slot zitten?',why:'Je mag alleen clubs kiezen tot jouw trainersniveau. Hierboven staan vergrendelde clubs gedempt met een slotje, hun niveau en hoeveel punten je nog nodig hebt. Tik er een: hij schudt nee.',o:[
+  {l:'Gedempt met slotje',d:'Zoals hierboven: alle clubs zichtbaar, vergrendelde gedempt met niveau en "nog X punten".',v:mini(`<div style="position:absolute;left:10px;right:10px;top:16px;display:grid;gap:5px">${[['STVV','✓ vrij',1],['OH Leuven','🔒 nog 54 pt',0],['Club Brugge','🔒 nog 574 pt',0]].map(r=>`<div style="display:flex;justify-content:space-between;padding:6px 8px;background:#1b242a;font:700 13px Barlow;opacity:${r[2]?1:.55}"><span>${r[0]}</span><span style="color:${r[2]?'#2bd46b':'#a9b4ba'}">${r[1]}</span></div>`).join('')}</div>`)},
+  {l:'Alleen vrije clubs',d:'Je ziet alleen de clubs die je mag kiezen, met onderaan "nog 34 clubs op slot".',v:mini(`<div style="position:absolute;left:10px;right:10px;top:16px;display:grid;gap:5px">${['SK Beveren','STVV','Dender'].map(r=>`<div style="padding:6px 8px;background:#1b242a;font:700 13px Barlow">${r}</div>`).join('')}<div style="text-align:center;font:700 12px Barlow;color:#a9b4ba">🔒 nog 34 clubs op slot</div></div>`)},
+  {l:'Volgende ontgrendeling apart',d:'Vrije clubs in een lijst, en bovenaan een kaart "Volgende: OH Leuven, Mechelen · nog 54 punten" als doel.',v:mini(`<div style="position:absolute;left:10px;right:10px;top:12px;padding:8px;background:linear-gradient(95deg,#3a3221,#161a1c);border:1px solid #8d7639;font:700 12px Barlow"><b style="font:italic 800 14px 'Barlow Condensed';color:#f3d27a">VOLGENDE</b><br>OH Leuven, Mechelen · nog 54 punten</div><div style="position:absolute;left:10px;right:10px;top:70px;display:grid;gap:5px">${['SK Beveren','STVV'].map(r=>`<div style="padding:6px 8px;background:#1b242a;font:700 13px Barlow">${r}</div>`).join('')}</div>`)}
  ]},
- {id:'goal',t:'Wat gebeurt er bij een goal in het live verslag?',why:'Hierboven komt er een gouden GOAL!-banner in beeld. Hoeveel feest mag het zijn?',o:[
-  {l:'Gouden banner',d:'Zoals hierboven: een korte schuine banner GOAL! met de nieuwe stand, 1,5 seconde.',v:`<div style="position:absolute;inset:0;display:flex;justify-content:center;align-items:center"><b style="display:inline-block;padding:6px 24px;font:italic 800 40px/1 'Barlow Condensed';color:#2b1e05;background:linear-gradient(180deg,#f9e08f,#d6a538);clip-path:polygon(5% 0,100% 0,95% 100%,0 100%)">GOAL!</b></div>`},
-  {l:'Banner + kaart van de maker',d:'De banner, plus de kaart van de doelpuntenmaker die ernaast schuift. Iets langer, meer feest.',v:`<div style="position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:8px"><b style="display:inline-block;padding:6px 16px;font:italic 800 34px/1 'Barlow Condensed';color:#2b1e05;background:linear-gradient(180deg,#f9e08f,#d6a538);clip-path:polygon(5% 0,100% 0,95% 100%,0 100%)">GOAL!</b>${card({w:70,v:0,r:82})}</div>`},
-  {l:'Geen viering',d:'De goal staat gewoon in de lijst, in goud. Niets springt in beeld.',v:mini(`<div style="position:absolute;left:10px;right:10px;top:50px">${evM(23,'<b>GOAL! Tzolis</b> krult hem binnen.',1)}</div>`)}
+ {id:'start',t:'Wat gebeurt er als je een carrière start?',why:'Tik hierboven door tot het einde en druk op START CARRIÈRE.',o:[
+  {l:'Persconferentie',d:'Zoals in het voorbeeld: "Nieuwe trainer voor SK Beveren", microfoons, flitsen en één zin van jou. Tik en je bent op Home.',v:mini(`<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px"><b style="font:italic 800 18px 'Barlow Condensed';color:#f3d27a;text-align:center">NIEUWE TRAINER<br>VOOR SK BEVEREN</b><div style="width:140px;height:10px;border-radius:3px;background:#3a4a54"></div></div><span style="position:absolute;right:20px;top:20px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 20px 8px rgba(255,255,255,.6)"></span>`)},
+  {l:'Bestuursdoelen',d:'Een scherm met je bestuur en de doelen voor dit seizoen, dan naar Home.',v:mini(`<div style="position:absolute;left:12px;right:12px;top:24px;padding:10px;background:#121a1f;border:1px solid #2c3840;font:600 12px/1.6 Barlow"><b style="font:italic 800 15px 'Barlow Condensed';color:#f3d27a">DOELEN 2026/27</b><br>✓ Promotie binnen 2 seizoenen<br>✓ Budget niet overschrijden<br>✓ 2 jeugdspelers in de A-kern</div>`)},
+  {l:'Meteen naar Home',d:'Geen tussenscherm. Je bent meteen klaar om te spelen.',v:mini(`<div style="position:absolute;inset:0;display:flex;justify-content:center;align-items:center;font:800 16px 'Barlow Condensed';color:#c7d0d5">START → HOME</div>`)}
  ]}
 ];
 const pick={},notes={},Lt='ABCD';
 const qs=document.getElementById('qs');
-qs.innerHTML=Q.map((q,qi)=>`<section class="q" id="q-${q.id}"><div class="qh"><span class="qn">${qi+1}</span><h2>${q.t}</h2></div><p class="why">${q.why}${q.multi?'':' Eén keuze.'}</p><div class="opts">${q.o.map((o,oi)=>`<button type="button" class="opt" data-q="${qi}" data-o="${oi}" aria-pressed="false"><div class="vis">${o.v}</div><div class="lt"><span class="ltr">${Lt[oi]}</span><b>${o.l}</b></div><p>${o.d}</p></button>`).join('')}</div><textarea class="note" data-q="${qi}" rows="1" placeholder="Opmerking (mag leeg)"></textarea></section>`).join('')+`<section class="q"><div class="qh"><span class="qn">5</span><h2>Wedstrijd W1: hoeveel op 10?</h2></div><p class="why">Je eerste cijfer voor Wedstrijd. Typ ook wat je nog stoort en niet in de keuzes stond.</p><textarea class="note" data-q="4" rows="2" placeholder="Bv. 7/10, ..."></textarea></section>`;
+qs.innerHTML=Q.map((q,qi)=>`<section class="q" id="q-${q.id}"><div class="qh"><span class="qn">${qi+1}</span><h2>${q.t}</h2></div><p class="why">${q.why}${q.multi?'':' Eén keuze.'}</p><div class="opts">${q.o.map((o,oi)=>`<button type="button" class="opt" data-q="${qi}" data-o="${oi}" aria-pressed="false"><div class="vis">${o.v}</div><div class="lt"><span class="ltr">${Lt[oi]}</span><b>${o.l}</b></div><p>${o.d}</p></button>`).join('')}</div><textarea class="note" data-q="${qi}" rows="1" placeholder="Opmerking (mag leeg)"></textarea></section>`).join('')+`<section class="q"><div class="qh"><span class="qn">5</span><h2>Nieuw spel N1: hoeveel op 10?</h2></div><p class="why">Je eerste cijfer voor het hoofdmenu en nieuw spel. Typ ook wat je nog stoort en niet in de keuzes stond.</p><textarea class="note" data-q="4" rows="2" placeholder="Bv. 7/10, ..."></textarea></section>`;
 const sum=document.getElementById('sum'),out=document.getElementById('out');
 function txt(){return Q.map((q,i)=>{const p=pick[i]||[];return (i+1)+'. '+(p.length?p.map(o=>Lt[o]+' ('+q.o[o].l+')').join(', '):'nog niet gekozen')+(notes[i]?' · '+notes[i]:'');}).join('\n')+'\n5. '+(notes[4]||'');}
-function upd(){document.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',String((pick[b.dataset.q]||[]).includes(+b.dataset.o))));const n=Q.filter((q,i)=>(pick[i]||[]).length).length;sum.innerHTML=`<b>${n} van ${Q.length}</b> gekozen · `+Q.map((q,i)=>(i+1)+': '+((pick[i]||[]).map(o=>Lt[o]).join('+')||'–')).join(' &nbsp; ');out.value=txt();try{localStorage.setItem('kk-w1',JSON.stringify({pick,notes}));}catch(e){}}
+function upd(){document.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',String((pick[b.dataset.q]||[]).includes(+b.dataset.o))));const n=Q.filter((q,i)=>(pick[i]||[]).length).length;sum.innerHTML=`<b>${n} van ${Q.length}</b> gekozen · `+Q.map((q,i)=>(i+1)+': '+((pick[i]||[]).map(o=>Lt[o]).join('+')||'–')).join(' &nbsp; ');out.value=txt();try{localStorage.setItem('kk-n1',JSON.stringify({pick,notes}));}catch(e){}}
 qs.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const qi=+b.dataset.q,oi=+b.dataset.o,cur=pick[qi]||[];pick[qi]=Q[qi].multi?(cur.includes(oi)?cur.filter(x=>x!==oi):cur.concat(oi).sort()):(cur[0]===oi?[]:[oi]);upd();});
 qs.addEventListener('input',e=>{if(e.target.classList.contains('note')){notes[e.target.dataset.q]=e.target.value.trim();upd();}});
 document.getElementById('cp').addEventListener('click',async()=>{out.hidden=false;out.value=txt();out.select();let ok=false;try{await navigator.clipboard.writeText(out.value);ok=true;}catch(e){}const c=document.getElementById('cp');c.textContent=ok?'Gekopieerd ✓':'Selecteer en kopieer';setTimeout(()=>{c.textContent='Kopieer antwoord';},2200);});
-try{const sv=JSON.parse(localStorage.getItem('kk-w1')||'null');if(sv){Object.assign(pick,sv.pick||{});Object.assign(notes,sv.notes||{});document.querySelectorAll('.note').forEach(t=>{if(notes[t.dataset.q])t.value=notes[t.dataset.q];});}}catch(e){}
+try{const sv=JSON.parse(localStorage.getItem('kk-n1')||'null');if(sv){Object.assign(pick,sv.pick||{});Object.assign(notes,sv.notes||{});document.querySelectorAll('.note').forEach(t=>{if(notes[t.dataset.q])t.value=notes[t.dataset.q];});}}catch(e){}
 phone(0);upd();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{phone(LONG);});
 }
