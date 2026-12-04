@@ -162,7 +162,11 @@ Code: `trf20.js` (zoeken, bieden, Wil komen), `flags20.js` (vlaggen en wapens) e
 - **Vlaggen:** alle 132 nationaliteiten uit de gegevens zijn getekend (een onbekende code wordt een grijze vlag met de code). Ze staan op de spelerskaart, in spelersrijen (20x14) naast club en leeftijd, in het spelersblad met de landnaam, bij Interlands en op de Wereldranglijst.
 - **Wil komen:** komt als zijn score ≤ sterkte van je club + 4 (31 jaar of ouder +4, vrije speler +2, uit een duidelijk sterkere competitie −2). Een basisspeler van een club die minstens 5 sterker is, komt alleen als hij 31 of ouder is. Dezelfde regel voor de teller, de schakelaar, het blad (✓ of ✗ met de reden) en het bieden.
 
-## 10. Wat nog beter kan
+## 10. Versie 17: gezichtjes van echte spelers
+
+Echte spelers krijgen hun echte huidskleur, haarkleur, kapsel en baard (tabel `LOOK`, 526 spelers bij de start), in elk tijdperk hetzelfde. Wie niet zeker gekend is, houdt zijn gezichtje uit de seed: liever geen uiterlijk dan een fout. Bij je eigen spelers kan je het gezicht zelf aanpassen (knop Uiterlijk op de spelerskaart en in Speler aanpassen): blad met een grote voorbeeldkop en knoppen voor huidskleur (6), haarkleur (6), kapsel (6) en baard (3), met "Echt uiterlijk"/"Standaard" en Opslaan.
+
+## 11. Wat nog beter kan
 
 - Het live verslag kan nog een eigen veldje met de positie van de bal krijgen.
 - De liggende weergave heeft nog geen eigen ontwerp: ze gebruikt de oude schermen in het nieuwe palet.

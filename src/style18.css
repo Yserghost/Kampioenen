@@ -651,3 +651,11 @@ body.n18 .tbl .nm, body.n18 .itbl .nm{ white-space:normal !important; overflow:v
 small .n-flag, .n-natl .n-flag{ margin-right:2px; }
 .n-natc{ display:inline-flex; align-items:center; gap:4px; } .n-natc .n-flag{ vertical-align:middle; }
 .n-cr{ display:inline-block; vertical-align:middle; filter:drop-shadow(0 1px 2px rgba(0,0,0,.4)); }
+/* ================= Versie 17: editor Uiterlijk ================= */
+.n-lkh{ display:flex; align-items:baseline; gap:12px; padding-right:44px; } .n-lkh h3{ margin:0; font:italic 800 26px var(--n-hc); color:#f3d27a; } .n-lkh p{ margin:0; font:700 17px var(--n-b); color:#f6f1e3; min-width:0; }
+.n-lkpv{ display:flex; justify-content:center; margin:8px 0 2px; } .n-lkpv .n-av{ border:3px solid #c9a24a; box-shadow:0 6px 18px rgba(0,0,0,.45); }
+.n-lkrow{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; } .n-lkbd{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+.n-lkb{ display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:4px 6px; border-radius:9px; border:1px solid #3a4a54; background:#151d22; color:#f6f1e3; font:700 15px var(--n-b); }
+.n-lkb i{ flex:none; width:18px; height:18px; border-radius:50%; border:1px solid rgba(255,255,255,.35); } .n-lkb span{ min-width:0; }
+.n-lkb.on{ background:#2b2616; border-color:#f3d27a; color:#f3d27a; }
+.btnb.lkbtn{ border-color:#c9a24a; }

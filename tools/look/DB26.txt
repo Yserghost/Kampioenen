@@ -1,0 +1,54 @@
+# Uiterlijk 2026/27 (zie tools/look.js). Alleen spelers die ik echt ken; twijfel = leeg.
+Club Brugge|Mignolet=1dk1; Vanaken=1bk1; Onyedika=5zh0; Tzolis=2zk1; Mechele=1dk2; Ordóñez=5zh0
+Arsenal|Raya=2dk1; Kepa=2dk1; Saliba=5zh0; Gabriel=3zk2; Timber=4zh0; Calafiori=2dk2; Hincapié=4zh1; Rice=2dk0; Ødegaard=1bk1; Zubimendi=2dk0; Merino=2dk2; Eze=5zh1; Saka=5zh0; Gyökeres=2dk1; Madueke=5zh0; Trossard=2dk2; Havertz=1bk0; Bruno Guimarães=3zk1; Konsa=5zh0
+Aston Villa|Pau Torres=2dk1; Kamara=5zh0; Onana=5zh0; Sancho=5zh0; Jackson=5zh0
+AFC Bournemouth|Semenyo=5zh0
+Brighton|Dunk=2dk2; Mitoma=2zk0; Welbeck=5zh1
+Chelsea|Fofana=5zh1; Colwill=2dk0; Reece James=5zh1; Gusto=5zh0; Caicedo=5zh0; Lavia=5zh0; Garnacho=2dk0; Martínez=2zk1
+Crystal Palace|Guéhi=5zh0; Mateta=5zh1; Sarr=5zh1; Kamada=2zk0
+Everton|Gueye=5zh0; Grealish=2bk1
+Fulham|Iwobi=5zh1
+Liverpool|Alisson=2dk2; Van Dijk=4zh2; Frimpong=5zh0; Gomez=5zh1; Mac Allister=2rk1; Gravenberch=5zh0; Szoboszlai=1lk0; Wirtz=1bk0; Isak=4zh0; Gakpo=5zh0; Chiesa=2dk0; Barcola=5zh0
+Manchester City|Donnarumma=2zk1; Dias=2zk2; Gvardiol=2dk0; Aké=4zh0; Foden=1bk0; Cherki=3zc0; Kovačić=2dk1; Haaland=1ll0; Doku=5zh0
+Manchester United|Maguire=2dk1; Bruno Fernandes=2dk1; Casemiro=3zk1; Mainoo=5zh0; Mount=2dk0; Mbeumo=5zh0; Amad=5zh0; Tielemans=2bk1
+Newcastle United|Trippier=2dk1; Joelinton=4zh1; Elanga=5zh0; Wissa=5zh0
+Tottenham Hotspur|Udogie=5zh0; Bissouma=5zh0; Maddison=2bk1; Kudus=5zh0; Solanke=5zh0; Marmoush=3zk1
+Athletic Club|Unai Simón=2dk1; Nico Williams=5zh0; Iñaki Williams=5zh1; Sancet=2dk0
+Atlético Madrid|Oblak=1bk1; Koke=2bk1; Griezmann=2bk1; Julián Álvarez=2dk0
+FC Barcelona|Ter Stegen=1bk1; Cubarsí=2dk0; Koundé=4zh0; Balde=5zh0; Pedri=2dk0; De Jong=1bk0; Gavi=2dk0; Dani Olmo=2dk0; Yamal=4zh0; Rashford=5zh1; Rodri=2dk1
+Celta Vigo|Iago Aspas=2dk1
+Real Betis|Isco=2dk2
+Real Madrid|Courtois=1bk1; Militão=4zh1; Rüdiger=5zh1; Alaba=4zh0; Mendy=5zh1; Alexander-Arnold=3zh0; Carvajal=2dk1; Valverde=3zk1; Tchouaméni=5zh0; Camavinga=5zc0; Bellingham=4zh0; Güler=2dk0; Mbappé=4zx0; Vinícius=5zc0; Rodrygo=4zh0; Bernardo Silva=2dk1; Konaté=5zh1; Dumfries=5zh0; Cucurella=2dc0
+Real Sociedad|Kubo=2zk0; Oyarzabal=2dk0
+Sevilla|Azpilicueta=2dk0; Alexis Sánchez=3zk1
+Villarreal|Parejo=2dk2; Pépé=5zh0
+Bayern München|Neuer=1lk0; Upamecano=5zh0; Tah=4zh0; Kim Min-jae=2zk0; Davies=5zh0; Kimmich=1bk0; Goretzka=1bk1; Musiala=4zh0; Gnabry=4zh0; Olise=4zh0; Díaz=4zc0; Kane=2bk0
+Bayer Leverkusen|Tapsoba=5zh0
+Eintracht Frankfurt|Götze=2dk0; Batshuayi=5zh1; Doan=2zk0
+Borussia Dortmund|Brandt=1bk1; Adeyemi=4zh0; Guirassy=5zh1; Bellingham=4zh0
+RB Leipzig|Lukeba=5zh0
+Atalanta|De Ketelaere=1lk0; Lookman=5zh0
+Bologna|Immobile=2dk1
+Como|Morata=2dk1
+Fiorentina|De Gea=2dk2; Kean=5zh0; Dzeko=2dk1
+Inter|Bastoni=2dk1; Akanji=4zh0; Barella=2dk1; Çalhanoğlu=2dk2; Mkhitaryan=2dk2; Lautaro Martínez=2dk2; Thuram=5zh0; Stones=2bk0
+Juventus|Bremer=4zh1; Thuram=5zh0; Yıldız=2dk0
+Lazio|Guendouzi=3zc0; Pedro=2dk1
+AC Milan|Maignan=5zh1; Tomori=5zh0; Modrić=1bl0; Rabiot=2dl1; Fofana=5zh0; Loftus-Cheek=5zh0; Pulisic=1bk0; Leão=4zh0; Nkunku=5zh0
+Napoli|McTominay=1dk0; Anguissa=5zh1; De Bruyne=1rk1; Lukaku=5zh1; Højlund=1lk0
+Roma|Ndicka=5zh0; Dybala=2dk0
+Torino|Zapata=5zh1
+Paris Saint-Germain|Marquinhos=3zk1; Pacho=5zh0; Hakimi=3zh0; Nuno Mendes=4zh0; Zaïre-Emery=5zh0; Vitinha=2dk0; João Neves=2dk0; Fabián Ruiz=2dk1; Lee Kang-in=2zk0; Dembélé=5zh0; Kvaratskhelia=2dl0; Doué=5zh0; Ferran Torres=2dk0
+Olympique de Marseille|Aubameyang=5zh1
+AS Monaco|Minamino=2zk0; Pogba=5zh0; Fati=4zh0
+LOSC Lille|Giroud=2bk1
+Olympique Lyonnais|Tolisso=4zh0
+RC Lens|Edouard=5zh0
+Stade Rennais|Embolo=5zh0
+PSV|Perišić=2dk1
+Feyenoord|Timber=4zh0; Hwang=2zk0; Ueda=2zk0
+Ajax|Itakura=2zk0
+FC Utrecht|Haller=5zh1
+RSC Anderlecht|Dolberg=1lk0
+KRC Genk|Ito=2zk0; Oh=2zk0
+KAA Gent|Hong=2zk0

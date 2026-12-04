@@ -247,6 +247,38 @@ async def run_v16(w, h):
         ok = not bad and all((all(v.values()) if isinstance(v, dict) else v) for k, v in r.items() if k != 'tekst')
         await b.close()
         return ok, r, errs
+async def run_v17(w, h):
+    """Versie 17: gezichtjes van echte spelers (LOOK), gelijk over de tijdperken, grijs pas vanaf 34, zelf aanpassen (S.look) blijft na herladen,
+    spelers zonder LOOK houden hun gezichtje uit de seed, en het blad Uiterlijk kapt niets af."""
+    async with async_playwright() as p:
+        b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': w, 'height': h})
+        errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        await pg.goto(URL); await pg.wait_for_timeout(400); A = []; r = {}
+        async def ev(js): return await pg.evaluate("()=>{"+js+"}")
+        r['gekend'] = await ev(r"""const K=window.__K, o={}; K.newGame('BEL0','2026'); const f=n=>Object.values(K.PL).find(p=>p.n===n && p.club);
+            o.messi=K.lookCode(f('Messi'))==='2dk2'; o.haaland=K.lookCode(f('Haaland'))==='1ll0'; o.kdb=K.avParts(f('De Bruyne')).hc===6; o.mbappe=K.avParts(f('Mbappé')).hs===6; return o;""")
+        r['tijdperken'] = await ev(r"""const K=window.__K, seen={}; const get=(era, n, nat)=>{ K.newGame('BEL0', era); const p=Object.values(K.PL).find(x=>x.n===n && x.nat===nat); return p?K.lookCode(p):'?'; };
+            const a=[get('1997','Zidane','FRA'), get('2005','Zidane','FRA')], m=[get('2005','Messi','ARG'), get('2014','Messi','ARG'), get('2026','Messi','ARG')], t=[get('1997','Totti','ITA'), get('2005','Totti','ITA'), get('2014','Totti','ITA')];
+            return a.every(x=>x==='2dx0') && m.every(x=>x==='2dk2') && t.every(x=>x==='2bk1');""")
+        r['grijs'] = await ev(r"""const K=window.__K; K.newGame('BEL0','2026'); K._dbg.nosave(true); const p=Object.values(K.PL).find(x=>x.club && !K.lookData(x) && x.age<30), q=Object.values(K.PL).find(x=>x.club && !K.lookData(x) && x.age>=35);
+            K.S.look={}; K.S.look[p.id]='2gk0'; K.S.look[q.id]='2gk0'; return K.avParts(p).hc===2 && K.avParts(q).hc===5;""")
+        r['zonder'] = await ev(r"""const K=window.__K; K.newGame('BEL0','2026'); const L=Object.values(K.PL).filter(x=>!K.lookCode(x)).slice(0,400); return L.length===400 && L.every(p=>JSON.stringify(K.avParts(p))===JSON.stringify(K.avParts0(p)));""")
+        await ev("""const K=window.__K; K.newGame('BEL0','2026'); const id=Object.keys(K.CL).find(k=>K.CL[k].n==='Club Brugge'); K.newGame(id,'2026'); document.getElementById('sMenu').classList.add('hidden'); document.getElementById('sGame').classList.remove('hidden'); K.go('team');""")
+        pid = await ev("const K=window.__K; const p=K.CL[K.S.club].pl.map(i=>K.PL[i]).find(x=>!K.lookData(x)); K.openPlayer(p.id); return p.id;")
+        await pg.wait_for_timeout(300); r['knop'] = await ev("return !!document.querySelector('#mBody .lkbtn');")
+        await pg.click('#mBody .lkbtn'); await pg.wait_for_timeout(300)
+        r['blad'] = await ev("return document.querySelectorAll('.n-lksheet .n-lkb').length===21 && !!document.querySelector('.n-lksheet .n-lkpv svg');")
+        A.append(await pg.evaluate(AUDIT, 'uiterlijk'))
+        await pg.click('.n-lksheet .n-lksk .n-lkb[data-v="6"]'); await pg.click('.n-lksheet .n-lkhc .n-lkb[data-v="r"]'); await pg.click('.n-lksheet .n-lkhs .n-lkb[data-v="l"]'); await pg.click('.n-lksheet .n-lkbd .n-lkb[data-v="2"]')
+        await pg.click('.n-lksheet .lkok'); await pg.wait_for_timeout(400)
+        r['bewaard'] = await ev("const K=window.__K; K._dbg.save(); const id='"+pid+"', slot=K.S.slot; K.load(slot); return K.S.look && K.S.look[id]==='6rl2' && K.lookCode(K.PL[id])==='6rl2';")
+        await ev("const K=window.__K; K.editPlayer(K.CL[K.S.club].pl[0]);"); await pg.wait_for_timeout(300)
+        r['editPlayer'] = await ev("return !!document.querySelector('#mBody .lkbtn');")
+        bad = {a['name']: {'klein': a['small'][:3], 'afgekapt': a['cut'][:3]} for a in A if a['small'] or a['cut']}
+        r['tekst'] = bad or 'ok'
+        ok = not bad and all((all(v.values()) if isinstance(v, dict) else v) for k, v in r.items() if k != 'tekst')
+        await b.close()
+        return ok, r, errs
 async def main():
     ok = True
     for (w, h) in [(412, 915), (393, 873), (915, 412)]:
@@ -259,6 +291,8 @@ async def main():
             print(f'{w}x{h} versie 15:', json.dumps(wr, ensure_ascii=False), 'fouten:', werrs[:3]); ok = ok and wok and not werrs
             xok, xr, xerrs = await run_v16(w, h)
             print(f'{w}x{h} versie 16:', json.dumps(xr, ensure_ascii=False), 'fouten:', xerrs[:3]); ok = ok and xok and not xerrs
+            yok, yr, yerrs = await run_v17(w, h)
+            print(f'{w}x{h} versie 17:', json.dumps(yr, ensure_ascii=False), 'fouten:', yerrs[:3]); ok = ok and yok and not yerrs
         if (w, h) == (393, 873): continue
         r, errs = await run(w, h)
         print(f'{w}x{h}:', json.dumps(r), 'fouten:', errs[:3]); ok = ok and not errs and r['matches'] > 30 and r['nt']['intl'] > 0 and r['slot'] and r['tactiek']

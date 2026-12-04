@@ -1,0 +1,44 @@
+# Uiterlijk 2014/15 (alleen spelers die ik echt ken; zelfde persoon in andere tijdperken krijgt dezelfde code via naam|land|geboortejaar)
+Chelsea|Čech=1bk0; Ivanović=2dx0; Terry=2dk0; Cahill=2dk0; Matić=2dk0; Fàbregas=2dk1; Ramires=4zh0; Mikel=5zh0; Oscar=3zk0; Willian=4zh1; Hazard=2dk1; Diego Costa=3zk1; Rémy=5zh0; Drogba=5zh1
+Manchester City|Hart=1bk0; Zabaleta=2dk1; Kompany=4zx1; Mangala=5zh0; Clichy=5zh0; Fernandinho=4zh0; Touré=5zx0; Silva=2dk0; Nasri=3zk1; Milner=1rk0; Agüero=2dk0; Džeko=2dk1
+Arsenal|Mertesacker=1bk0; Koscielny=2dk0; Arteta=2dk0; Ramsey=2bk0; Cazorla=2dk0; Özil=2zk0; Sánchez=3zk1; Walcott=4zh0; Oxlade-Chamberlain=4zh0
+Manchester United|Valencia=4zh0; Smalling=5zh0; Carrick=2dk0; Fellaini=4zc1; Mata=2dk1; Di María=2dk0; Rooney=2bk0; Van Persie=2dk1; Falcao=2dl1
+Tottenham Hotspur|Vertonghen=1lk1; Rose=5zh0; Eriksen=1lk0; Lamela=2dl0; Adebayor=5zh0
+Liverpool|Johnson=5zh0; Škrtel=1bx0; Henderson=2bk0; Gerrard=2bk0; Coutinho=3zk0; Sterling=5zh0; Sturridge=5zh0; Balotelli=5zh0
+Southampton|Alderweireld=2dk1; Wanyama=5zh0; Tadić=2dk1; Mané=6zh1; Pellè=2dk0
+Swansea City|Ki=2zk0; Sigurdsson=1lk0; Bony=5zh0
+Stoke City|Crouch=1bk0; Nzonzi=5zh0
+Crystal Palace|Bolasie=5zh0; Zaha=5zh0
+Everton|Howard=2dx2; Eto'o=5zh0
+West Ham United|Carroll=1bl1
+Leicester City|Cambiasso=2dx1; Mahrez=3zk0; Vardy=2bk0
+Newcastle United|Coloccini=2dc1; Tioté=5zh0; Sissoko=5zh0
+Sunderland|Defoe=5zh0
+Aston Villa|Benteke=5zh0; Agbonlahor=5zh0
+FC Barcelona|Alves=4zh0; Piqué=2dk1; Mascherano=2dk0; Xavi=2dk0; Iniesta=2dh0
+Real Madrid|Casillas=2dk1; Varane=4zh0; Marcelo=4zc0; Kroos=1lk0; James=2dk0; Bale=2ds1; Benzema=3zh2; Cristiano Ronaldo=2zk0; Chicharito=2dk0
+Atlético Madrid|Godín=2dk1; Arda Turan=2dk2; Mandžukić=2dl1; Torres=1lk0
+Athletic Club|Williams=5zh1
+FC Bayern München|Boateng=4zh1; Dante=4zc2; Lahm=1bk0; Xabi Alonso=2dk2; Schweinsteiger=1lk0; Thiago=2dk1; Robben=1bx0; Ribéry=2dh0
+FC Schalke 04|Matip=5zh0; Boateng=4zh1
+Borussia Dortmund|Hummels=2dk1; Kagawa=2zk0
+TSG Hoffenheim|Firmino=4zh0
+Eintracht Frankfurt|Hasebe=2zk0
+1. FSV Mainz 05|Okazaki=2zk0
+Hertha BSC|Kalou=5zh0
+Juventus|Buffon=2dk1; Bonucci=2dk1; Chiellini=2dk1; Evra=5zh0; Pirlo=2dl2; Vidal=3zh1; Marchisio=2dk1; Tevez=3zk0
+AS Roma|Cole=5zh0; De Rossi=2dk2; Nainggolan=3zh2; Gervinho=5zh0; Totti=2bk1; Keita=5zh0
+Lazio|Klose=2dk0
+Fiorentina|Cuadrado=4zh0; Salah=3zc2; Gómez=2dk0
+Napoli|Koulibaly=5zh1; Hamšík=2dh0; Mertens=2bk0; Insigne=2dk0; Higuaín=2dk1
+Inter|Handanović=1dx1; Nagatomo=2zk0; Podolski=2dk0
+AC Milan|De Jong=4zx0; Honda=2lk0
+Paris Saint-Germain|Van der Wiel=4zh0; David Luiz=3zc1; Motta=2dk2; Verratti=2bk1; Matuidi=5zx0; Pastore=2dl1; Ibrahimović=2ds2
+Olympique Lyonnais|Umtiti=5zh0; Lacazette=5zh0
+AS Monaco|Martial=5zh0
+Olympique de Marseille|Mandanda=5zh0; Gignac=2dk2
+LOSC Lille|Enyeama=5zh0; Origi=5zh0
+SM Caen|Kanté=5zh0
+PSV|Wijnaldum=5zh0
+FC Twente|Ziyech=3zk1
+RSC Anderlecht|Mbemba=5zh0

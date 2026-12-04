@@ -28,7 +28,7 @@ Gekozen door Jordy in een reeks prototypes (stijl B tot B6, Transfers T1 tot T3,
 ## Spelerskaarten
 - FC-achtige kaartvorm (SVG) met schuine schouders, diagonaal patroon in het metaal, binnenrand, vlag, clublogo, score, positie, naam en zes statistieken.
 - Soorten: brons (< 70), zilver (70-79), goud (80+), paarse kaart voor toptalent en witgouden voor legendes.
-- Avatars: halfrealistisch getekend (zachte schaduw en licht op het gezicht, glans op het haar, plooi in het shirt), geen foto's. Kapsel, baard en huidskleur volgen uit een vaste seed per speler (geen poging tot gelijkenis).
+- Avatars: halfrealistisch getekend (zachte schaduw en licht op het gezicht, glans op het haar, plooi in het shirt), geen foto's. Echte spelers die zeker gekend zijn, krijgen hun echte huidskleur, haarkleur, kapsel en baard (Versie 17, in elk tijdperk hetzelfde); de rest volgt uit een vaste seed per speler. Bij je eigen spelers kan je het uiterlijk zelf aanpassen.
 
 ## Startscherm (8/10)
 - Dunne, strakke kopbalk: klein logo, clubnaam, geld en nachtknop.
